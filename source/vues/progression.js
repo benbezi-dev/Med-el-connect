@@ -10,7 +10,7 @@
   ecrireProgression(p){ this._garde=p; try{ p ? localStorage.setItem(this.CLE_PROGRESSION, JSON.stringify(p)) : localStorage.removeItem(this.CLE_PROGRESSION); }catch(_){} }
 
   // État du composant pour un parcours gardé.
-  etatDepuis(p){ return { stack:p.stack, stepIndex:p.stepIndex, platform:p.platform, profil:p.profil, appareil:p.appareil,
+  etatDepuis(p){ return { stack:p.stack, stepIndex:p.stepIndex, platform:p.platform, profil:p.profil, appareil:p.appareil, nombre:p.nombre,
     progress:p.progress, quiz:p.quiz, contact:{canal:'mail',oreilles:p.oreilles,fait:''} }; }
   // Application fermée en plein parcours : on y revient. Quittée depuis l'accueil : on le propose.
   restaurerAuDemarrage(){ const p=this._garde; if(!p||p.accueil) return false;

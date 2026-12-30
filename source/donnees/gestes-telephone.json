@@ -6,8 +6,9 @@
     "Non trouvé : la durée pendant laquelle le SONNET 3 reste visible, et la couleur du voyant à l'allumage (dessiné en blanc).",
     "variantes : textes propres à une marque, choisis par l'utilisateur.",
     "reprend : reprend l'étape « parcours/geste » d'un autre parcours ; les champs écrits à côté la remplacent.",
-    "Android et AudioStream : le parcours passe directement par le Bluetooth, choix de l'auteur d'après le terrain. MED-EL fait d'abord configurer l'AudioStream dans AudioKey ; c'est indiqué si l'AudioStream n'apparaît pas.",
-    "Écrans d'AudioKey : les barres grises remplacent ce que nous n'avons pas pu vérifier."
+    "Écrans d'AudioKey : les barres grises remplacent ce que nous n'avons pas pu vérifier.",
+    "statut « terrain » : pratique indiquée par l'auteur (SAV MED-EL France) le 2026-12-30, différente de la consigne publiée par MED-EL.",
+    "AudioStream et Android : avec un seul processeur, Bluetooth direct ; avec deux, passage par AudioKey (terrain). MED-EL publie la configuration dans AudioKey dans les deux cas. Ne vaut que pour l'AudioStream des SONNET 1 et 2 : non demandé pour l'adaptateur du RONDO 3."
   ],
   "valeurs": {
     "sonnet3-android": [
@@ -247,6 +248,18 @@
     ],
     "audiostream-android": [
       {
+        "geste": "nombre",
+        "action": "Toucher votre réponse",
+        "h": "Un ou deux processeurs ?",
+        "p": "Combien de processeurs portez-vous avec un AudioStream ? Le guide s’adapte à votre réponse.",
+        "sources": [
+          "terrain-sav",
+          "audiostream-android"
+        ],
+        "statut": "terrain",
+        "note": "Un processeur : Bluetooth direct ; deux : AudioKey. Pratique du SAV. MED-EL publie le passage par AudioKey dans les deux cas."
+      },
+      {
         "geste": "oter",
         "action": "Enlever le couvercle des piles",
         "h": "Enlever le couvercle des piles",
@@ -295,21 +308,24 @@
         "h": "Choisir AudioStream",
         "p": "Votre AudioStream apparaît dans la liste. Touchez <b>son nom</b>.",
         "sources": [
+          "terrain-sav",
           "audiostream-android"
         ],
         "q": {
           "t": "Vous voyez AudioStream dans la liste ?",
           "ok": "Parfait, touchez-le.",
           "ko": "Retirez puis remettez l’AudioStream, tout près du téléphone. Attendez quelques secondes. Toujours rien ? Il faut d’abord configurer l’AudioStream une fois dans l’application AudioKey : menu, Options de connectivité, AudioStream, Configurer."
-        }
+        },
+        "statut": "terrain",
+        "note": "Un processeur : Bluetooth direct ; deux : AudioKey. Pratique du SAV. MED-EL publie le passage par AudioKey dans les deux cas."
       },
       {
         "reprend": "sonnet3-android/valider",
-        "p2": "Deux AudioStream ? Attendez que le premier soit connecté, puis choisissez le second.",
+        "p2": "",
         "q": {
           "t": "Le téléphone affiche AudioStream connecté ?",
           "ok": "Gagné ! Il se reconnectera tout seul dès qu’il sera allumé et le Bluetooth actif.",
-          "ko": "Retirez puis remettez l’AudioStream et reprenez à l’étape 3."
+          "ko": "Retirez puis remettez l’AudioStream et reprenez à l’étape 4."
         }
       },
       {
@@ -650,6 +666,122 @@
       },
       {
         "reprend": "adaptateur-android/ecouter"
+      }
+    ],
+    "audiostream-android-2": [
+      {
+        "reprend": "audiostream-android/nombre"
+      },
+      {
+        "reprend": "audiostream-android/oter",
+        "h": "Enlever les deux couvercles",
+        "p": "Vérifiez que le verrou est ouvert, puis tirez le <b>couvercle vers le bas</b> jusqu’à l’enlever. Faites-le sur <b>vos deux processeurs</b>.",
+        "p2": "Laissez les deux AudioStream de côté pour l’instant."
+      },
+      {
+        "reprend": "audiostream-iphone/ak-ouvrir",
+        "sources": [
+          "audiostream-android"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-menu",
+        "sources": [
+          "audiostream-android"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-options",
+        "sources": [
+          "audiostream-android"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-audiostream",
+        "sources": [
+          "audiostream-android"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-configurer",
+        "sources": [
+          "audiostream-android"
+        ]
+      },
+      {
+        "geste": "ak-deux",
+        "action": "Toucher Droite et Gauche",
+        "h": "Choisir les deux côtés",
+        "p": "Touchez <b>Droite et Gauche</b>, puis <b>Suivant</b>.",
+        "sources": [
+          "audiostream-android"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "reprend": "audiostream-iphone/audiostream",
+        "h": "Installer le premier AudioStream",
+        "sources": [
+          "audiostream-android"
+        ],
+        "q": {
+          "t": "AudioKey a trouvé le premier AudioStream ?",
+          "ok": "Bravo ! Laissez ce processeur allumé et passez au second.",
+          "ko": "Rapprochez le processeur du téléphone, retirez puis remettez l’AudioStream, et touchez Réessayer."
+        }
+      },
+      {
+        "reprend": "audiostream-iphone/audiostream",
+        "h": "Installer le second AudioStream",
+        "p": "Faites pareil sur l’<b>autre processeur</b>, en laissant le premier allumé. Posez-le à côté du téléphone et touchez <b>Suivant</b>.",
+        "sources": [
+          "audiostream-android"
+        ],
+        "q": {
+          "t": "AudioKey a trouvé le second AudioStream ?",
+          "ok": "Parfait, les deux sont configurés.",
+          "ko": "Rapprochez le processeur du téléphone, retirez puis remettez l’AudioStream, et touchez Réessayer."
+        }
+      },
+      {
+        "reprend": "audiostream-iphone/ak-nom",
+        "sources": [
+          "audiostream-android"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-jumeler",
+        "p2": "Une demande arrive pour chaque AudioStream : acceptez <b>les deux</b>.",
+        "sources": [
+          "audiostream-android"
+        ]
+      },
+      {
+        "reprend": "sonnet3-android/balayer",
+        "p": "Quittez AudioKey. Posez le doigt <b>tout en haut</b> de l’écran et faites-le glisser <b>vers le bas</b>."
+      },
+      {
+        "reprend": "sonnet3-android/maintenir"
+      },
+      {
+        "geste": "connecter",
+        "action": "Toucher AudioStream",
+        "h": "Connecter les AudioStream",
+        "p": "Dans la liste Bluetooth, touchez <b>AudioStream</b>. S’il y en a deux, touchez-les l’un après l’autre.",
+        "sources": [
+          "audiostream-android"
+        ],
+        "statut": "deduit",
+        "note": "Se connecter à l'AudioStream dans le Bluetooth : confirmé. La présence d'une ou deux lignes n'est pas décrite.",
+        "q": {
+          "t": "Le téléphone affiche AudioStream connecté ?",
+          "ok": "Gagné ! Ils se reconnecteront tout seuls dès qu’ils seront allumés et le Bluetooth actif.",
+          "ko": "Retirez puis remettez les deux AudioStream, attendez quelques secondes et reprenez à l’étape 13."
+        }
+      },
+      {
+        "reprend": "audiostream-android/ecouter",
+        "p": "Lancez une <b>musique</b> ou passez un <b>appel</b> : le son arrive dans vos deux processeurs. Le volume se règle <b>sur le téléphone</b>."
       }
     ]
   }

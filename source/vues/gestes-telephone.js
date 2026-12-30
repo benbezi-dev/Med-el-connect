@@ -5,7 +5,7 @@
   BT_LIGNE='<path d="M-6-6 6 6 0 12V-12L6-6-6 6"/>';
   BT='M-7-7 7 7 0 14V-14L7-7-7 7';
 
-  dessinTelephone(nom,rondo){
+  dessinTelephone(nom,rondo,connu){
     const T=(x,y,t,s,p)=>'<text x="'+x+'" y="'+y+'" font-size="'+(s||14)+'" '+(p||'')+'>'+t+'</text>';
     const m='text-anchor="middle"', gras='font-weight="700"', doux='fill="#5A5356"';
     const tuile=(x,y,nom,ic,id)=>'<g transform="translate('+x+' '+y+')"><circle r="26" fill="#4A4346" '+(id||'')+'/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+ic+'</g>'+T(0,45,nom,13,m+' fill="#fff" font-weight="600"')+'</g>';
@@ -26,7 +26,7 @@
       +'<rect x="56" y="100" width="208" height="52" rx="16" fill="#fff"/><g data-g="swOff">'+T(70,131,'Désactivé',15,gras+' fill="#1A1718"')+'</g><g data-g="swOn">'+T(70,131,'Activé',15,gras+' fill="#1A1718"')+'</g>'
       +'<rect x="214" y="113" width="46" height="26" rx="13" fill="#A79FA1"/><rect data-g="swOn2" x="214" y="113" width="46" height="26" rx="13" fill="#2D7FF9"/><circle data-g="bouton" cx="227" cy="126" r="10" fill="#fff"/>'
       +'<g data-g="associer"><rect x="56" y="162" width="208" height="52" rx="16" fill="#fff"/><path d="M76 188h14M83 181v14" stroke="#1F5FC4" stroke-width="2.600" stroke-linecap="round"/>'+T(100,184,'Associer un',14,gras+' fill="#1F5FC4"')+T(100,201,'nouvel appareil',14,gras+' fill="#1F5FC4"')+'</g>'
-      +'<g data-g="liste">'+T(60,182,'Appareils disponibles',14,gras+' '+doux)+'<g data-g="roue" transform="translate(252 177)"><g data-g="tourne"><path d="M0-8a8 8 0 0 1 8 8" fill="none" stroke="#2D7FF9" stroke-width="3" stroke-linecap="round"/></g></g></g>'
+      +'<g data-g="liste">'+T(60,182,connu?'Vos appareils':'Appareils disponibles',14,gras+' '+doux)+'<g data-g="roue" transform="translate(252 177)"><g data-g="tourne"><path d="M0-8a8 8 0 0 1 8 8" fill="none" stroke="#2D7FF9" stroke-width="3" stroke-linecap="round"/></g></g></g>'
       +ligne(194,'trouve',nom,this.BT_LIGNE)+'<g data-g="ok">'+'<rect x="56" y="194" width="208" height="52" rx="16" fill="#E6F5ED" stroke="#1E9E5A" stroke-width="2"/><circle cx="82" cy="220" r="13" fill="#1E9E5A"/><path d="m76 220 4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+T(104,217,nom,15,gras+' fill="#1A1718"')+T(104,235,'Connecté',14,gras+' fill="#0B6135"')+'</g>'
       +ligne(254,'autre','Téléviseur','<rect x="-11" y="-9" width="22" height="15" rx="2"/><path d="M-5 10H5"/>')
       +'<g data-g="dial"><rect x="48" y="22" width="224" height="380" fill="#1A1718" opacity=".5"/><g data-g="boite"><rect x="58" y="188" width="204" height="138" rx="24" fill="#fff"/>'+T(160,222,'Associer avec',15,m+' '+doux)+T(160,246,nom+' ?',19,m+' '+gras+' fill="#1A1718"')+T(108,297,'Annuler',15,m+' '+gras+' '+doux)+'<rect x="164" y="270" width="88" height="44" rx="22" fill="#1F5FC4"/>'+T(208,297,'Associer',15,m+' '+gras+' fill="#fff"')+'</g></g></g>';
@@ -69,12 +69,12 @@
       R.heure.setAttribute('fill',v('reg')>.5?'#1A1718':'#fff');
       op('swOn',v('sw')>.5?1:0); op('swOff',v('sw')>.5?0:1); op('swOn2',v('sw')); tr('bouton','translate('+(20*v('sw')).toFixed(1)+' 0)');
       op('analyser',sam?v('sw'):0); op('associer',sam?0:v('sw')*(1-v('rech'))); op('liste',liste);
-      op('roue',v('ok')?0:v('rech')); tr('tourne','rotate('+Math.round(t/4%360)+')');
+      op('roue',v('ok')||nom==='connecter'?0:v('rech')); tr('tourne','rotate('+Math.round(t/4%360)+')');
       op('trouve',v('ok')>.5?0:v('trouve')); op('autre',v('trouve')); op('ok',v('ok')>.5?1:0); op('dial',nom==='valider'?1-2*v('ok'):v('dial')); tr('boite','translate(0 '+(24*(1-v('dial'))).toFixed(1)+')');
       op('lire',1-v('joue')); op('pause',v('joue')); if(R.temps) R.temps.setAttribute('width',(4+v('joue')*(20+t/90%130)).toFixed(1));
       op('son',v('joue')); [0,1].forEach(i=>{ const u=(t/1500+i/2)%1; R['onde'+i]&&R['onde'+i].setAttribute('r',(33+24*u).toFixed(1)); op('onde'+i,1-u); });
       if(R.tuileBt) R.tuileBt.setAttribute('fill',nom==='maintenir'&&(prog>0||doigt.appui>.5)?'#2D7FF9':'#4A4346');
-      if(R.trouveFond) R.trouveFond.setAttribute('fill',nom==='choisir'&&prog>0?'#E6EEFB':'#fff');
+      if(R.trouveFond) R.trouveFond.setAttribute('fill',(nom==='choisir'||nom==='connecter')&&prog>0?'#E6EEFB':'#fff');
     }
     tr('main','translate('+doigt.x.toFixed(1)+' '+doigt.y.toFixed(1)+') scale('+(1-.07*doigt.appui).toFixed(3)+')'); op('main',doigt.vu);
     tr('touche','translate('+doigt.x.toFixed(1)+' '+doigt.y.toFixed(1)+') scale('+(.6+.4*doigt.appui).toFixed(3)+')'); op('touche',doigt.appui);
@@ -92,7 +92,7 @@
     const svg=(d)=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
     hote.innerHTML=(choix?'<div role="group" aria-label="Marque du téléphone" style="display:flex;gap:6px;margin-bottom:10px">'+[['samsung','Samsung'],['autre','Autre marque']].map(([k,n])=>'<button type="button" data-m="'+k+'" aria-pressed="'+(marque===k)+'" style="'+bt+'flex:1;border:2px solid '+(marque===k?'var(--ink)':'var(--line)')+';background:'+(marque===k?'var(--ink)':'var(--card-bg)')+';color:'+(marque===k?'#fff':'var(--ink)')+'">'+n+'</button>').join('')+'</div>':'')
       +'<div style="position:relative;border-radius:16px;overflow:hidden;background:#E9DFDB;border:1px solid var(--line)"><svg data-s viewBox="0 0 320 360" width="100%" role="img" style="display:block;font-family:Manrope,system-ui,sans-serif;user-select:none;-webkit-user-select:none"><defs><linearGradient id="gtFond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9354A"/><stop offset="1" stop-color="#6D2A4A"/></linearGradient><clipPath id="gtEcran"><rect x="48" y="22" width="224" height="410" rx="31"/></clipPath></defs>'
-      +(proc?this.dessinProcesseur(geste==='audiostream'):this.dessinEcrans(geste,appareil||'Sonnet 3')||this.dessinTelephone(appareil||'Sonnet 3',rondo))
+      +(proc?this.dessinProcesseur(geste==='audiostream'):this.dessinEcrans(geste,appareil||'Sonnet 3')||this.dessinTelephone(appareil||'Sonnet 3',rondo,geste==='connecter'))
       +'<g data-g="trace"><g transform="translate('+a[0]+' '+a[1]+') rotate('+ang+')"><path d="M0 0H'+(long-4)+'" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".9"/><path d="M0 0H'+(long-8)+'M'+(long-16)+'-8 '+(long-6)+' 0 '+(long-16)+' 8" fill="none" stroke="#1A1718" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
       +'<rect data-g="cible" x="'+G.zone[0]+'" y="'+G.zone[1]+'" width="'+G.zone[2]+'" height="'+G.zone[3]+'" rx="20" fill="#FFD84A" fill-opacity=".22" stroke="#FFC400" stroke-width="4" opacity="0"/>'
       +'<g data-g="touche"><circle r="27" fill="#FFC400" opacity=".5"/><circle r="27" fill="none" stroke="#fff" stroke-width="3"/></g>'
@@ -151,8 +151,19 @@
     hote.allerA=x=>{ essai=false; joue=false; t=x; habiller(); peindre(); };
   }
 
+  // Première question du guide AudioStream : la réponse choisit le parcours.
+  monterNombre(hote,nombre,surNombre){
+    const mini=(x)=>'<g transform="translate('+x+' 0) scale(.42)"><path d="M-14 128C-50 118-62 90-60 62" fill="none" stroke="#8C8386" stroke-width="7" stroke-linecap="round"/><circle cx="-60" cy="50" r="25" fill="#3A3335"/><path d="M-8 98C-14 58 34 44 46 84" fill="none" stroke="#A79FA1" stroke-width="13" stroke-linecap="round"/><path d="M-30 128q0-36 30-36t30 36v60h-60z" fill="#3A3335"/><rect x="-33" y="174" width="66" height="130" rx="19" fill="#fff" stroke="#A79FA1" stroke-width="4"/><path transform="translate(0 236) scale(1.600)" d="'+this.BT+'" fill="none" stroke="#1F5FC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>';
+    hote.innerHTML='<div role="group" aria-label="Nombre de processeurs" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">'+[[1,'Un seul'],[2,'Deux']].map(([n,t])=>'<button type="button" data-n="'+n+'" aria-pressed="'+(nombre===n)+'" style="font-family:inherit;font-size:19px;font-weight:800;color:var(--ink);padding:14px 6px 16px;border-radius:18px;cursor:pointer;background:'+(nombre===n?'#E6EEFB':'#E9DFDB')+';border:3px solid '+(nombre===n?'#1F5FC4':'transparent')+'"><svg viewBox="0 0 150 135" width="100%" aria-hidden="true" style="display:block;margin-bottom:8px">'+(n===1?mini(80):mini(44)+mini(116))+'</svg>'+t+'</button>').join('')+'</div>';
+    hote.querySelectorAll('[data-n]').forEach(b=>{ b.onclick=()=>surNombre(+b.dataset.n); });
+  }
+  // Change de parcours : les étapes cochées de l'ancien ne valent plus rien.
+  choisirNombre=(n)=>this.setState(s=>{ const k=this.pkey(this.curKey());
+    return {nombre:n,progress:{...s.progress,[k]:[0]},quiz:Object.fromEntries(Object.entries(s.quiz).filter(([x])=>!x.startsWith(k+'#'))),stepIndex:1,dir:1,nav:s.nav+1}; });
+
   gesteTelEl({tel:geste,action,parMarque:choix,appareil,rondo}){
-    const marque=this.state.marque, cle=geste+marque+(appareil||'')+(rondo?'r':'');
+    const marque=this.state.marque, cle=this.state.stepIndex+geste+marque+(appareil||'')+(rondo?'r':'')+action+(geste==='nombre'?this.state.nombre:'');
     return React.createElement('div',{key:cle,ref:n=>{ if(!n||n.dataset.cle===cle) return; n.dataset.cle=cle;
+      if(geste==='nombre') return this.monterNombre(n,this.state.nombre,this.choisirNombre);
       this.monterGeste(n,{geste,action,marque,choix,appareil,rondo,surMarque:m=>this.setState({marque:m})}); }});
   }

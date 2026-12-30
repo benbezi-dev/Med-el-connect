@@ -21,6 +21,7 @@ export const GESTES = {
   activer: { type: 'toucher', de: [238, 126], zone: [56, 98, 208, 56], avant: REG, apres: { reg: 1, sw: 1 } },
   rechercher: { type: 'toucher', de: [160, 188], zone: [56, 160, 208, 56], avant: { reg: 1, sw: 1 }, apres: LISTE },
   choisir: { type: 'toucher', de: [150, 220], zone: [56, 192, 208, 56], avant: LISTE, apres: { ...LISTE, dial: 1 } },
+  connecter: { type: 'toucher', de: [150, 220], zone: [56, 192, 208, 56], avant: LISTE, apres: { ...LISTE, ok: 1 } },
   valider: { type: 'toucher', de: [216, 292], zone: [160, 266, 108, 52], avant: { ...LISTE, dial: 1 }, apres: { ...LISTE, ok: 1 } },
   // Matériel : ancien couvercle, AudioStream, prise et adaptateur du RONDO 3.
   oter: { type: 'glisser', de: [160, 240], vers: [160, 325], zone: [105, 140, 110, 210], avant: {}, apres: { couv: 3, parti: 1 }, suit: 'couv' },
@@ -33,7 +34,7 @@ export const GESTES = {
   'ios-accessibilite': page(150, 240), 'ios-auditifs': page(150, 156), 'ios-chercher': page(150, 130, 208, 60),
   'ios-choisir': page(150, 226), 'ios-connecter': page(150, 226), 'ios-jumeler': page(210, 276, 104, 52),
   'ak-ouvrir': page(160, 275, 58, 68), 'ak-menu': page(74, 78, 48, 48), 'ak-options': page(130, 150),
-  'ak-audiostream': page(150, 214), 'ak-configurer': page(150, 128), 'ak-cote': page(150, 184),
+  'ak-audiostream': page(150, 214), 'ak-configurer': page(150, 128), 'ak-cote': page(150, 184), 'ak-deux': page(150, 234),
   'ak-nom': page(160, 234, 180, 52), 'ak-jumeler': page(210, 276, 104, 52),
   ecouter: { type: 'toucher', de: [160, 288], zone: [118, 246, 84, 84], avant: { mus: 1 }, apres: { mus: 1, joue: 1 } },
 };

@@ -41,13 +41,18 @@ test('résumé joint au message', () => {
   assert.deepEqual(resumeDiagnostic(ecrans, ['home', 'q']), []);
 });
 
-const etat = { stack: ['home', 'appareil', 'aide', 'q'], stepIndex: 0, platform: 'Apple', profil: 'patient', appareil: 's2', progress: {}, quiz: {},
+const etat = { stack: ['home', 'appareil', 'aide', 'q'], stepIndex: 0, platform: 'Apple', profil: 'patient', appareil: 's2', nombre: 2, progress: {}, quiz: {},
   contact: { canal: 'sms', oreilles: ['g'] }, form: { nom: 'Dupont', mail: 'a@b.fr', tel: '0600000000', desc: 'privé' } };
 const T = Date.UTC(2026, 11, 30), J = 864e5, lit = (t, d = T) => relire(t, ecrans, { s2: {} }, d);
 test('progression : relue à l’identique, sans les coordonnées', () => {
   const texte = JSON.stringify(photographier(etat, T));
   for (const prive of ['Dupont', 'a@b.fr', '0600000000', 'privé']) assert.ok(!texte.includes(prive));
   assert.deepEqual(lit(texte), photographier(etat, T));
+});
+test('progression : le nombre de processeurs est repris, un par défaut', () => {
+  const p = photographier(etat, T);
+  assert.equal(lit(JSON.stringify(p)).nombre, 2);
+  assert.equal(lit(JSON.stringify({ ...p, nombre: undefined })).nombre, 1);
 });
 test('progression : écartée si inutilisable', () => {
   const p = photographier(etat, T), avec = (x) => JSON.stringify({ ...p, ...x });

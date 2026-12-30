@@ -6,7 +6,7 @@
     'ios-auditifs':['iosAccess','iosAuditifs'], 'ios-chercher':['iosAuditifs','iosTrouve'], 'ios-choisir':['iosTrouve','iosDemande','fondu'],
     'ios-connecter':['iosTrouve','iosConnecte','fondu'], 'ios-jumeler':['iosDemande','iosConnecte','fondu'],
     'ak-ouvrir':['accueil','akAccueil'], 'ak-menu':['akAccueil','akMenu','fondu'], 'ak-options':['akMenu','akOptions'], 'ak-audiostream':['akOptions','akStream'],
-    'ak-configurer':['akStream','akCote'], 'ak-cote':['akCote','akCoteOk','fondu'], 'ak-nom':['akNom','akDemande','fondu'], 'ak-jumeler':['akDemande','akOk','fondu'],
+    'ak-configurer':['akStream','akCote'], 'ak-cote':['akCote','akCoteOk','fondu'], 'ak-deux':['akCote','akDeuxOk','fondu'], 'ak-nom':['akNom','akDemande','fondu'], 'ak-jumeler':['akDemande','akOk','fondu'],
   };
 
   dessinEcrans(geste,nom){
@@ -44,7 +44,7 @@
       akMenu:()=>ak(tiret+T(160,84,'AudioKey',18,m+' '+noir),barres(112))+'<rect x="48" y="22" width="224" height="380" fill="#1A1718" opacity=".45"/><rect x="48" y="22" width="206" height="380" fill="#fff"/><rect x="66" y="98" width="90" height="10" rx="5" fill="#DDD6D4"/><rect x="54" y="126" width="194" height="48" rx="13" fill="#F4F1EF"/>'+T(64,155,'Options de connectivité',14.5,noir)+[200,240,280].map((y,i)=>'<rect x="66" y="'+y+'" width="'+[110,140,84][i]+'" height="10" rx="5" fill="#DDD6D4"/>').join(''),
       akOptions:()=>ak(tiret+T(96,83,'Options de connectivité',14.5,noir),['AudioLink','AudioLink XT','AudioStream','SONNET 3'].map((t,i)=>rang(92+i*50,t,{p:noir})).join('')),
       akStream:()=>ak(haut('AudioStream'),['Configurer','Mise à jour','Réinitialiser'].map((t,i)=>rang(106+i*50,t,{p:noir})).join('')),
-      akCote:()=>cotes(null), akCoteOk:()=>cotes(1),
+      akCote:()=>cotes(null), akCoteOk:()=>cotes(1), akDeuxOk:()=>cotes(2),
       akNom:()=>ak(haut('Votre nom'),'<rect x="60" y="120" width="200" height="52" rx="13" fill="#fff" stroke="'+bleu+'" stroke-width="2.500"/>'+T(76,153,'MAMIE',20,noir)+T(246,152,'5/7',14,'text-anchor="end" fill="#5A5356"')+bouton(212,'Sauvegarder')),
       akDemande:()=>ak(haut('Configurer'),barres(112))+demande(nom),
       akOk:()=>ak(haut('Configurer'),'<circle cx="160" cy="170" r="42" fill="#1E9E5A"/><path d="m141 171 13 13 26-28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+T(160,244,nom+' jumelé',17,m+' '+noir)+bouton(276,'OK')),

@@ -34,7 +34,7 @@ for (const k of Object.keys(arbre)) if (!HORS.includes(k) && !diag[k]) faute('é
 for (const [k, s] of Object.entries(diag)) { if (['confirme', 'deduit', 'a-corriger'].includes(s.statut) || s.sources.length) cites.push([k, s.sources]); if (!STATUTS.includes(s.statut)) faute(k + ' : statut inconnu ' + s.statut); if (!arbre[k]) faute('source pour un écran absent : ' + k); if (!['confirme', 'menu'].includes(s.statut) && !s.note) faute(k + ' : déduction sans explication'); }
 // Gestes animés : dessin connu, source citée, déduction expliquée
 for (const k of Object.keys(v('gestes-telephone'))) etapesGestes(v('gestes-telephone'), k).forEach((e, i) => { const n = k + ' étape ' + (i + 1);
-  cites.push([n, e.sources]); if (!GESTES[e.geste]) faute(n + ' : geste inconnu ' + e.geste); if (e.statut !== 'confirme' && !e.note) faute(n + ' : déduction sans explication'); });
+  cites.push([n, e.sources]); if (e.geste !== 'nombre' && !GESTES[e.geste]) faute(n + ' : geste inconnu ' + e.geste); if (e.statut !== 'confirme' && !e.note) faute(n + ' : déduction sans explication'); });
 for (const [k, l] of cites) if (!l?.length || l.some((s) => !sources[s])) faute('source inconnue ou manquante : ' + k);
 // Images et modèles
 const images = new Set(readdirSync(R + 'source/images').map((f) => f.replace(/\.\w+$/, '')));

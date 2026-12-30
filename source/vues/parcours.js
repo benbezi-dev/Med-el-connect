@@ -26,14 +26,16 @@
     // AudioStream : couvercle pour Sonnet 1·2 (R=false), adaptateur pour Rondo 3 (R=true).
     // Vidéos des playlists PLT_--N4wea5D9Qec2QPA1tTrrzPimyDPa et PLT_--N4wea5C6aA7f583X6ArbCSeh4zP5.
     const asSteps=(R,apple,st)=>{
+      const deux=!R&&!apple&&st.nombre===2;
       const id=R?{as:'1wIGRH1BGeo',ios:'RWd83-m6U3w',and:'mxcYVlAiYcY',appel:'qrxoqnQ0Wpg',musique:'8DUIVnY9oB4',bimodal:'vhNSPxRwcaY',liste:'go.medel.com/audiostream-adapter'}
                 :{as:'uRrmI4liHTk',ios:'7lnUBsJcTL4',and:'_9jmG3JN0-g',appel:'Rl8SA7rUr14',musique:'bMQFiFZ6lRk',bimodal:'Rp-dMLu5Bmg',liste:'go.medel.com/audiostream'};
       const pose={video:V(id.as,'Voir la vidéo : '+(R?'fixer l’adaptateur':'installer AudioStream')),
         branches:R?[]:[br('Pour un enfant','tournez le verrou du couvercle dans le sens des aiguilles d’une montre pour le bloquer.')],
         pro:R?'L’adaptateur AudioStream <b>ne convient pas aux enfants de moins de 3 ans</b>.':'La <b>micro-batterie rechargeable</b> ne se verrouille pas : déconseillée avant 3 ans.'};
-      return gestes((R?'adaptateur-':'audiostream-')+(apple?'iphone':'android'),st,{ audiostream:pose, adaptateur:pose,
-        balayer:{tip:memeTel(3,8)}, 'ak-ouvrir':{tip:memeTel(2,15),pro:'MED-EL tient une liste de téléphones testés : <b>'+id.liste+'</b>.'},
-        choisir:{pro:'MED-EL configure d’abord l’AudioStream dans AudioKey ('+K('Options de connectivité')+' → AudioStream → '+K('Configurer')+'). Si l’AudioStream n’apparaît pas dans le Bluetooth, faites cette configuration.',video:V(id.and,'Voir la vidéo : appairage Android')},
+      return gestes((R?'adaptateur-':'audiostream-')+(apple?'iphone':'android')+(deux?'-2':''),st,{ audiostream:pose, adaptateur:pose,
+        balayer:deux?{}:{tip:R?memeTel(3,8):memeTel(4,9)}, 'ak-ouvrir':{tip:deux?memeTel(3,15):memeTel(2,15),pro:'MED-EL tient une liste de téléphones testés : <b>'+id.liste+'</b>.'},
+        connecter:{video:V(id.and,'Voir la vidéo : appairage Android')},
+        choisir:{pro:(R?'':'Pratique du SAV : Bluetooth direct avec un seul processeur, AudioKey avec deux. ')+'MED-EL configure d’abord l’AudioStream dans AudioKey ('+K('Options de connectivité')+' → AudioStream → '+K('Configurer')+'). Si l’AudioStream n’apparaît pas dans le Bluetooth, faites cette configuration.',video:V(id.and,'Voir la vidéo : appairage Android')},
         'ak-jumeler':{video:V(id.ios,'Voir la vidéo : appairage iPhone')},
         'ios-connecter':{pro:'Toujours rien après deux essais : '+sav},
         ecouter:{video:V(id.musique,'Voir la vidéo : écouter de la musique'),
