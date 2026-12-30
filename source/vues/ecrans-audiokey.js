@@ -7,8 +7,6 @@
     audiostream:    {img:'ak-audiostream', r:292/360},
     sonnet3:        {img:'ak-sonnet3', r:221/360},
     audiolinkxt:    {img:'ak-audiolinkxt', r:221/360},
-    profil:         {img:'ak-profil', r:647/360},
-    type:           {img:'ak-type-connexion', r:484/360},
     bimodalS3:      {img:'ak-bimodal-sonnet3', r:834/360},
     bimodalAS:      {img:'ak-bimodal-audiostream', r:834/360},
     audiolinkAbsent:{img:'ak-audiolink-absent', r:250/360},

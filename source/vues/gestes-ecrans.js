@@ -7,12 +7,14 @@
     'ios-connecter':['iosTrouve','iosConnecte','fondu'], 'ios-jumeler':['iosDemande','iosConnecte','fondu'],
     'ak-ouvrir':['accueil','akAccueil'], 'ak-menu':['akAccueil','akMenu','fondu'], 'ak-options':['akMenu','akOptions'], 'ak-audiostream':['akOptions','akStream'],
     'ak-configurer':['akStream','akCote'], 'ak-cote':['akCote','akCoteOk','fondu'], 'ak-deux':['akCote','akDeuxOk','fondu'], 'ak-aides':['akAides','akInfos'], 'ak-suivant':['akInfos','akConsignes'], 'ak-relier':['akConsignes','akReussi','fondu'], 'ak-nom':['akNom','akDemande','fondu'], 'ak-jumeler':['akDemande','akOk','fondu'],
+    'android-localisation':['lieuNon','lieuOui','fondu'], 'ios-position':['iosPosition','iosPositionOk','fondu'], 'ak-ajouter':['akProfil','akType','fondu'], 'ak-directe':['akType','akTypeDirecte','fondu'], 'ak-boitier':['akType','akTypeBoitier','fondu'], 'ak-valider':['akTypeDirecte','akSuite','fondu'],
   };
 
   dessinEcrans(geste,nom){
     if(geste==='cache'||geste==='adaptateur') return this.dessinRondo();
     let suite=this.ENCHAINEMENTS[geste]; if(!suite) return '';
     // Après AudioKey, l'iPhone connaît déjà l'AudioStream ; pour un SONNET 3, il faut lancer la recherche.
+    if(geste==='ak-valider'&&nom==='AudioLink') suite=['akTypeBoitier','akSuite','fondu'];
     if(geste==='ios-auditifs'&&nom==='AudioStream') suite=['iosAccess','iosTrouve'];
     const T=(x,y,t,s,p)=>'<text x="'+x+'" y="'+y+'" font-size="'+(s||15)+'" '+(p||'font-weight="600" fill="#1A1718"')+'>'+t+'</text>';
     const m='text-anchor="middle"', noir='font-weight="700" fill="#1A1718"', bleu='#1F5FC4';
@@ -31,7 +33,17 @@
     const mfi=T(60,190,'Appareils auditifs MFi',14,'font-weight="700" fill="#5A5356"');
     const ak=(titre,corps)=>fond('#EEEEEE')+titre+corps, tiret='<path d="M64 71h20M64 78h20M64 85h20" stroke="#1A1718" stroke-width="3" stroke-linecap="round"/>';
     const cotes=(k)=>ak(haut('Configurer'),['Gauche','Droite','Droite et Gauche'].map((t,i)=>rang(108+i*52,t,{nu:1,f:i===k?'#E6EEFB':'#fff',s:i===k?bleu:'',p:noir})).join('')+bouton(290,'Suivant',k==null?'#A79FA1':bleu));
+    const lieu=(on)=>fond('#F1ECEA')+haut('Localisation')+rang(105,on?'Activée':'Désactivée',{nu:1,p:noir})+'<rect x="214" y="114" width="46" height="26" rx="13" fill="'+(on?'#2D7FF9':'#A79FA1')+'"/><circle cx="'+(on?247:227)+'" cy="127" r="10" fill="#fff"/>'+barres(170);
+    const position=(k)=>fond('#F1ECEA')+haut('Position')+T(60,120,'Autoriser la position',14,'font-weight="700" fill="#5A5356"')+['Jamais','Demander','Si l’app est active','Toujours'].map((t,i)=>rang(132+i*44,t,{nu:1,p:i===3?noir:''})+(i===k?'<path d="m238 '+(154+i*44)+' 5 6 10-12" fill="none" stroke="'+bleu+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':'')).join('');
+    const rouge='#D3001A', profil=()=>ak(tiret+T(166,83,'Profil d’utilisateur',15.5,m+' '+noir),'<circle cx="160" cy="134" r="30" fill="none" stroke="#1A1718" stroke-width="3.500"/><circle cx="160" cy="126" r="9" fill="none" stroke="#1A1718" stroke-width="3.500"/><path d="M143 156q3-16 17-16t17 16" fill="none" stroke="#1A1718" stroke-width="3.500"/>'
+      +'<rect x="56" y="182" width="208" height="124" rx="13" fill="#fff"/>'+T(160,210,'Audio processeurs',15,m+' font-weight="700" fill="'+rouge+'"')+'<path d="M70 222H250" stroke="'+rouge+'" stroke-width="2.500"/><rect x="66" y="247" width="188" height="46" rx="8" fill="'+rouge+'"/>'+T(160,267,'Ajouter un',14.5,m+' font-weight="700" fill="#fff"')+T(160,284,'audio processeur',14.5,m+' font-weight="700" fill="#fff"')+'<rect x="56" y="318" width="208" height="70" rx="13" fill="#fff"/>');
+    const choix=(y,t,s1,on)=>'<rect x="60" y="'+y+'" width="200" height="58" rx="12" fill="'+(on?'#FCE4E6':'#F4F1EF')+'"'+(on?' stroke="'+rouge+'" stroke-width="2.500"':'')+'/>'+T(74,y+25,t,16,noir)+T(74,y+44,s1,13,'fill="#5A5356" font-weight="600"')+'<circle cx="238" cy="'+(y+29)+'" r="10" fill="#fff" stroke="'+(on?rouge:'#77707A')+'" stroke-width="2.500"/>'+(on?'<circle cx="238" cy="'+(y+29)+'" r="5.500" fill="'+rouge+'"/>':'');
+    const type=(k)=>profil()+'<rect x="48" y="22" width="224" height="380" fill="#1A1718" opacity=".5"/><rect x="52" y="92" width="216" height="248" rx="18" fill="#fff"/>'+T(160,126,'Type de connexion',18,m+' '+noir)+choix(143,'AudioLink','avec le boîtier',k===0)+choix(207,'Directe','sans boîtier',k===1)
+      +'<rect x="60" y="284" width="94" height="44" rx="8" fill="#77707A"/>'+T(107,311,'Annuler',15,m+' font-weight="700" fill="#fff"')+'<rect x="164" y="284" width="96" height="44" rx="8" fill="'+(k==null?'#F3A9AE':rouge)+'"/>'+T(212,311,'Suivant',15,m+' font-weight="700" fill="#fff"');
     const P={
+      lieuNon:()=>lieu(0), lieuOui:()=>lieu(1), iosPosition:()=>position(-1), iosPositionOk:()=>position(3), akProfil:profil,
+      akType:()=>type(null), akTypeDirecte:()=>type(1), akTypeBoitier:()=>type(0),
+      akSuite:()=>ak(T(160,84,'AudioKey',18,m+' '+noir),barres(112)+T(160,312,'Suivez les instructions',15.5,m+' '+noir)+T(160,332,'à l’écran',15.5,m+' '+noir)),
       accueil:()=>fond('url(#gtFond)')+'<circle cx="240" cy="230" r="95" fill="#fff" opacity=".16"/>'+T(160,132,'10:52',54,m+' fill="#fff" font-weight="600"')
         +app(86,'#1E9E5A','<path d="M-9-8q-1 10 8 17q7 5 10-1l-6-5-3 3q-4-3-5-7l3-3-4-6z"/>','Appels')+app(160,'#fff','<path d="M-10 6V-1M-3 11V-9M4 7V-5M11 3V-1" stroke="#E2001A"/>','AudioKey')+app(234,'#5A5356','<path d="M-12-7H12M-12 7H12"/><circle cx="-4" cy="-7" r="3.500" fill="#fff"/><circle cx="5" cy="7" r="3.500" fill="#fff"/>','Réglages'),
       iosReglages:()=>reglages(0), iosReglagesBas:()=>reglages(186),

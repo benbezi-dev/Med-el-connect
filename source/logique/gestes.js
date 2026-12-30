@@ -68,6 +68,9 @@ export const GESTES = {
   'ak-audiostream': page(150, 214), 'ak-configurer': page(150, 128), 'ak-cote': page(150, 184), 'ak-deux': page(150, 234),
   'ak-aides': page(150, 262), 'ak-suivant': page(160, 320, 180, 50), 'ak-relier': page(160, 320, 180, 50),
   'ak-nom': page(160, 234, 180, 52), 'ak-jumeler': page(210, 276, 104, 52),
+  // Ajouter un processeur dans AudioKey.
+  'android-localisation': page(238, 127, 60, 56), 'ios-position': page(222, 286), 'ak-ajouter': page(236, 270, 208, 52),
+  'ak-directe': page(238, 236), 'ak-boitier': page(238, 172), 'ak-valider': page(210, 306, 100, 52),
   ecouter: { type: 'toucher', de: [160, 288], zone: [118, 246, 84, 84], avant: { mus: 1 }, apres: { mus: 1, joue: 1 } },
 };
 

@@ -9,7 +9,7 @@
     // Sonnet 3, Bluetooth intégré — vidéos P-QCeVF8DRE (iOS), xgRZCRpKlKY (Android).
     // Une action par écran, gestes animés. Textes et sources : source/donnees/gestes-telephone.json.
     const gestes=(cle,st,plus)=>Logique.etapesGestes(DONNEES['gestes-telephone'],cle).map(e=>({...e,...((e.variantes||{})[st.marque]||{}),geste:'',tel:e.geste,parMarque:!!e.variantes,
-      rondo:cle.startsWith('adaptateur'), appareil:cle.startsWith('sonnet3-aide-')?'Aide auditive':cle.startsWith('sonnet3')?'Sonnet 3':'AudioStream', ...(plus[e.geste]||{})}));
+      rondo:cle.startsWith('adaptateur'), appareil:cle.endsWith('-boitier')?'AudioLink':cle.startsWith('sonnet3-aide-')?'Aide auditive':cle.startsWith('sonnet3')?'Sonnet 3':'AudioStream', ...(plus[e.geste]||{})}));
     // Le guide et les gestes sont souvent sur le même téléphone.
     const memeTel=(a,b)=>({ic:'phone',t:'Ce guide est sur le même téléphone ?',s:'Regardez d’abord les étapes '+a+' à '+b+', puis faites-les d’affilée. Votre place ici est gardée.'});
     const jumeau=(id,quoi)=>br('Une aide auditive de l’autre côté ?','Android 12 ou plus et aide auditive compatible ASHA : '+quoi+' <a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Vidéo</a>');
@@ -45,6 +45,10 @@
           ecrans: apple?[]:[{e:'options',tap:[50,83.3],legende:'Aides auditives → Starkey + AudioStream'},{e:'bimodalAS',tap:[73,95],legende:'Lisez puis touchez Suivant'}],
           pro: apple?'Les vidéos AudioStream ne traitent le streaming bimodal que sous Android 12 ou plus.':'Bimodal : Android 12+ et aide auditive ASHA ; appareils testés sur <b>'+id.liste+'</b>.'}});
     };
+    // AudioKey : ajouter un processeur.
+    const akSteps=(apple,st)=>gestes('audiokey-'+(apple?'iphone':'android')+(st.appareil==='s1'?'-boitier':''),st,{
+      balayer:{tip:memeTel(1,8)}, 'ios-reglages':{tip:memeTel(1,6)},
+      'ak-directe':st.appareil==='s2'?{branches:[br('Votre Sonnet 2 est un modèle Me1512 ou Me1522 ?','Il ne se connecte pas sans boîtier : choisissez <b>AudioLink</b>. Pour connaître votre modèle : <a href="https://go.medel.com/SONNET2-Version-C" target="_blank" rel="noopener">page MED-EL</a>.')]}:{}});
     return {
     home:{type:'menu',eyebrow:'Bonjour',title:'Qui a besoin d\u2019<em style="font-style:italic;color:var(--accent)">aide</em> ?',lede:'L\u2019assistant s\u2019adapte : marche \u00e0 suivre pour le porteur, rep\u00e8res techniques pour le professionnel.',
       options:[
@@ -248,28 +252,10 @@
         {scene:'remote-ok',h:'Vérifier la validation',p:'Une flèche de validation apparaît à l’écran.',fb:{ok:'La flèche « validé » est affichée — c’est bon !',retry:'Sinon, retirez la pile de la télécommande et recommencez.'}}
       ],
       done:{h:'Télécommande appairée',p:'Votre FineTuner Echo est prêt à piloter votre processeur.'}},
+    // Sonnet 1 : AudioKey passe par le boîtier AudioLink. Les autres se connectent sans boîtier.
     opt2:{type:'steps',crumb:'Application AudioKey',trail:'AudioKey',title:'Application AudioKey',platform:true,
-      stepsAndroid:[
-        {scene:'phone-bt',h:'Activer localisation & Bluetooth',p:'Sur Android, assurez-vous que la <b>géolocalisation</b> et le <b>Bluetooth</b> sont activés avant d’aller plus loin.'},
-        {scene:'phone-app',h:'Ouvrir et se connecter',p:'Ouvrez l’application AudioKey et connectez-vous.'},
-        {scene:'phone-app',h:'Ajouter un audio processeur',p:'Dans le <b>Profil d’utilisateur</b>, touchez le bouton rouge <b>Ajouter un audio processeur</b>.',
-          ecrans:[{e:'profil',tap:[50,61],legende:'Touchez Ajouter un audio processeur'}]},
-        {scene:'success',h:'Choisir le type de connexion',p:'Choisissez <b>AudioLink</b> si vous passez par votre AudioLink, ou <b>Directe</b> (Bluetooth basse consommation) pour vous connecter sans boîtier. Touchez <b>Suivant</b> et suivez les instructions.',
-          p2:'Refaites la même chose avec votre second processeur si vous en avez un.',
-          ecrans:[{e:'type',tap:[83,57.3],legende:'Directe : sans boîtier'},{e:'type',tap:[69,88],legende:'Puis Suivant'}],
-          tip:{ic:'sliders',t:'Ce que permet AudioKey',s:'Naviguer dans vos réglages, régler le volume et la sensibilité.'}}
-      ],
-      stepsApple:[
-        {scene:'phone-app',h:'Autoriser la position',p:'<b>Réglages</b> → <b>Applications</b> → <b>AudioKey</b> → <b>Position</b>, cochez <b>« Toujours »</b>. Activez ensuite le <b>Bluetooth</b>.'},
-        {scene:'phone-app',h:'Ouvrir et se connecter',p:'Ouvrez l’application AudioKey et connectez-vous.'},
-        {scene:'phone-app',h:'Ajouter un audio processeur',p:'Dans le <b>Profil d’utilisateur</b>, touchez le bouton rouge <b>Ajouter un audio processeur</b>.',
-          ecrans:[{e:'profil',tap:[50,61],legende:'Touchez Ajouter un audio processeur'}]},
-        {scene:'success',h:'Choisir le type de connexion',p:'Choisissez <b>AudioLink</b> si vous passez par votre AudioLink, ou <b>Directe</b> (Bluetooth basse consommation) pour vous connecter sans boîtier. Touchez <b>Suivant</b> et suivez les instructions.',
-          p2:'Refaites la même chose avec votre second processeur si vous en avez un.',
-          ecrans:[{e:'type',tap:[83,57.3],legende:'Directe : sans boîtier'},{e:'type',tap:[69,88],legende:'Puis Suivant'}],
-          tip:{ic:'sliders',t:'Ce que permet AudioKey',s:'Naviguer dans vos réglages, régler le volume et la sensibilité.'}}
-      ],
-      done:{h:'AudioKey est prête',p:'Vous pouvez piloter vos processeurs depuis votre téléphone.'}},
+      stepsAndroid:(st)=>akSteps(false,st), stepsApple:(st)=>akSteps(true,st),
+      done:{h:'Terminez à l’écran',p:'Suivez les instructions d’AudioKey jusqu’au bout. Vous pourrez ensuite régler le volume et la sensibilité depuis le téléphone. Un second processeur ? Refaites les mêmes étapes pour lui.'}},
     opt3:{type:'menu',crumb:'Connexion du processeur',trail:'Option 3',eyebrow:'Option 3',title:'Quel <em style="font-style:italic;color:var(--accent)">processeur</em> ?',lede:'Le choix dépend de votre modèle.',
       options:[
         {to:'sonnet3',n:'1',title:'Sonnet 3',sub:'Bluetooth intégré'},
