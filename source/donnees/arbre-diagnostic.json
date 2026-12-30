@@ -180,11 +180,11 @@
   ],
   "options": [
    {
-    "label": "Aucune LED, rien ne se passe",
+    "label": "Aucun voyant, et la batterie reste vide",
     "next": "q_charge_2"
    },
    {
-    "label": "La LED clignote anormalement",
+    "label": "Le voyant clignote ou change de couleur",
     "next": "diag_charge_led_error"
    },
    {
@@ -192,48 +192,50 @@
     "next": "diag_charge_battery"
    },
    {
-    "label": "Charge normale mais autonomie très courte",
+    "label": "Charge normale, mais moins de 10 heures d'autonomie",
     "next": "diag_charge_battery"
    }
-  ]
+  ],
+  "sub": "Pendant la charge, un voyant orange reste allumé. Il s'éteint quand la batterie est pleine."
  },
  "q_charge_2": {
   "id": "q_charge_2",
   "type": "choice",
   "eyebrow": "Charge par induction",
   "device": "rondo3",
-  "question": "Le chargeur est-il alimenté ? (témoin lumineux visible)",
+  "question": "Le chargeur sans fil est-il bien branché ?",
   "highlights": [
    "charging_coil"
   ],
   "options": [
    {
-    "label": "Non, aucun témoin sur le chargeur",
+    "label": "Non, ou je ne suis pas sûr",
     "next": "diag_charger_power"
    },
    {
-    "label": "Oui, le chargeur est bien alimenté",
+    "label": "Oui, il est bien branché",
     "next": "q_charge_3"
    }
-  ]
+  ],
+  "sub": "Le câble USB relie le chargeur à l'adaptateur mural. Ce chargeur n'est pas fabriqué par MED-EL : son propre voyant dépend du modèle."
  },
  "q_charge_3": {
   "id": "q_charge_3",
   "type": "choice",
   "eyebrow": "Charge par induction",
   "device": "rondo3",
-  "question": "Avez-vous essayé de repositionner le Rondo 3 bien centré sur le chargeur ?",
-  "sub": "L'induction nécessite un alignement précis de la bobine.",
+  "question": "Avez-vous reposé le Rondo 3 bien au centre du chargeur ?",
+  "sub": "Le voyant de charge et le logo MED-EL doivent être tournés vers le haut.",
   "highlights": [
    "charging_coil"
   ],
   "options": [
    {
-    "label": "Oui, repositionné — toujours rien",
+    "label": "Oui, toujours rien",
     "next": "diag_charge_coil"
    },
    {
-    "label": "Non, pas encore essayé",
+    "label": "Non, pas encore",
     "next": "diag_charge_reposition"
    }
   ]
@@ -243,29 +245,30 @@
   "type": "choice",
   "eyebrow": "Maintien de l'aimant",
   "device": "rondo3",
-  "question": "Quand vous retirez l'aimant et observez son logement, que voyez-vous ?",
+  "question": "Sans retirer l'aimant, regardez-le de près. Que voyez-vous ?",
   "highlights": [
    "magnet",
    "magnet_thread"
   ],
   "options": [
    {
-    "label": "Un morceau de plastique coincé dans le pas de vis",
+    "label": "Un morceau de plastique coincé autour de l'aimant",
     "next": "diag_magnet_debris"
    },
    {
-    "label": "L'ergot de maintien semble cassé ou tordu",
+    "label": "L'aimant bouge, ou sa fixation semble cassée",
     "next": "diag_magnet_ergot"
    },
    {
-    "label": "Tout semble intact mais l'aimant tombe quand même",
+    "label": "Tout semble intact, mais le processeur tombe",
     "next": "q_magnet_2"
    },
    {
     "label": "L'aimant lui-même est abîmé",
     "next": "diag_magnet_replace"
    }
-  ]
+  ],
+  "sub": "MED-EL demande de ne pas retirer ni changer l'aimant vous-même. C'est votre centre qui s'en charge."
  },
  "q_magnet_2": {
   "id": "q_magnet_2",
@@ -273,7 +276,7 @@
   "eyebrow": "Maintien de l'aimant",
   "device": "rondo3",
   "question": "Avez-vous récemment changé d'aimant, de coiffure, ou eu une variation de poids ?",
-  "sub": "La force d'aimant dépend de l'épaisseur des tissus au-dessus de l'implant.",
+  "sub": "La force nécessaire dépend de l'épaisseur de la peau au-dessus de l'implant.",
   "highlights": [
    "magnet"
   ],
@@ -313,7 +316,7 @@
   "type": "choice",
   "eyebrow": "Son absent",
   "device": "rondo3",
-  "question": "Le processeur s'allume-t-il (LED visible au démarrage) ?",
+  "question": "Le processeur s'allume-t-il ?",
   "highlights": [
    "led"
   ],
@@ -323,24 +326,25 @@
     "next": "q_sound_2"
    },
    {
-    "label": "Non, aucune LED",
+    "label": "Non, aucun voyant",
     "next": "diag_sound_off"
    }
-  ]
+  ],
+  "sub": "Appuyez 2 secondes sur le bouton. Un voyant blanc apparaît, puis un voyant bleu clignote selon le programme."
  },
  "q_sound_2": {
   "id": "q_sound_2",
   "type": "choice",
   "eyebrow": "Son absent",
   "device": "rondo3",
-  "question": "L'aimant tient-il bien en place sur la tête, contre l'implant ?",
-  "sub": "Sans contact magnétique correct, aucun signal n'est transmis.",
+  "question": "Le processeur est-il bien posé sur l'implant ?",
+  "sub": "Si un voyant rouge clignote, le processeur ne trouve pas l'implant. Déplacez-le doucement.",
   "highlights": [
    "magnet"
   ],
   "options": [
    {
-    "label": "Oui, parfaitement positionné",
+    "label": "Oui, il est bien en place",
     "next": "q_sound_3"
    },
    {
@@ -354,14 +358,14 @@
   "type": "choice",
   "eyebrow": "Son absent",
   "device": "rondo3",
-  "question": "Avez-vous changé les protections de microphones récemment ?",
-  "sub": "Les Microphone Cover s'encrassent et bloquent le son. Remplacement tous les 1 à 3 mois recommandé.",
+  "question": "Avez-vous changé le couvercle du Rondo 3 depuis moins de 3 mois ?",
+  "sub": "Le couvercle protège les microphones. MED-EL demande de le remplacer tous les 3 mois.",
   "highlights": [
    "microphones"
   ],
   "options": [
    {
-    "label": "Non, plus de 3 mois",
+    "label": "Non, il a plus de 3 mois",
     "next": "diag_sound_mic_covers"
    },
    {
@@ -375,7 +379,7 @@
   "type": "choice",
   "eyebrow": "Son absent",
   "device": "rondo3",
-  "question": "Avez-vous essayé de changer de programme (P1, P2, P3…) ?",
+  "question": "Avez-vous essayé un autre programme ?",
   "options": [
    {
     "label": "Oui, aucun programme ne donne de son",
@@ -385,7 +389,8 @@
     "label": "Non, je vais essayer",
     "next": "diag_sound_program"
    }
-  ]
+  ],
+  "sub": "Le Rondo 3 peut avoir jusqu'à 4 programmes. On en change avec la télécommande FineTuner Echo ou l'application AudioKey."
  },
  "q_noise_1": {
   "id": "q_noise_1",
@@ -398,25 +403,26 @@
   ],
   "options": [
    {
-    "label": "Sifflement aigu continu (type Larsen)",
+    "label": "Sifflement aigu et continu",
     "next": "q_noise_feedback"
    },
    {
-    "label": "Grésillements intermittents",
+    "label": "Grésillements ou bruits secs, par moments",
     "next": "q_noise_crackle"
    },
    {
-    "label": "Bruit dans le vent uniquement",
+    "label": "Bruit de souffle, seulement dans le vent",
     "next": "diag_noise_wind"
    }
-  ]
+  ],
+  "sub": "Son trop fort ou désagréable ? Retirez tout de suite le processeur et appelez votre centre."
  },
  "q_noise_feedback": {
   "id": "q_noise_feedback",
   "type": "choice",
   "eyebrow": "Bruits parasites",
   "device": "rondo3",
-  "question": "Le sifflement apparaît-il quand vous portez un chapeau, casque ou appuyez près de l'aimant ?",
+  "question": "Le sifflement apparaît-il avec un chapeau, un casque ou la main près du processeur ?",
   "highlights": [
    "magnet"
   ],
@@ -436,8 +442,8 @@
   "type": "choice",
   "eyebrow": "Bruits parasites",
   "device": "rondo3",
-  "question": "Les protections de microphones sont-elles propres et sèches ?",
-  "sub": "Humidité, sueur ou poussière dans les Mic Covers = grésillements typiques.",
+  "question": "Le couvercle du Rondo 3 est-il propre, sec et changé depuis moins de 3 mois ?",
+  "sub": "Un couvercle sale ou mouillé peut dégrader le son.",
   "highlights": [
    "microphones"
   ],
@@ -447,7 +453,7 @@
     "next": "diag_noise_mic_covers"
    },
    {
-    "label": "Oui, propres et neuves",
+    "label": "Oui",
     "next": "diag_noise_electrode"
    }
   ]
@@ -722,13 +728,13 @@
   "eyebrow": "Le processeur ne s'allume pas",
   "device": "sonnet",
   "question": "Avec quel type d'alimentation testez-vous le Sonnet ?",
-  "sub": "Le Sonnet fonctionne avec piles zinc-air PR675 ou une batterie rechargeable dédiée.",
+  "sub": "Le Sonnet fonctionne avec deux piles zinc-air 675 ou une batterie rechargeable MED-EL.",
   "highlights": [
    "battery"
   ],
   "options": [
    {
-    "label": "Piles zinc-air (PR675)",
+    "label": "Piles zinc-air 675",
     "next": "q_son_power_zinc"
    },
    {
@@ -764,7 +770,7 @@
   "eyebrow": "Piles zinc-air",
   "device": "sonnet",
   "question": "Avez-vous essayé un autre paquet de piles neuves ?",
-  "sub": "Les piles zinc-air ont une durée de vie limitée même neuves (humidité, péremption).",
+  "sub": "Même neuves, des piles périmées ou déjà ouvertes peuvent être vides.",
   "highlights": [
    "battery"
   ],
@@ -784,38 +790,39 @@
   "type": "choice",
   "eyebrow": "Batterie rechargeable",
   "device": "sonnet",
-  "question": "La batterie a-t-elle été chargée à 100 % et le témoin du chargeur fonctionne-t-il ?",
+  "question": "La batterie a-t-elle fait une charge complète ?",
   "highlights": [
    "battery"
   ],
   "options": [
    {
-    "label": "Oui, pleinement chargée",
+    "label": "Oui, le voyant s'est éteint",
     "next": "q_son_power_contacts"
    },
    {
-    "label": "Non / chargeur sans témoin",
+    "label": "Non, ou le chargeur ne s'allume pas",
     "next": "diag_son_rech_charge"
    }
-  ]
+  ],
+  "sub": "Pendant la charge, le voyant du chargeur reste allumé. Il s'éteint à la fin."
  },
  "q_son_power_contacts": {
   "id": "q_son_power_contacts",
   "type": "choice",
   "eyebrow": "Contacts batterie",
   "device": "sonnet",
-  "question": "Les contacts dorés du compartiment batterie sont-ils propres et brillants ?",
-  "sub": "Cérumen, oxydation ou dépôts blanchâtres bloquent le contact électrique.",
+  "question": "Les contacts de la batterie sont-ils propres et secs ?",
+  "sub": "Regardez les petites pièces métalliques du compartiment, sans les toucher avec les doigts.",
   "highlights": [
    "battery"
   ],
   "options": [
    {
-    "label": "Oui, parfaitement propres",
+    "label": "Oui, propres et secs",
     "next": "diag_son_power_internal"
    },
    {
-    "label": "Non, traces visibles",
+    "label": "Non, je vois des traces",
     "next": "diag_son_power_contacts"
    }
   ]
@@ -826,7 +833,7 @@
   "eyebrow": "Maintien de l'aimant",
   "device": "sonnet",
   "question": "Avez-vous récemment changé d'aimant, de coiffure, ou eu une variation de poids ?",
-  "sub": "La force de l'aimant Sonnet (échelle 0 à 5) doit être adaptée à l'épaisseur de la peau.",
+  "sub": "La force de l'aimant va de 1 (faible) à 5 (forte). Elle dépend de l'épaisseur de la peau.",
   "highlights": [
    "coil_magnet"
   ],
@@ -846,7 +853,7 @@
   "type": "choice",
   "eyebrow": "Maintien de l'aimant",
   "device": "sonnet",
-  "question": "L'aimant a-t-il été exposé à un IRM, un portique ou un choc magnétique ?",
+  "question": "L'aimant a-t-il été exposé à un champ magnétique très fort, comme une IRM ?",
   "highlights": [
    "coil_magnet"
   ],
@@ -907,14 +914,14 @@
   "type": "choice",
   "eyebrow": "Son grésille",
   "device": "sonnet",
-  "question": "Avez-vous d'abord changé les couvre-microphones et séché le processeur ?",
-  "sub": "À faire avant tout envoi : un couvre-microphones usé ou de l'humidité peuvent dégrader le son.",
+  "question": "Avez-vous changé le couvre-microphones, puis essayé un autre câble d'antenne ?",
+  "sub": "MED-EL conseille ces essais avant de contacter votre centre.",
   "highlights": [
    "mic_cover"
   ],
   "options": [
    {
-    "label": "Oui, problème persiste après ces gestes",
+    "label": "Oui, le bruit continue",
     "next": "q_son_crackle_age_2"
    },
    {
@@ -959,25 +966,26 @@
   ],
   "options": [
    {
-    "label": "Sifflement aigu continu (type Larsen)",
+    "label": "Sifflement aigu et continu",
     "next": "q_son_noise_feedback"
    },
    {
-    "label": "Grésillements intermittents",
+    "label": "Grésillements ou bruits secs, par moments",
     "next": "q_son_crackle_age_1"
    },
    {
-    "label": "Bruit dans le vent uniquement",
+    "label": "Bruit de souffle, seulement dans le vent",
     "next": "diag_son_noise_wind"
    }
-  ]
+  ],
+  "sub": "Son trop fort ou désagréable ? Retirez tout de suite le processeur et appelez votre centre."
  },
  "q_son_noise_feedback": {
   "id": "q_son_noise_feedback",
   "type": "choice",
   "eyebrow": "Bruits parasites",
   "device": "sonnet",
-  "question": "Le sifflement apparaît-il quand vous portez un chapeau, casque ou appuyez sur l'antenne ?",
+  "question": "Le sifflement apparaît-il avec un chapeau, un casque ou la main près du processeur ?",
   "highlights": [
    "coil"
   ],
@@ -1054,15 +1062,16 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "rondo3",
-  "title": "Batterie en fin de cycle de vie",
-  "summary": "Une charge qui s'interrompt ou une autonomie très réduite indique généralement une batterie lithium-ion en fin de cycle (typiquement après 2 à 3 ans d'usage quotidien).",
+  "title": "Batterie à faire vérifier",
+  "summary": "MED-EL prévoit une batterie qui dure au moins 5 ans. Si le Rondo 3 tient moins de 10 heures après une charge complète, il faut le faire contrôler.",
   "highlights": [
    "charging_coil"
   ],
   "actions": [
-   "Contacter votre centre d'implantation pour planifier un remplacement de batterie",
-   "Conserver la fonction d'urgence avec le boîtier piles si disponible",
-   "MED-EL prend en charge le remplacement dans le cadre du suivi"
+   "Faites d'abord une charge complète : elle prend de 2 h 30 à 4 heures",
+   "Contactez votre centre d'implantation si l'autonomie reste inférieure à 10 heures",
+   "N'essayez pas de remplacer la batterie : elle est intégrée au processeur",
+   "En dépannage, le Mini Battery Pack et une pile AAA alimentent aussi le Rondo 3, si vous en avez un"
   ]
  },
  "diag_charge_led_error": {
@@ -1070,15 +1079,15 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "rondo3",
-  "title": "Erreur de charge signalée par la LED",
-  "summary": "Un clignotement anormal lors de la mise en charge correspond à un code d'erreur du chargeur ou du processeur.",
+  "title": "Voyant de charge inhabituel",
+  "summary": "MED-EL décrit un seul voyant de charge : orange et fixe. Un autre signal est à montrer à votre centre.",
   "highlights": [
    "led"
   ],
   "actions": [
-   "Notez la séquence de clignotements (couleur, nombre, rythme)",
-   "Référez-vous au manuel utilisateur Rondo 3, section codes lumineux",
-   "Contactez le support MED-EL avec ce code pour orientation précise"
+   "Reposez le Rondo 3 bien au centre du chargeur, logo vers le haut",
+   "Si le voyant continue, filmez-le ou notez sa couleur et son rythme",
+   "Contactez votre centre d'implantation avec cette description"
   ]
  },
  "diag_charger_power": {
@@ -1090,8 +1099,9 @@
   "summary": "Le problème vient probablement de la source d'alimentation, pas du Rondo 3.",
   "actions": [
    "Vérifiez la prise murale avec un autre appareil",
-   "Testez un autre câble USB-C / adaptateur secteur",
-   "Si l'alimentation fonctionne ailleurs : le chargeur peut être défectueux, contactez MED-EL"
+   "Vérifiez les deux bouts du câble USB, puis essayez un autre câble ou un autre adaptateur",
+   "Vous pouvez aussi charger le Rondo 3 avec son câble de charge et une batterie externe",
+   "Si rien ne fonctionne, contactez votre centre d'implantation"
   ]
  },
  "diag_charge_reposition": {
@@ -1099,32 +1109,33 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Repositionnement à essayer",
-  "summary": "La charge par induction nécessite un alignement précis entre la bobine du Rondo 3 et celle du chargeur.",
+  "title": "Reposer le processeur au centre",
+  "summary": "La charge sans fil ne démarre que si le Rondo 3 est bien placé sur le chargeur.",
   "highlights": [
    "charging_coil"
   ],
   "actions": [
-   "Retirez le Rondo 3, attendez 5 secondes",
-   "Replacez-le bien à plat, centré sur le pad de charge",
-   "Vérifiez qu'aucun objet métallique ne se trouve entre les deux",
-   "Si le problème persiste, revenez en arrière pour continuer le diagnostic"
+   "Posez-le au centre du chargeur, logo MED-EL et voyant vers le haut",
+   "Écartez tout objet métallique, comme un clip de fixation : l'aimant l'attire",
+   "Le voyant orange s'allume : la charge a démarré",
+   "Sinon, revenez en arrière pour continuer le diagnostic"
   ]
  },
  "diag_charge_coil": {
   "id": "diag_charge_coil",
   "type": "diagnosis",
-  "severity": "critical",
+  "severity": "warning",
   "device": "rondo3",
-  "title": "Bobine de charge probablement défectueuse",
-  "summary": "Si le chargeur fonctionne et que le repositionnement n'a rien donné, la bobine d'induction interne du Rondo 3 ou son électronique de charge est en cause. Réparation en atelier nécessaire.",
+  "title": "Le Rondo 3 ne charge pas",
+  "summary": "Le chargeur est branché et le processeur bien placé, mais la charge ne démarre pas. Un dernier essai permet de savoir d'où vient la panne.",
   "highlights": [
    "charging_coil"
   ],
   "actions": [
-   "Contactez immédiatement votre centre d'implantation",
-   "Demandez un processeur de prêt en attendant la réparation",
-   "Contactez aussi le SAV avec le bouton en bas de cet écran"
+   "Essayez le câble de charge du Rondo 3, branché à une batterie externe ou à un adaptateur",
+   "S'il charge avec le câble, le chargeur sans fil est sans doute en cause",
+   "S'il ne charge pas non plus, contactez votre centre d'implantation",
+   "Demandez si un processeur de prêt est possible"
   ]
  },
  "diag_magnet_debris": {
@@ -1132,16 +1143,15 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "rondo3",
-  "title": "Débris dans le pas de vis de l'aimant",
-  "summary": "Un fragment de plastique est coincé dans le filetage. L'aimant ne peut plus être vissé correctement.",
+  "title": "Débris autour de l'aimant",
+  "summary": "Un fragment coincé peut empêcher l'aimant de se verrouiller.",
   "highlights": [
    "magnet_thread"
   ],
   "actions": [
-   "NE PAS forcer pour visser un aimant par-dessus — risque d'aggraver",
-   "Le retrait du débris doit être fait par le fabricant ou en atelier MED-EL",
-   "Contactez votre centre pour expédition en SAV",
-   "Utilisez un Rondo de prêt en attendant"
+   "Ne forcez pas et ne retirez pas l'aimant",
+   "Prenez une photo, sans rien démonter",
+   "Contactez votre centre d'implantation : il a l'outil prévu pour l'aimant"
   ]
  },
  "diag_magnet_ergot": {
@@ -1149,15 +1159,16 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "rondo3",
-  "title": "Ergot de maintien endommagé",
-  "summary": "L'ergot qui maintient l'aimant en position est cassé ou tordu. La pièce ne peut plus assurer son rôle, l'aimant se dévisse spontanément.",
+  "title": "Fixation de l'aimant à vérifier",
+  "summary": "L'aimant se verrouille par un quart de tour. S'il bouge, il peut se détacher.",
   "highlights": [
    "magnet"
   ],
   "actions": [
-   "Réparation en atelier MED-EL nécessaire (pièce non remplaçable par l'utilisateur)",
-   "Contactez votre centre d'implantation",
-   "Conservez la pièce cassée si elle s'est détachée — utile au SAV"
+   "Ne portez pas le processeur si l'aimant risque de tomber",
+   "Gardez l'aimant loin des enfants et des objets métalliques",
+   "Si une pièce s'est détachée, conservez-la",
+   "Contactez votre centre d'implantation"
   ]
  },
  "diag_magnet_replace": {
@@ -1165,15 +1176,15 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Aimant à remplacer",
-  "summary": "Les aimants Rondo 3 sont des pièces consommables disponibles en plusieurs forces. Un aimant abîmé peut être remplacé sans renvoyer le processeur.",
+  "title": "Aimant à faire remplacer",
+  "summary": "Votre centre peut changer l'aimant du Rondo 3. MED-EL demande de ne pas le faire vous-même.",
   "highlights": [
    "magnet"
   ],
   "actions": [
-   "Demandez un nouvel aimant à votre centre d'implantation",
-   "Précisez la force actuelle utilisée (gravée sur l'aimant)",
-   "Vérifiez aussi l'état de l'ergot avant remontage"
+   "Contactez votre centre d'implantation",
+   "La force est marquée au dos de l'aimant : comptez les losanges ou les ronds, de 1 à 5",
+   "N'utilisez pas le processeur si l'aimant est cassé"
   ]
  },
  "diag_magnet_strength": {
@@ -1181,15 +1192,15 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Force d'aimant probablement insuffisante",
-  "summary": "Une variation de poids, un changement de coiffure ou un nouvel aimant de force différente peuvent expliquer un maintien insuffisant.",
+  "title": "Force d'aimant à revoir",
+  "summary": "Si le processeur tombe souvent, l'aimant est peut-être trop faible.",
   "highlights": [
    "magnet"
   ],
   "actions": [
-   "Consultez votre centre pour essayer un aimant de force supérieure",
-   "Attention : un aimant trop fort peut provoquer rougeurs ou douleurs cutanées",
-   "Le bon réglage = maintien sûr SANS marque rouge après 1h de port"
+   "Contactez votre centre pour essayer un aimant plus fort",
+   "Ne changez pas l'aimant vous-même",
+   "Un aimant trop fort peut irriter la peau. En cas de rougeur ou de douleur, retirez le processeur et appelez votre centre"
   ]
  },
  "diag_magnet_strength_check": {
@@ -1197,15 +1208,15 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Vérification de la force et de la peau",
-  "summary": "Sans cause évidente, plusieurs facteurs sont à investiguer : démagnétisation lente, modification cutanée, ou usure des pièces.",
+  "title": "Force et peau à faire vérifier",
+  "summary": "Sans cause évidente, votre centre peut contrôler la force de l'aimant et l'état de la peau.",
   "highlights": [
    "magnet"
   ],
   "actions": [
-   "Rendez-vous au centre pour un test de force d'aimant et inspection cutanée",
-   "Photographiez le logement aimant et le pas de vis avant la consultation",
-   "Notez si le problème est progressif ou subit"
+   "Prenez rendez-vous avec votre centre d'implantation",
+   "Notez si le processeur tombe plus souvent qu'avant, et dans quelles situations",
+   "En cas de rougeur ou de douleur, retirez le processeur et appelez votre centre"
   ]
  },
  "diag_crack_magnet": {
@@ -1213,17 +1224,18 @@
   "type": "diagnosis",
   "severity": "critical",
   "device": "rondo3",
-  "title": "Fissure provenant de l'aimant — boîtier compromis",
-  "summary": "Une fissure rayonnant depuis l'aimant indique généralement un sur-serrage ou une fragilité du boîtier. L'étanchéité du Rondo 3 (IP68 à l'état neuf) n'est plus garantie.",
+  "title": "Fissure autour de l'aimant",
+  "summary": "Le boîtier n'est plus garanti étanche, et l'aimant peut se détacher.",
   "highlights": [
    "magnet",
    "casing_top"
   ],
   "actions": [
-   "ARRÊTEZ d'utiliser le processeur en environnement humide (sueur, douche, pluie)",
-   "Contactez votre centre d'implantation en urgence",
-   "Demandez un processeur de prêt immédiatement",
-   "Le boîtier complet devra être remplacé en atelier MED-EL"
+   "N'allumez pas et ne portez pas un processeur dont une pièce est cassée ou se détache",
+   "Protégez-le de l'eau et de la transpiration",
+   "Prenez une photo de la fissure, sous une bonne lumière",
+   "Contactez votre centre d'implantation sans attendre",
+   "Demandez si un processeur de prêt est possible"
   ]
  },
  "diag_crack_impact": {
@@ -1231,15 +1243,16 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "rondo3",
-  "title": "Fissure suite à un choc",
-  "summary": "Une chute ou un impact localisé peut fissurer le boîtier sans endommager les circuits internes — mais l'étanchéité n'est plus garantie.",
+  "title": "Fissure après un choc",
+  "summary": "Même si le Rondo 3 fonctionne encore, il n'est plus garanti étanche.",
   "highlights": [
    "casing_side"
   ],
   "actions": [
-   "Évaluez l'étendue de la fissure (photo sous bonne lumière)",
-   "Évitez tout contact avec l'eau jusqu'à l'inspection",
-   "Contactez le centre d'implantation pour évaluation SAV"
+   "N'allumez pas et ne portez pas un processeur dont une pièce est cassée ou se détache",
+   "Protégez-le de l'eau et de la transpiration",
+   "Prenez une photo de la fissure, sous une bonne lumière",
+   "Contactez votre centre d'implantation sans attendre"
   ]
  },
  "diag_crack_progressive": {
@@ -1247,15 +1260,16 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "rondo3",
-  "title": "Fissure progressive — contrainte mécanique",
-  "summary": "Une fissure apparaissant sans choc identifié peut être due à une contrainte répétée ou à un défaut matière.",
+  "title": "Fissure apparue sans choc",
+  "summary": "La cause est à rechercher par le service technique. Le boîtier n'est plus garanti étanche.",
   "highlights": [
    "casing_side"
   ],
   "actions": [
-   "Notez la localisation précise et l'évolution de la fissure",
-   "Contactez MED-EL : une fissure progressive peut être couverte par la garantie fabricant",
-   "En attendant, protégez le processeur de l'humidité"
+   "N'allumez pas et ne portez pas un processeur dont une pièce est cassée ou se détache",
+   "Protégez-le de l'eau et de la transpiration",
+   "Prenez une photo de la fissure, sous une bonne lumière",
+   "Contactez votre centre d'implantation sans attendre"
   ]
  },
  "diag_sound_off": {
@@ -1264,15 +1278,15 @@
   "severity": "warning",
   "device": "rondo3",
   "title": "Le processeur ne s'allume pas",
-  "summary": "Aucune LED au démarrage = processeur hors tension. Causes possibles : batterie déchargée, problème d'alimentation interne, ou panne électronique.",
+  "summary": "Aucun voyant : la batterie est peut-être vide.",
   "highlights": [
    "led",
    "charging_coil"
   ],
   "actions": [
-   "Mettez le Rondo 3 en charge au moins 2 heures",
-   "Après charge complète, appuyez 2-3 secondes sur le bouton de mise en marche",
-   "Si toujours pas de LED : contactez votre centre, ou le SAV avec le bouton en bas de cet écran"
+   "Chargez complètement le Rondo 3 : il faut de 2 h 30 à 4 heures",
+   "Appuyez ensuite 2 secondes sur le bouton, au centre du processeur",
+   "Toujours aucun voyant ? Contactez votre centre, ou le SAV avec le bouton en bas de cet écran"
   ]
  },
  "diag_sound_mic_covers": {
@@ -1280,15 +1294,16 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Couvre-microphones à changer",
-  "summary": "Des couvre-microphones encrassés ou obturés gênent l'arrivée du son. Les changer est un geste simple à essayer en premier.",
+  "title": "Couvercle à changer",
+  "summary": "Un couvercle usé ou bouché gêne l'arrivée du son. Le changer est un geste simple.",
   "highlights": [
    "microphones"
   ],
   "actions": [
-   "Retirez les deux couvre-microphones (pastilles noires sur le dessus du boîtier)",
-   "Installez des Mic Covers neufs — disponibles en pharmacies hospitalières et chez votre audioprothésiste",
-   "À changer tous les 1 à 3 mois selon l'activité physique"
+   "Glissez un ongle dans la rainure, au-dessus de la prise, et soulevez le couvercle",
+   "Posez le couvercle neuf et appuyez jusqu'au clic",
+   "Vérifiez aussi que des cheveux ou un vêtement ne couvrent pas les microphones",
+   "Pas de couvercle neuf ? Demandez-le à votre centre"
   ]
  },
  "diag_sound_center": {
@@ -1296,15 +1311,16 @@
   "type": "diagnosis",
   "severity": "critical",
   "device": "rondo3",
-  "title": "Perte auditive totale — consultation urgente",
-  "summary": "Si aucun programme ne produit de son malgré une LED allumée et un aimant correctement positionné, une panne interne ou un problème de stimulation est probable.",
+  "title": "Toujours aucun son : appelez votre centre",
+  "summary": "Le processeur s'allume et il est bien placé, mais vous n'entendez rien. MED-EL demande de contacter votre centre immédiatement.",
   "highlights": [
    "led"
   ],
   "actions": [
    "Contactez votre centre d'implantation dès aujourd'hui",
-   "Demandez un processeur de prêt pour maintenir la continuité auditive",
-   "Apportez le Rondo 3 incriminé pour inspection immédiate"
+   "Si vous avez une FineTuner Echo, posez le Rondo 3 au dos et parlez : le voyant vert doit suivre votre voix",
+   "Donnez le résultat de ce test à votre centre",
+   "Demandez si un processeur de prêt est possible"
   ]
  },
  "diag_sound_program": {
@@ -1313,11 +1329,12 @@
   "severity": "info",
   "device": "rondo3",
   "title": "Changer de programme",
-  "summary": "Il est possible que le programme actuellement sélectionné soit configuré avec un volume très bas ou un mode silence.",
+  "summary": "Le programme en cours est peut-être réglé trop bas. Le bouton du Rondo 3 sert à l'allumer et à l'éteindre, pas à changer de programme.",
   "actions": [
-   "Appuyez sur le bouton de programme du Rondo 3 pour passer en P2, P3…",
-   "Vérifiez aussi le volume via AudioKey 2 s'il est disponible",
-   "Si aucun programme ne donne de son, revenez au diagnostic pour continuer"
+   "Changez de programme avec la FineTuner Echo ou l'application AudioKey",
+   "Montez doucement le volume avec le même outil",
+   "Le voyant bleu clignote une fois pour le programme 1, deux fois pour le 2",
+   "Si rien ne change, revenez en arrière pour continuer le diagnostic"
   ]
  },
  "diag_noise_wind": {
@@ -1325,15 +1342,15 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Bruit de vent — comportement normal",
-  "summary": "Un bruit de souffle uniquement dans le vent est normal sur tout microphone directif. Ce n'est pas une panne.",
+  "title": "Bruit de vent",
+  "summary": "Un souffle seulement dans le vent n'est pas une panne. Le processeur réduit ce bruit de lui-même, sans le supprimer.",
   "highlights": [
    "microphones"
   ],
   "actions": [
-   "Utilisez la fonction anti-vent si votre programme l'inclut (voir AudioKey 2)",
-   "Orientez-vous de façon à ne pas exposer directement les micros au vent",
-   "Si le bruit persiste en intérieur, consultez pour recalibrage"
+   "Tournez-vous pour abriter les microphones du vent",
+   "Si le souffle vous gêne, parlez-en à votre régleur",
+   "Si le bruit persiste à l'intérieur, revenez au diagnostic et choisissez un autre bruit"
   ]
  },
  "diag_noise_feedback_contact": {
@@ -1341,16 +1358,16 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Sifflement de contact (retour acoustique)",
-  "summary": "Un sifflement déclenché par un chapeau, un casque ou la main près de l'aimant est un retour acoustique classique. Ce n'est pas une panne électronique.",
+  "title": "Sifflement au contact",
+  "summary": "Un objet collé aux microphones peut changer le son que vous entendez.",
   "highlights": [
    "magnet",
    "microphones"
   ],
   "actions": [
-   "Augmentez la distance entre microphone et surface réfléchissante",
-   "Réduisez le volume via AudioKey 2 ou le programme en cours",
-   "Certains programmes anti-retour peuvent être activés par votre audioprothésiste"
+   "Écartez le chapeau, les cheveux ou la main des microphones",
+   "Baissez le volume avec la télécommande ou l'application AudioKey",
+   "Si le sifflement revient sans contact, contactez votre centre"
   ]
  },
  "diag_noise_feedback_internal": {
@@ -1358,12 +1375,12 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "rondo3",
-  "title": "Sifflement interne — investigation nécessaire",
-  "summary": "Un sifflement sans cause de contact peut indiquer un gain trop élevé, un problème de couplage électrique, ou une entrée analogique défaillante.",
+  "title": "Sifflement sans cause visible",
+  "summary": "Une application ne peut pas en trouver la cause. Votre centre peut contrôler le processeur et ses réglages.",
   "actions": [
-   "Réduisez le volume et testez sur tous les programmes",
-   "Notez si le sifflement est constant ou intermittent",
-   "Consultez votre audioprothésiste pour recalibrage ou nouveau fitting"
+   "Baissez le volume. Si le son reste désagréable, retirez le processeur",
+   "Changez de pièce : une télévision, un téléphone ou un portique peut perturber le son",
+   "Contactez votre centre et dites-lui quand le sifflement apparaît"
   ]
  },
  "diag_noise_mic_covers": {
@@ -1371,15 +1388,16 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Mic Covers à nettoyer ou changer",
-  "summary": "Des protections encrassées provoquent souvent des grésillements intermittents car elles créent une barrière partielle à l'entrée acoustique.",
+  "title": "Couvercle à changer",
+  "summary": "Un couvercle usé, sale ou mouillé peut dégrader le son.",
   "highlights": [
    "microphones"
   ],
   "actions": [
-   "Retirez et remplacez les Mic Covers",
-   "À défaut, essuyez délicatement avec un chiffon sec (ne jamais souffler dessus)",
-   "Testez immédiatement après remplacement"
+   "Remplacez le couvercle du Rondo 3. Ne nettoyez pas ses membranes : elles sont fragiles",
+   "S'il est mouillé, retirez-le et laissez le processeur sécher à l'air",
+   "N'utilisez jamais de kit de séchage avec un Rondo 3 : il peut l'abîmer",
+   "Refaites un essai dans une autre pièce, loin d'une télévision ou d'un téléphone"
   ]
  },
  "diag_noise_electrode": {
@@ -1388,7 +1406,7 @@
   "severity": "critical",
   "device": "rondo3",
   "title": "Grésillements persistants : à faire vérifier par votre centre",
-  "summary": "Les protections des microphones sont propres et sèches, et le bruit continue. Une application ne peut pas en trouver la cause : votre centre a les outils pour le faire.",
+  "summary": "Le couvercle est propre et récent, et le bruit continue. Une application ne peut pas en trouver la cause : votre centre a les outils pour le faire.",
   "actions": [
    "Contactez votre centre d'implantation sans attendre",
    "Notez quand les grésillements apparaissent, et à quelle fréquence",
@@ -1560,15 +1578,16 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "sonnet",
-  "title": "Couvre-microphone désolidarisé",
-  "summary": "Le couvre-microphone peut se desserrer après des chutes ou manipulations répétées. Sans couvre-micro en place, le microphone est exposé à la poussière et à l'humidité.",
+  "title": "Couvre-microphones mal fixé",
+  "summary": "Il protège les microphones de la saleté et de l'humidité.",
   "highlights": [
    "mic_cover"
   ],
   "actions": [
-   "Réenclipsez fermement le couvre-microphone en le glissant jusqu'au 'clic'",
-   "Si des clips sont cassés, le couvre-micro doit être remplacé — disponible auprès de votre centre",
-   "Ne pas utiliser le Sonnet sans couvre-micro : risque de panne microphone"
+   "Posez-le sur le processeur et appuyez jusqu'au clic",
+   "S'il est cassé ou ne tient pas, remplacez-le. Votre centre peut vous en fournir un",
+   "Pour le retirer, utilisez l'outil fourni par MED-EL, jamais un objet pointu",
+   "Attendez le nouveau couvre-microphones avant d'exposer le Sonnet à l'eau ou à la poussière"
   ]
  },
  "diag_son_zinc_wait": {
@@ -1577,14 +1596,15 @@
   "severity": "info",
   "device": "sonnet",
   "title": "Activer les piles zinc-air",
-  "summary": "Les piles zinc-air PR675 doivent être activées par exposition à l'air avant utilisation.",
+  "summary": "Ces piles fonctionnent avec l'air : elles ne démarrent qu'une fois la languette retirée.",
   "highlights": [
    "battery"
   ],
   "actions": [
-   "Retirez la languette adhésive des nouvelles piles",
-   "Attendez 1 à 2 minutes avant d'insérer les piles",
-   "Testez à nouveau — le Sonnet doit s'allumer dans les 5 secondes"
+   "Retirez la languette des deux piles",
+   "Laissez-les à l'air 1 à 2 minutes",
+   "Insérez-les dans le bon sens (repère +), puis remontez complètement le couvercle",
+   "Le voyant vert doit clignoter jusqu'à quatre fois"
   ]
  },
  "diag_son_zinc_swap": {
@@ -1598,9 +1618,10 @@
    "battery"
   ],
   "actions": [
-   "Ouvrez un nouveau paquet de piles PR675",
-   "Retirez la languette, attendez 2 minutes, et testez",
-   "Si le Sonnet ne s'allume toujours pas, passez à la vérification des contacts"
+   "Ouvrez un paquet neuf et vérifiez la date",
+   "Changez les deux piles en même temps",
+   "Retirez les languettes et insérez les piles dans le bon sens",
+   "Si le Sonnet ne s'allume pas, passez à la vérification des contacts"
   ]
  },
  "diag_son_rech_charge": {
@@ -1609,14 +1630,15 @@
   "severity": "info",
   "device": "sonnet",
   "title": "Charger la batterie rechargeable",
-  "summary": "La batterie rechargeable Sonnet doit être chargée via le chargeur dédié jusqu'à ce que le témoin indique une charge complète.",
+  "summary": "Une charge complète prend de 3 à 4 heures selon la batterie.",
   "highlights": [
    "battery"
   ],
   "actions": [
-   "Placez la batterie dans le chargeur MED-EL dédié",
-   "Attendez que le témoin passe au vert (charge complète, ~3h)",
-   "Insérez la batterie chargée dans le Sonnet et testez"
+   "Placez la batterie dans son chargeur MED-EL",
+   "Attendez que le voyant du chargeur s'éteigne : la charge est finie",
+   "Si le voyant ne s'allume pas, essayez une autre prise et un autre câble",
+   "Remettez la batterie, remontez le couvercle à fond et testez"
   ]
  },
  "diag_son_power_contacts": {
@@ -1625,27 +1647,29 @@
   "severity": "warning",
   "device": "sonnet",
   "title": "Nettoyer les contacts batterie",
-  "summary": "Des contacts dorés oxydés ou souillés empêchent le passage du courant.",
+  "summary": "Des contacts sales empêchent le courant de passer.",
   "highlights": [
    "battery"
   ],
   "actions": [
-   "Utilisez un coton-tige légèrement humecté d'alcool isopropylique (70°)",
-   "Nettoyez délicatement les contacts dorés dans le compartiment batterie",
-   "Laissez sécher 2 minutes avant d'insérer les piles/batterie"
+   "Retirez les piles ou la batterie",
+   "Frottez doucement les contacts avec un coton-tige à peine imbibé d'alcool",
+   "Essuyez, puis laissez sécher complètement",
+   "Remettez les piles ou la batterie et testez"
   ]
  },
  "diag_son_power_internal": {
   "id": "diag_son_power_internal",
   "type": "diagnosis",
-  "severity": "critical",
+  "severity": "warning",
   "device": "sonnet",
-  "title": "Panne interne probable",
-  "summary": "Si les piles sont bonnes et les contacts propres mais le Sonnet reste éteint, une panne électronique interne est probable.",
+  "title": "Un dernier essai, puis votre centre",
+  "summary": "Les piles et les contacts sont bons, mais le Sonnet reste éteint.",
   "actions": [
-   "Contactez votre centre d'implantation — prise en charge SAV à prévoir",
-   "Demandez un processeur de prêt pour ne pas rester sans entendre",
-   "Contactez aussi le SAV avec le bouton en bas de cet écran"
+   "Vérifiez que le couvercle de batterie est remonté complètement",
+   "Remplacez le câble d'antenne par un autre, si vous en avez un",
+   "Une pièce semble abîmée, ou rien ne change ? Contactez votre centre",
+   "Demandez si un processeur de prêt est possible"
   ]
  },
  "diag_son_magnet_strength": {
@@ -1653,15 +1677,15 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "sonnet",
-  "title": "Ajuster la force d'aimant",
-  "summary": "La force de l'aimant Sonnet (de 1 à 5) doit être adaptée à l'épaisseur des tissus, qui peut varier.",
+  "title": "Force d'aimant à revoir",
+  "summary": "Si l'antenne tombe souvent, l'aimant est peut-être trop faible.",
   "highlights": [
    "coil_magnet"
   ],
   "actions": [
-   "Consultez votre centre pour essayer un aimant de force supérieure",
-   "Si prise de poids ou changement de coiffure récent : la force doit souvent être augmentée",
-   "Critère : maintien stable sans trace rouge après 1h de port"
+   "Contactez votre centre pour essayer un aimant plus fort",
+   "Ne changez pas l'aimant vous-même",
+   "Un aimant trop fort peut irriter la peau. En cas de rougeur ou de douleur, retirez l'antenne et appelez votre centre"
   ]
  },
  "diag_son_magnet_demag": {
@@ -1669,15 +1693,16 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "sonnet",
-  "title": "Aimant potentiellement démagnétisé",
-  "summary": "L'exposition à un IRM, à un portique de sécurité ou à un fort champ magnétique peut réduire la force de l'aimant Sonnet.",
+  "title": "Aimant à faire contrôler",
+  "summary": "Un champ magnétique très fort, comme celui d'une IRM, peut abîmer un aimant pour toujours.",
   "highlights": [
    "coil_magnet"
   ],
   "actions": [
-   "L'aimant doit être remplacé — les aimants démagnétisés ne se rechargent pas",
-   "Contactez votre centre pour remplacement de l'aimant externe",
-   "Avant tout nouvel IRM : signalez votre implant cochléaire et demandez le protocole MED-EL"
+   "Contactez votre centre pour faire contrôler l'aimant et le processeur",
+   "N'entrez jamais dans une salle d'IRM avec le processeur ou l'antenne",
+   "Avant tout examen, signalez votre implant : des consignes MED-EL s'appliquent",
+   "Au portique de sécurité, éteignez le processeur"
   ]
  },
  "diag_son_magnet_strength_check": {
@@ -1685,14 +1710,15 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "sonnet",
-  "title": "Évaluation par le centre",
-  "summary": "Sans cause évidente, la force d'aimant et l'état cutané doivent être évalués en consultation.",
+  "title": "Force et peau à faire vérifier",
+  "summary": "Sans cause évidente, votre centre peut contrôler la force de l'aimant et l'état de la peau.",
   "highlights": [
    "coil_magnet"
   ],
   "actions": [
-   "Rendez-vous au centre pour test de force et inspection cutanée",
-   "Photographiez l'aimant et notez si le problème est constant ou lié à certaines activités"
+   "Prenez rendez-vous avec votre centre d'implantation",
+   "Notez si l'antenne tombe tout le temps ou pendant certaines activités",
+   "En cas de rougeur ou de douleur, retirez l'antenne et appelez votre centre"
   ]
  },
  "diag_son_shutoff_antenne": {
@@ -1746,15 +1772,16 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "sonnet",
-  "title": "Commencer par les gestes de base",
-  "summary": "Avant tout envoi en SAV, commencez par ces deux gestes d'entretien.",
+  "title": "Quatre essais, dans l'ordre",
+  "summary": "MED-EL conseille ces gestes pour les bruits secs et les grésillements. Testez le son après chacun.",
   "highlights": [
    "mic_cover"
   ],
   "actions": [
-   "Changez le couvre-microphones. MED-EL conseille de le faire tous les 3 mois, ou dès que le son se dégrade",
-   "Placez le Sonnet dans un déshumidificateur une nuit entière (piles retirées)",
-   "Testez le lendemain — si le son grésille encore, revenez pour continuer le diagnostic"
+   "Éteignez le Sonnet, rallumez-le, puis essayez dans une autre pièce",
+   "Changez le couvre-microphones. À faire tous les 3 mois, ou plus tôt s'il est sale",
+   "Remplacez le câble d'antenne, puis le boîtier de batterie, si vous en avez d'autres",
+   "Le soir, placez le Sonnet dans son kit de séchage, sans pile ni batterie"
   ]
  },
  "diag_son_crackle_repair": {
@@ -1762,15 +1789,14 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "sonnet",
-  "title": "Envoi en réparation — garantie probable",
-  "summary": "Un processeur de moins de 5 ans avec grésillements persistants après gestes de base est généralement couvert par la garantie MED-EL.",
+  "title": "À faire réparer, garantie probable",
+  "summary": "Le bruit continue après les gestes de base. Avant 5 ans, le processeur est généralement sous garantie.",
   "highlights": [
    "body"
   ],
   "actions": [
-   "Contactez votre centre d'implantation pour initier le dossier SAV",
-   "Préparez : numéro de série, date d'activation, description du problème",
-   "MED-EL prend en charge le transport et la réparation dans le cadre de la garantie"
+   "Contactez votre centre d'implantation, ou le SAV avec le bouton en bas de cet écran",
+   "Préparez le numéro de série, la date d'activation et la description du bruit"
   ]
  },
  "diag_son_crackle_quote": {
@@ -1778,15 +1804,14 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "sonnet",
-  "title": "Devis SAV — processeur hors garantie",
-  "summary": "Un processeur de plus de 5 ans n'est généralement plus sous garantie. Une réparation ou un remplacement peut être envisagé via un devis.",
+  "title": "À faire réparer, sur devis",
+  "summary": "Après 5 ans, le processeur n'est généralement plus sous garantie.",
   "highlights": [
    "body"
   ],
   "actions": [
-   "Contactez votre centre d'implantation pour évaluation",
-   "Un devis gratuit peut être demandé auprès de MED-EL France",
-   "Selon l'état général, un remplacement par un processeur reconditionné peut être proposé"
+   "Contactez votre centre d'implantation pour une évaluation",
+   "Le SAV peut vous indiquer si un devis est nécessaire : utilisez le bouton en bas de cet écran"
   ]
  },
  "diag_son_crackle_check_age": {
@@ -1794,15 +1819,15 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "sonnet",
-  "title": "Vérifier l'âge via le numéro de série",
-  "summary": "Le numéro de série permet à MED-EL de vérifier la date de fabrication et l'historique du processeur.",
+  "title": "Trouver le numéro de série",
+  "summary": "Il permet au SAV de connaître l'âge et la garantie du processeur.",
   "highlights": [
    "body"
   ],
   "actions": [
-   "Localisez le numéro de série (étiquette sous la batterie du Sonnet)",
-   "Communiquez-le à votre centre ou directement à MED-EL France",
-   "Contactez le SAV avec le bouton en bas de cet écran : il pourra vous indiquer la couverture applicable"
+   "Tirez le couvercle de batterie vers le bas",
+   "Lisez le numéro sur la partie basse du processeur",
+   "Envoyez-le au SAV avec le bouton en bas de cet écran"
   ]
  },
  "diag_son_noise_wind": {
@@ -1810,15 +1835,15 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "sonnet",
-  "title": "Bruit de vent — comportement normal",
-  "summary": "Un bruit de souffle uniquement dans le vent est normal sur tout microphone directif exposé. Ce n'est pas une panne.",
+  "title": "Bruit de vent",
+  "summary": "Un souffle seulement dans le vent n'est pas une panne. Le processeur réduit ce bruit de lui-même, sans le supprimer.",
   "highlights": [
    "mic_cover"
   ],
   "actions": [
-   "Utilisez le programme anti-vent si disponible",
-   "Orientez votre dos au vent pour protéger le microphone",
-   "Si le bruit persiste en intérieur hors vent : consultez pour recalibrage"
+   "Tournez-vous pour abriter les microphones du vent",
+   "Si le souffle vous gêne, parlez-en à votre régleur",
+   "Si le bruit persiste à l'intérieur, revenez au diagnostic et choisissez un autre bruit"
   ]
  },
  "diag_son_feedback_contact": {
@@ -1826,15 +1851,16 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "sonnet",
-  "title": "Retour acoustique de contact",
-  "summary": "Un sifflement déclenché par un chapeau, une main ou un casque sur l'antenne est un retour acoustique classique, pas une panne.",
+  "title": "Sifflement au contact",
+  "summary": "Un objet collé aux microphones peut changer le son que vous entendez.",
   "highlights": [
    "coil"
   ],
   "actions": [
-   "Augmentez la distance entre le couvre-micro et la surface réfléchissante",
-   "Réduisez le volume via le bouton de programme ou AudioKey 2",
-   "Un programme anti-larsen peut être programmé par votre audioprothésiste"
+   "Écartez le chapeau, les cheveux ou la main des microphones",
+   "Baissez le volume avec la télécommande ou l'application AudioKey",
+   "Avec un Sonnet EAS, un embout d'oreille mal ajusté peut siffler : faites-le vérifier",
+   "Si le sifflement revient sans contact, contactez votre centre"
   ]
  },
  "diag_son_feedback_internal": {
@@ -1842,12 +1868,13 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "sonnet",
-  "title": "Sifflement interne — consultation recommandée",
-  "summary": "Un sifflement sans cause de contact peut indiquer un gain trop élevé, un problème de couplage, ou un défaut micro.",
+  "title": "Sifflement sans cause visible",
+  "summary": "Une application ne peut pas en trouver la cause. Votre centre peut contrôler le processeur et ses réglages.",
   "actions": [
-   "Réduisez le volume et changez de programme pour isoler la cause",
-   "Notez si le sifflement est constant ou déclenché par certaines situations",
-   "Consultez votre audioprothésiste pour vérification et recalibrage du fitting"
+   "Baissez le volume. Si le son reste désagréable, retirez le processeur",
+   "Changez de pièce : une télévision, un téléphone ou un portique peut perturber le son",
+   "Avec un Sonnet EAS, faites vérifier l'embout d'oreille",
+   "Contactez votre centre et dites-lui quand le sifflement apparaît"
   ]
  },
  "diag_son_maestro_processor": {

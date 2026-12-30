@@ -12,7 +12,7 @@
             React.createElement('img',{src:url, alt:'', loading:'lazy', style:{width:'100%',height:'100%',objectFit:'contain',padding:'4px'}}))
         : o.n
         ? React.createElement('span',{style:{fontFamily:'var(--num-font)',fontWeight:'var(--num-weight)',fontSize:'26px',color:'var(--accent)',width:'48px',height:'48px',borderRadius:'13px',background:'var(--accent-soft)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}},o.n)
-        : React.createElement('span',{style:{width:'48px',height:'48px',borderRadius:'13px',background:o.accent?'var(--accent)':'var(--accent-soft)',color:o.accent?'#fff':'var(--accent)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0},dangerouslySetInnerHTML:{__html:this.I[o.icon]}});
+        : !this.I[o.icon] ? null : React.createElement('span',{style:{width:'48px',height:'48px',borderRadius:'13px',background:o.accent?'var(--accent)':'var(--accent-soft)',color:o.accent?'#fff':'var(--accent)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0},dangerouslySetInnerHTML:{__html:this.I[o.icon]}});
       return { title:o.title, sub:o.sub, badge, leadEl:lead, onClick:()=> o.href ? window.open(o.href,'_blank','noopener') : this.go(o.to,o.memo),
         cardStyle: o.accent ? {...cardBase, background:'linear-gradient(160deg,#FFF,#FFF6F7)', borderColor:'#F4C9CE'} : cardBase };
     });
