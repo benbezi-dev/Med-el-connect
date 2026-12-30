@@ -869,6 +869,84 @@
           "ko": "Les symboles clignotent ? Rapprochez-vous de la station et vérifiez les câbles. Sinon, vérifiez que l’AudioLink XT est allumé et bien au fond de la station, puis montez son volume."
         }
       }
+    ],
+    "sonnet3-aide": [
+      {
+        "reprend": "sonnet3-android/eteindre",
+        "h": "Éteindre le SONNET 3",
+        "p2": "Coupez aussi le <b>Bluetooth du téléphone</b>. Ces étapes d’appairage se font <b>une seule fois</b>.",
+        "sources": [
+          "starkey-xt",
+          "xt-appairage",
+          "sonnet3-marche-arret"
+        ]
+      },
+      {
+        "geste": "aide-eteindre",
+        "action": "Poser l’aide auditive dans son chargeur",
+        "h": "Éteindre l’aide auditive",
+        "p": "Posez l’aide auditive dans son <b>chargeur branché</b> : elle s’éteint toute seule.",
+        "p2": "Elle fonctionne avec une pile ? <b>Ouvrez le tiroir</b> de la pile.",
+        "sources": [
+          "starkey-xt",
+          "starkey-marche",
+          "starkey-pile"
+        ],
+        "statut": "confirme",
+        "note": "Marche et arrêt confirmés pour des modèles Starkey ; autre marque : non vérifié."
+      },
+      {
+        "reprend": "sonnet3-tv/xt-allumer"
+      },
+      {
+        "reprend": "sonnet3-tv/xt-appairer"
+      },
+      {
+        "geste": "aide-allumer",
+        "action": "Sortir l’aide auditive du chargeur",
+        "h": "Rallumer l’aide auditive",
+        "p": "Sortez l’aide auditive du chargeur et posez-la <b>tout près</b> de l’AudioLink XT. Le symbole de son côté <b>reste allumé</b>.",
+        "p2": "Avec une pile : refermez bien le tiroir.",
+        "sources": [
+          "starkey-xt",
+          "starkey-marche",
+          "starkey-pile"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "aide-sonnet",
+        "action": "Glisser le couvercle vers le haut",
+        "h": "Rallumer le SONNET 3",
+        "p": "Posez le SONNET 3 <b>tout près</b> de l’AudioLink XT et remontez son couvercle. Le second symbole <b>s’allume et reste allumé</b>.",
+        "sources": [
+          "starkey-xt",
+          "xt-appairage"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "Les deux symboles sont restés allumés ?",
+          "ok": "Bravo, vos deux côtés sont reliés !",
+          "ko": "L’appairage dure environ 60 secondes. Éteignez les deux appareils et reprenez à l’étape 4."
+        }
+      },
+      {
+        "geste": "xt-micro",
+        "action": "Toucher la touche micro",
+        "h": "Écouter des deux côtés",
+        "p": "Touchez la touche <b>micro</b> : elle s’allume. Demandez à quelqu’un de parler <b>près de l’AudioLink XT</b>.",
+        "p2": "Touchez-la de nouveau pour arrêter.",
+        "sources": [
+          "xt-micro"
+        ],
+        "statut": "deduit",
+        "note": "La touche micro est confirmée. S’en servir pour vérifier les deux côtés est une déduction.",
+        "q": {
+          "t": "Entendez-vous la voix des deux côtés ?",
+          "ok": "Parfait, tout est prêt !",
+          "ko": "Vérifiez que l’aide auditive et le SONNET 3 sont allumés, puis montez le volume de l’AudioLink XT. Toujours rien ? Voyez votre audioprothésiste ou contactez-nous."
+        }
+      }
     ]
   }
 }

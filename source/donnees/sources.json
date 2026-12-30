@@ -300,6 +300,26 @@
       "titre": "Dépannage de l’AudioLink XT",
       "url": "https://www.medel.com/support/product-support/accessories/audiolink-xt/audiolink-xt_troubleshooting",
       "releve": "2026-12-30"
+    },
+    "starkey-xt": {
+      "titre": "Starkey : appairer l’aide auditive, l’AudioLink XT et le processeur (PDF)",
+      "url": "https://cdn.mediavalet.com/usil/starkeyhearingtech/Uf6ywvipREaOaDLJsSWKxA/_CxvKmKAikqZx3wqQ2i7og/Original/Med-El%20Pairing%20for%20Apple.pdf",
+      "releve": "2026-12-30"
+    },
+    "starkey-marche": {
+      "titre": "Starkey : allumer et éteindre une aide auditive rechargeable (PDF)",
+      "url": "https://cdn.mediavalet.com/usil/starkeyhearingtech/zYC7sAH5UkqtchqAwUAmNQ/3cxciRkDEUyddcOxOTXTsA/Original/Manuel_d-utilisation_RIC_R.pdf",
+      "releve": "2026-12-30"
+    },
+    "starkey-pile": {
+      "titre": "Starkey : allumer et éteindre une aide auditive à pile (PDF)",
+      "url": "https://cdn.mediavalet.com/usil/starkeyhearingtech/1V2UEG4BW0ij-wMsTXIn6w/59yQ0iLs00iJNybsheKS6Q/Original/Wireless%20Products%20RIC%20312%20Manual%20-%20AU.pdf",
+      "releve": "2026-12-30"
+    },
+    "xt-micro": {
+      "titre": "Utiliser l’AudioLink XT comme micro à distance",
+      "url": "https://www.medel.com/support/product-support/accessories/audiolink-xt/audiolink-xt_remotemicrophone",
+      "releve": "2026-12-30"
     }
   }
 }

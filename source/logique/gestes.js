@@ -36,6 +36,11 @@ export const GESTES = {
   'xt-sonnet': { type: 'glisser', de: [122, 300], vers: [122, 262], zone: [67, 200, 110, 160], avant: { couv: 1, etat: 1, cligne: 1 }, apres: { etat: 1, trouve: 1, led: 1 }, suit: 'couv' },
   'xt-station': { type: 'glisser', de: [160, 128], vers: [160, 232], zone: [105, 16, 110, 230], avant: { etat: 1 }, apres: { etat: 1, pose: 1 }, suit: 'pose' },
   'tv-allumer': { type: 'toucher', de: [167, 248], zone: [138, 220, 58, 56], avant: {}, apres: { tv: 1 } },
+  // Aide auditive de l'autre côté.
+  'aide-eteindre': { type: 'glisser', de: [160, 118], vers: [160, 218], zone: [95, 40, 130, 170], avant: {}, apres: { range: 1 }, suit: 'range' },
+  'aide-allumer': { type: 'glisser', de: [88, 246], vers: [88, 136], zone: [20, 170, 136, 160], avant: { range: 1, etat: 1, cligne: 1 }, apres: { etat: 1, cligne: 1, aide: 1 }, suit: 'range' },
+  'aide-sonnet': { type: 'glisser', de: [122, 300], vers: [122, 262], zone: [67, 200, 110, 160], avant: { couv: 1, etat: 1, cligne: 1, aide: 1 }, apres: { etat: 1, trouve: 1, aide: 1, led: 1 }, suit: 'couv' },
+  'xt-micro': { type: 'toucher', de: [193, 100], zone: [170, 76, 48, 50], avant: { etat: 1 }, apres: { etat: 1, micro: 1 } },
   // Écrans enchaînés : dessinés dans source/vues/gestes-ecrans.js.
   'ios-reglages': page(234, 275, 58, 68),
   'ios-defiler': { type: 'glisser', de: [160, 310], vers: [160, 160], zone: [48, 100, 224, 260], avant: {}, apres: { defile: 1 }, suit: 'defile' },

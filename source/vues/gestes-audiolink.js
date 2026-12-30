@@ -11,16 +11,34 @@
       +touche('M-32-36Q-14-33-6-33Q-3-33-3-28V-4Q-3 0-8 0Q-24 1-32 5Q-40 7-40-2V-28Q-40-37-32-36Z')+touche('M32-36Q14-33 6-33Q3-33 3-28V-4Q3 0 8 0Q24 1 32 5Q40 7 40-2V-28Q40-37 32-36Z')
       // Télécoil : une oreille et un T. Micro.
       +'<path d="M-28-13Q-32-27-22-28Q-14-28-15-20Q-19-16-19-12Q-21-7-25-9M-13-12H-7M-10-12V-6" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'
-      +'<rect x="17" y="-29" width="8" height="14" rx="4" fill="#fff"/><path d="M13-19q0 9 8 9t8-9M21-10v4" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'
+      +'<path data-g="toucheMicro" opacity="0" d="M32-36Q14-33 6-33Q3-33 3-28V-4Q3 0 8 0Q24 1 32 5Q40 7 40-2V-28Q40-37 32-36Z" fill="#1F6FE0"/><rect x="17" y="-29" width="8" height="14" rx="4" fill="#fff"/><path d="M13-19q0 9 8 9t8-9M21-10v4" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'
       +touche('M-32 14Q0 7 32 14Q40 16 40 24V34Q40 42 30 43H-30Q-40 42-40 34V24Q-40 16-32 14Z')+'<path d="M-30 29H-20M20 29H30M25 24V34M-9 33H9V25Z" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>';
   }
   // Station d'accueil, centrée sur 0 : le socle dépasse devant l'AudioLink XT posé dedans.
   stationXT(partie){ return partie==='fond'?'<path d="M-54-26L-42-40H54L44-26Z" fill="#D8D1D2" stroke="#A79FA1" stroke-width="2.500" stroke-linejoin="round"/><path d="M-34-30L-30-36H40L36-30Z" fill="#4A4346"/>'
     :'<path d="M44-26L54-40V30L44 44Z" fill="#D8D1D2" stroke="#A79FA1" stroke-width="2.500" stroke-linejoin="round"/><rect x="-54" y="-26" width="98" height="70" rx="6" fill="#fff" stroke="#A79FA1" stroke-width="2.500"/>'; }
 
+  // Aide auditive de l'autre côté : contour simple, sans imiter une marque. Centrée sur 0 : x -56 à 33, y -58 à 52.
+  dessinAide(){
+    return '<path d="M4-46C-20-64-48-52-48-18V16" fill="none" stroke="#6B6467" stroke-width="7" stroke-linecap="round"/><path d="M4-46C-20-64-48-52-48-18V16" fill="none" stroke="#E9E2DF" stroke-width="3.500" stroke-linecap="round"/>'
+      +'<path d="M-56 24Q-56 14-48 14T-40 24Q-40 36-48 36T-56 24Z" fill="#6B6467"/><path d="M-2-48C18-58 34-42 32-18C31 8 24 34 12 46C4 54-10 50-10 38C-10 20-4 6-6-14C-8-30-14-42-2-48Z" fill="#8FA0AE" stroke="#4F5D69" stroke-width="2.500" stroke-linejoin="round"/>'
+      +'<path d="M6-36Q18-40 21-26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="10" y="-14" width="9" height="22" rx="4.500" fill="#4F5D69" transform="rotate(6 14 -3)"/>';
+  }
+  // Chargeur centré sur 0, l'aide auditive descend entre le fond et la face.
+  chargeur(partie){ return partie==='fond'?'<path d="M-66-22L-54-38H54L66-22Z" fill="#4A4346" stroke="#2B2628" stroke-width="2" stroke-linejoin="round"/>'
+    :'<rect x="-66" y="-22" width="132" height="62" rx="12" fill="#2B2628"/><text y="16" font-size="15" text-anchor="middle" font-weight="800" fill="#fff">Chargeur</text>'; }
+
   dessinXT(geste){
     const T=(x,y,t,s,p)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" text-anchor="middle" font-weight="800" '+(p||'fill="#1A1718"')+'>'+t+'</text>';
     const xt=(x,y,k)=>'<g data-g="xt" data-x="'+x+'" data-y="'+y+'"><g transform="scale('+k+')">'+this.dessinAudioLinkXT()+'</g></g>';
+    const aide=(x,y,k)=>'<g data-g="aide" data-x="'+x+'" data-y="'+y+'"><g transform="scale('+k+')">'+this.dessinAide()+'</g></g>';
+    const poste=(x,y)=>'<g transform="translate('+x+' '+y+')">'+this.chargeur('fond')+'</g>'+aide(x,y-(geste==='aide-eteindre'?172:156),1)+'<g transform="translate('+x+' '+y+')">'+this.chargeur('face')+'</g>';
+    if(geste==='aide-eteindre') return poste(160,290).replace('scale(1)','scale(1.150)');
+    if(geste==='aide-allumer') return poste(88,300)+xt(240,170,1.15);
+    if(geste==='aide-sonnet') return this.dessinXT('xt-sonnet')+'<g transform="translate(254 326) scale(.46)">'+this.dessinAide()+'</g>';
+    if(geste==='xt-micro'){ const rond=(x,d)=>'<g data-g="son'+x+'">'+[0,1].map(i=>'<circle data-g="rond'+i+x+'" cx="'+x+'" cy="294" fill="none" stroke="#E2001A" stroke-width="4"/>').join('')+'</g><circle cx="'+x+'" cy="294" r="40" fill="#fff" stroke="#A79FA1" stroke-width="3"/>'+d;
+      return xt(170,118,1.1)+'<circle cx="46" cy="92" r="24" fill="#8C6A56"/><path d="M12 160Q12 122 46 122T80 160Z" fill="#6B6467"/><g data-g="voix" fill="none" stroke="#E2001A" stroke-width="5" stroke-linecap="round"><path d="M80 82q7 10 0 20M92 74q12 18 0 36"/></g>'
+        +rond(90,'<g transform="translate(104 223) scale(.34)">'+this.dessinSonnet3().replace(/ data-g="\w+"/g,'')+'</g>')+rond(230,'<g transform="translate(236 295) scale(.56)">'+this.dessinAide()+'</g>'); }
     if(geste==='xt-allumer'||geste==='xt-appairer') return xt(160,170,1.45);
     if(geste==='xt-sonnet') return this.dessinProcesseur(false,false).replace(/<g data-g="tel">[\s\S]*?<g data-g="mesure">[\s\S]*?<\/g><\/g>/,'<rect x="186" y="30" width="134" height="330" fill="#E9DFDB"/>')+xt(252,180,1.08);
     if(geste==='xt-station') return '<g transform="translate(160 280) scale(1.250)">'+this.stationXT('fond')+'</g>'+xt(160,118,1).replace('<g transform="scale(1)">','<g transform="scale(1)"><path data-g="cacheXt" d="M-30 96q-14 4-14 18" fill="none" stroke="#A79FA1" stroke-width="7" stroke-linecap="round"/>')+'<g transform="translate(160 280) scale(1.250)">'+this.stationXT('face')+'</g>';
@@ -42,9 +60,11 @@
   poserXT(R,nom,v,op,tr,t){
     // Les deux symboles clignotent pendant l'appairage ; celui du côté trouvé reste allumé.
     const clin=v('cligne')*(t%520<300?1:0);
-    op('etatXt',v('etat')); op('symG',Math.max(clin,v('trouve'))); op('symD',clin);
+    op('etatXt',v('etat')); op('symG',Math.max(clin,v('trouve'))); op('symD',Math.max(clin,v('aide'))); op('toucheMicro',v('micro')); op('voix',v('micro'));
+    if(R.aide) tr('aide','translate('+R.aide.dataset.x+' '+(+R.aide.dataset.y+(nom==='aide-eteindre'?100:110)*v('range'))+')');
+    [90,230].forEach(x=>{ if(!R['son'+x]) return; op('son'+x,v('micro')); [0,1].forEach(i=>{ const u=(t/1500+i/2)%1; R['rond'+i+x].setAttribute('r',(40+20*u).toFixed(1)); op('rond'+i+x,1-u); }); });
     if(R.xt) tr('xt','translate('+R.xt.dataset.x+' '+(+R.xt.dataset.y+104*v('pose'))+')');
-    if(nom==='xt-sonnet'){ ['fil','proc'].forEach(k=>tr(k,'translate(122 -22)')); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')'); op('led',v('led')); op('attente',0); }
+    if(nom==='xt-sonnet'||nom==='aide-sonnet'){ ['fil','proc'].forEach(k=>tr(k,'translate(122 -22)')); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')'); op('led',v('led')); op('attente',0); }
     if(R.fiches){ const y=232-82*v('branche'); tr('fiches','translate(224 '+y+')'); R.filTv.setAttribute('d','M136 310C190 318 188 '+(y+66)+' 204 '+(y+24)+'M136 316C214 330 236 '+(y+76)+' 244 '+(y+24)); }
     op('cacheXt',1-v('pose')); op('image',v('tv'));
     if(R.onde0){ op('son',v('tv')); [0,1].forEach(i=>{ const u=(t/1500+i/2)%1; R['onde'+i].setAttribute('r',(40+20*u).toFixed(1)); op('onde'+i,1-u); }); }
