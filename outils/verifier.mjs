@@ -29,7 +29,9 @@ for (const k of [...g.panne, ...g.casse, ...Object.keys(g.accessoires)]) if (!ar
 // Sources : chaque clé citée existe
 const sources = v('sources'), cites = [['contact', json('contact').sources], ...Object.entries(v('appareils')).map(([k, a]) => [k, a.sources])];
 const diag = v('sources-diagnostic');
-for (const [k, s] of Object.entries(diag)) { cites.push([k, s.sources]); if (!arbre[k]) faute('source pour un écran absent : ' + k); if (s.statut !== 'confirme' && !s.note) faute(k + ' : déduction sans explication'); }
+const STATUTS = ['confirme', 'deduit', 'sans-source', 'a-corriger', 'menu'], HORS = ['start', 'device_patient', 'device_pro'];
+for (const k of Object.keys(arbre)) if (!HORS.includes(k) && !diag[k]) faute('écran sans statut de source : ' + k);
+for (const [k, s] of Object.entries(diag)) { if (['confirme', 'deduit', 'a-corriger'].includes(s.statut) || s.sources.length) cites.push([k, s.sources]); if (!STATUTS.includes(s.statut)) faute(k + ' : statut inconnu ' + s.statut); if (!arbre[k]) faute('source pour un écran absent : ' + k); if (!['confirme', 'menu'].includes(s.statut) && !s.note) faute(k + ' : déduction sans explication'); }
 // Gestes animés : dessin connu, source citée, déduction expliquée
 for (const k of Object.keys(v('gestes-telephone'))) etapesGestes(v('gestes-telephone'), k).forEach((e, i) => { const n = k + ' étape ' + (i + 1);
   cites.push([n, e.sources]); if (!GESTES[e.geste]) faute(n + ' : geste inconnu ' + e.geste); if (e.statut !== 'confirme' && !e.note) faute(n + ' : déduction sans explication'); });
@@ -44,7 +46,6 @@ for (const m of page.match(/[\w.-]+@(?:\w+\.)?medel\.com/g) || []) if (/^[a-z]+\
 if (fautes === avant) console.log('✓ données : liens, renvois, sources, images');
 
 lancer('index.html à jour avec source/', 'python3', ['outils/construire.py', '--verifier']);
-const ecrans = Object.keys(arbre).filter((k) => !['start', 'device_patient', 'device_pro'].includes(k)).length;
-console.log(`  sources : ${Object.keys(diag).length} écrans de diagnostic rapprochés de MED-EL sur ${ecrans}`);
+console.log('  écrans de diagnostic : ' + STATUTS.map((t) => t + ' ' + Object.values(diag).filter((s) => s.statut === t).length).join(', '));
 console.log(fautes ? fautes + ' faute(s)' : 'Tout est bon.');
 process.exit(fautes ? 1 : 0);

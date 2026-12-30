@@ -71,6 +71,126 @@
       "url": "https://medel.com/support/product-support/audio-processors/rondo3/handling-and-basics/rondo3_handling_charging",
       "releve": "2026-12-30"
     },
+    "rondo3-charge-fr": {
+      "titre": "Recharger le RONDO 3",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/rondo3/handling-and-basics/rondo3_handling_charging",
+      "releve": "2026-12-30"
+    },
+    "rondo3-faq": {
+      "titre": "Questions fréquentes RONDO 3",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/rondo3/frequently-asked-questions",
+      "releve": "2026-12-30"
+    },
+    "rondo3-entretien": {
+      "titre": "Entretien du RONDO 3",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/rondo3/basic-care/rondo3_basiccareandmaintenance",
+      "releve": "2026-12-30"
+    },
+    "rondo3-couvercle": {
+      "titre": "Remplacer le couvercle du RONDO 3",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/rondo3/handling-and-basics/rondo3_handling_changingcover",
+      "releve": "2026-12-30"
+    },
+    "rondo3-aimant": {
+      "titre": "Remplacement de l'aimant du RONDO 3",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/rondo3/handling-and-basics/rondo3_handling_changingmagnet",
+      "releve": "2026-12-30"
+    },
+    "rondo3-marche": {
+      "titre": "Mise en marche du RONDO 3",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/rondo3/handling-and-basics/rondo3_handling_switchingon",
+      "releve": "2026-12-30"
+    },
+    "rondo3-voyants": {
+      "titre": "Voyants du RONDO 3",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/rondo3/handling-and-basics/rondo3_handling_lightpatterns",
+      "releve": "2026-12-30"
+    },
+    "rondo3-micros": {
+      "titre": "Test des microphones du RONDO 3",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/rondo3/handling-and-basics/rondo3_handling_testingmicrophones",
+      "releve": "2026-12-30"
+    },
+    "rondo3-manuel": {
+      "titre": "Manuel RONDO 3 (anglais)",
+      "url": "https://cochlearimplanthelp.com/wp-content/uploads/2021/01/med-el-rondo-3-user-manual.pdf",
+      "releve": "2026-12-30"
+    },
+    "sonnet2-manuel": {
+      "titre": "Manuel SONNET 2 (anglais, États-Unis)",
+      "url": "https://cochlearimplanthelp.com/wp-content/uploads/2020/01/med-el-sonnet-2-user-manual-en-english-us.pdf",
+      "releve": "2026-12-30"
+    },
+    "sonnet2-guide-marche": {
+      "titre": "Guide de dépannage SONNET 2 : audio processeur",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet2/troubleshooting/issue_sonnet2_troubleshooting_audioprocessor",
+      "releve": "2026-12-30"
+    },
+    "sonnet2-guide-bruit": {
+      "titre": "Guide de dépannage SONNET 2 : bruit sec",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet2/troubleshooting/issue_sonnet2_soutroubelshooting_soundquality_popping",
+      "releve": "2026-12-30"
+    },
+    "sonnet2-guide-interferences": {
+      "titre": "Guide de dépannage SONNET 2 : interférences",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet2/troubleshooting/issue_sonnet2_troubleshooting_soundquality_interference",
+      "releve": "2026-12-30"
+    },
+    "sonnet2-guide-couvre-micro": {
+      "titre": "Guide de dépannage SONNET 2 : couvre-microphones",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet2/troubleshooting/issue_sonnet2_troubleshooting_brokenpart_microphonecover",
+      "releve": "2026-12-30"
+    },
+    "sonnet2-entretien": {
+      "titre": "Entretien du SONNET 2",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet2/basic-care/sonnet2_basiccareandmaintenance",
+      "releve": "2026-12-30"
+    },
+    "sonnet2-voyants": {
+      "titre": "Voyants du SONNET 2",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet2/handling-and-basics/sonnet2_handling_indicatorlights",
+      "releve": "2026-12-30"
+    },
+    "sonnet2-faq": {
+      "titre": "Questions fréquentes SONNET 2",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet2/frequently-asked-questions",
+      "releve": "2026-12-30"
+    },
+    "sonnet2-piles": {
+      "titre": "Options de batteries du SONNET 2",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet2/handling-and-basics/sonnet2_handling_batteryoverview",
+      "releve": "2026-12-30"
+    },
+    "sonnet3-couvre-micro": {
+      "titre": "Remplacement du couvre-microphones du SONNET 3",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet3/handling-and-basics/sonnet3_handling_changingmicrophonecover",
+      "releve": "2026-12-30"
+    },
+    "blog-batteries": {
+      "titre": "Batteries rechargeables SONNET (blog MED-EL)",
+      "url": "https://blog.medel.com/technology/battery-options-for-sonnet-2/",
+      "releve": "2026-12-30"
+    },
+    "blog-pro-batteries": {
+      "titre": "Batteries rechargeables SONNET (blog professionnel MED-EL)",
+      "url": "https://blog.medel.pro/hands-on-sonnet-rechargeable-batteries",
+      "releve": "2026-12-30"
+    },
+    "blog-piles": {
+      "titre": "Piles et implants cochléaires (blog MED-EL)",
+      "url": "https://blog.medel.com/tips-tricks/tips-tricks-for-adults/batteries-use-cochlear-implant/",
+      "releve": "2026-12-30"
+    },
+    "audiostream-adaptateur-pose": {
+      "titre": "Assembler l'adaptateur AudioStream (RONDO 3)",
+      "url": "https://www.medel.com/fr/support/product-support/accessories/audiostream-adapter/audiostreamadapter_assembling",
+      "releve": "2026-12-30"
+    },
+    "audiostream-jumelage": {
+      "titre": "Jumeler AudioStream (Android)",
+      "url": "https://www.medel.com/fr/support/product-support/accessories/audiostream/audiostream_pairing_android",
+      "releve": "2026-12-30"
+    },
     "sonnet3-appairage": {
       "titre": "Appairer le SONNET 3",
       "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet3/connectivity/sonnet3_connectivity_pairing",

@@ -1,56 +1,111 @@
 {
-  "description": "Sources des écrans de l’arbre. Un écran absent de cette liste n’a pas encore été rapproché d’une source MED-EL.",
+  "description": "Sources des écrans de l’arbre. Statuts : confirme (une source le dit), deduit (la source le laisse penser, voir la note), sans-source (rien trouvé, avis de l’expert attendu), a-corriger (contredit une source, correction à faire), menu (choix de symptôme, aucune consigne).",
   "valeurs": {
-    "q_son_shutoff_1": {
+    "patient_rondo3_root": {
+      "statut": "menu",
+      "sources": []
+    },
+    "pro_rondo3_root": {
+      "statut": "menu",
+      "sources": []
+    },
+    "q_charge_1": {
       "statut": "confirme",
       "sources": [
-        "manuel-sonnet"
+        "rondo3-charge-fr"
       ]
     },
-    "diag_son_shutoff_antenne": {
+    "q_charge_2": {
       "statut": "confirme",
       "sources": [
-        "manuel-sonnet"
+        "rondo3-charge-fr"
       ]
     },
-    "q_son_shutoff_2": {
-      "statut": "deduit",
+    "q_charge_3": {
+      "statut": "confirme",
       "sources": [
-        "sonnet3-depannage"
-      ],
-      "note": "Ordre de dépannage du SONNET 3, étendu aux SONNET et SONNET 2."
+        "rondo3-charge-fr"
+      ]
     },
-    "diag_son_shutoff_alim": {
-      "statut": "deduit",
+    "q_magnet_1": {
+      "statut": "confirme",
       "sources": [
-        "sonnet3-depannage"
-      ],
-      "note": "Ordre de dépannage du SONNET 3, étendu aux SONNET et SONNET 2."
+        "rondo3-aimant",
+        "rondo3-faq"
+      ]
     },
-    "diag_son_crackle_first_steps": {
+    "q_magnet_2": {
       "statut": "deduit",
       "sources": [
-        "sonnet2-couvre-micro",
-        "sonnet-faq"
+        "rondo3-manuel"
       ],
-      "note": "Le changement tous les 3 mois et le séchage sont confirmés ; leur effet sur les grésillements est déduit."
+      "note": "La force liée à l’épaisseur de peau est confirmée ; le lien avec le poids ou la coiffure est déduit."
     },
-    "diag_crack_magnet": {
+    "q_crack_other_1": {
       "statut": "deduit",
       "sources": [
+        "rondo3-manuel",
         "comparatif"
       ],
-      "note": "IP68 confirmé ; perte d’étanchéité d’un boîtier fissuré déduite."
+      "note": "Le manuel demande de ne pas allumer un processeur dont une pièce est cassée ; les fissures ne sont pas citées."
     },
-    "q_as_2": {
+    "q_sound_1": {
+      "statut": "confirme",
+      "sources": [
+        "rondo3-marche"
+      ]
+    },
+    "q_sound_2": {
+      "statut": "confirme",
+      "sources": [
+        "rondo3-marche",
+        "rondo3-voyants"
+      ]
+    },
+    "q_sound_3": {
+      "statut": "confirme",
+      "sources": [
+        "rondo3-couvercle",
+        "rondo3-faq"
+      ]
+    },
+    "q_sound_4": {
+      "statut": "confirme",
+      "sources": [
+        "rondo3-manuel",
+        "rondo3-voyants"
+      ]
+    },
+    "q_noise_1": {
       "statut": "deduit",
       "sources": [
-        "audiostream-montage",
-        "audiostream-faq"
+        "rondo3-manuel"
       ],
-      "note": "Alimentation par le processeur déduite du montage et de la FAQ."
+      "note": "Retirer le processeur si le son est trop fort est confirmé ; le tri des bruits est maison."
     },
-    "diag_as_battery": {
+    "q_noise_feedback": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "MED-EL ne décrit un sifflement que pour l’embout d’oreille des modèles EAS."
+    },
+    "q_noise_crackle": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-entretien",
+        "rondo3-couvercle",
+        "sonnet2-guide-bruit"
+      ],
+      "note": "Remplacement, membranes et interdiction du kit de séchage confirmés ; l’effet sur les grésillements est repris du SONNET 2."
+    },
+    "q_as_1": {
+      "statut": "a-corriger",
+      "sources": [
+        "audiostream-jumelage",
+        "audiostream-adaptateur-pose"
+      ],
+      "note": "Écran de connectivité, repris avec les guides animés : le jumelage se fait avec le téléphone et AudioKey, pas avec le processeur ; le RONDO 3 a besoin de l’adaptateur AudioStream."
+    },
+    "q_as_2": {
       "statut": "deduit",
       "sources": [
         "audiostream-montage",
@@ -65,6 +120,334 @@
       ],
       "note": "Bluetooth confirmé ; effet de la distance déduit."
     },
+    "q_ak_1": {
+      "statut": "a-corriger",
+      "sources": [
+        "audiostream-faq",
+        "rondo3-faq"
+      ],
+      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+    },
+    "q_ak_2": {
+      "statut": "a-corriger",
+      "sources": [
+        "audiostream-faq",
+        "rondo3-faq"
+      ],
+      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+    },
+    "q_ak_3": {
+      "statut": "a-corriger",
+      "sources": [
+        "audiostream-faq",
+        "rondo3-faq"
+      ],
+      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+    },
+    "q_maestro_1": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Outil réservé aux professionnels : aucune notice publique trouvée."
+    },
+    "q_maestro_2": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Outil réservé aux professionnels : aucune notice publique trouvée."
+    },
+    "q_maestro_3": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Outil réservé aux professionnels : aucune notice publique trouvée."
+    },
+    "patient_sonnet_root": {
+      "statut": "menu",
+      "sources": []
+    },
+    "pro_sonnet_root": {
+      "statut": "menu",
+      "sources": []
+    },
+    "q_son_power_1": {
+      "statut": "confirme",
+      "sources": [
+        "sonnet2-piles"
+      ]
+    },
+    "q_son_power_zinc": {
+      "statut": "sans-source",
+      "sources": [
+        "blog-piles"
+      ],
+      "note": "Aucun délai trouvé chez MED-EL ; son blog dit que la pile démarre dès la languette retirée."
+    },
+    "q_son_power_zinc_2": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet2-manuel",
+        "sonnet2-guide-marche"
+      ],
+      "note": "Changer les deux piles ensemble est confirmé ; la date de péremption est de bon sens."
+    },
+    "q_son_power_rech": {
+      "statut": "confirme",
+      "sources": [
+        "blog-batteries",
+        "blog-pro-batteries"
+      ]
+    },
+    "q_son_power_contacts": {
+      "statut": "confirme",
+      "sources": [
+        "sonnet2-entretien",
+        "sonnet2-guide-marche"
+      ]
+    },
+    "q_son_magnet_1": {
+      "statut": "confirme",
+      "sources": [
+        "manuel-sonnet",
+        "sonnet2-manuel"
+      ]
+    },
+    "q_son_magnet_2": {
+      "statut": "deduit",
+      "sources": [
+        "manuel-sonnet",
+        "sonnet2-manuel"
+      ],
+      "note": "Danger de l’IRM et portiques confirmés ; l’aimant abîmé n’est décrit que pour une pièce du SONNET EAS."
+    },
+    "q_son_shutoff_1": {
+      "statut": "confirme",
+      "sources": [
+        "manuel-sonnet"
+      ]
+    },
+    "q_son_shutoff_2": {
+      "statut": "confirme",
+      "sources": [
+        "sonnet3-depannage",
+        "sonnet2-voyants"
+      ]
+    },
+    "q_son_crackle_age_1": {
+      "statut": "confirme",
+      "sources": [
+        "sonnet2-guide-bruit",
+        "sonnet2-guide-interferences",
+        "sonnet2-entretien"
+      ]
+    },
+    "q_son_crackle_age_2": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Durées de garantie données par l’auteur de l’application, sans page MED-EL."
+    },
+    "q_son_noise_1": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet2-manuel"
+      ],
+      "note": "Retirer le processeur si le son est trop fort est confirmé ; le tri des bruits est maison."
+    },
+    "q_son_noise_feedback": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "MED-EL ne décrit un sifflement que pour l’embout d’oreille des modèles EAS."
+    },
+    "q_son_maestro_1": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Outil réservé aux professionnels : aucune notice publique trouvée."
+    },
+    "q_son_maestro_2": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Outil réservé aux professionnels : aucune notice publique trouvée."
+    },
+    "q_son_maestro_3": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Outil réservé aux professionnels : aucune notice publique trouvée."
+    },
+    "diag_charge_battery": {
+      "statut": "confirme",
+      "sources": [
+        "rondo3-faq",
+        "rondo3-manuel",
+        "rondo3-charge-fr"
+      ]
+    },
+    "diag_charge_led_error": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-charge-fr",
+        "rondo3-voyants"
+      ],
+      "note": "Seul le voyant orange fixe est décrit ; aucun signal d’erreur de charge trouvé."
+    },
+    "diag_charger_power": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-charge-fr"
+      ],
+      "note": "Branchements et câble de charge confirmés ; les essais de prise et de câble sont de bon sens."
+    },
+    "diag_charge_reposition": {
+      "statut": "confirme",
+      "sources": [
+        "rondo3-charge-fr",
+        "rondo3-manuel"
+      ]
+    },
+    "diag_charge_coil": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-charge-fr",
+        "rondo3-faq"
+      ],
+      "note": "Le câble de charge est décrit par MED-EL ; s’en servir pour trouver la panne est déduit."
+    },
+    "diag_magnet_debris": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-aimant",
+        "rondo3-manuel"
+      ],
+      "note": "Ne pas toucher à l’aimant est confirmé ; la panne elle-même n’est pas décrite."
+    },
+    "diag_magnet_ergot": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-aimant",
+        "rondo3-manuel"
+      ],
+      "note": "Ne pas toucher à l’aimant est confirmé ; la panne elle-même n’est pas décrite."
+    },
+    "diag_magnet_replace": {
+      "statut": "confirme",
+      "sources": [
+        "rondo3-aimant",
+        "rondo3-faq"
+      ]
+    },
+    "diag_magnet_strength": {
+      "statut": "confirme",
+      "sources": [
+        "rondo3-manuel",
+        "rondo3-faq"
+      ]
+    },
+    "diag_magnet_strength_check": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-manuel"
+      ],
+      "note": "Consulter pour la force ou la peau est confirmé ; le suivi à noter est déduit."
+    },
+    "diag_crack_magnet": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-manuel",
+        "comparatif"
+      ],
+      "note": "Le manuel demande de ne pas allumer un processeur dont une pièce est cassée ; les fissures ne sont pas citées."
+    },
+    "diag_crack_impact": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-manuel",
+        "comparatif"
+      ],
+      "note": "Le manuel demande de ne pas allumer un processeur dont une pièce est cassée ; les fissures ne sont pas citées."
+    },
+    "diag_crack_progressive": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-manuel",
+        "comparatif"
+      ],
+      "note": "Le manuel demande de ne pas allumer un processeur dont une pièce est cassée ; les fissures ne sont pas citées."
+    },
+    "diag_sound_off": {
+      "statut": "confirme",
+      "sources": [
+        "rondo3-charge-fr",
+        "rondo3-marche"
+      ]
+    },
+    "diag_sound_mic_covers": {
+      "statut": "confirme",
+      "sources": [
+        "rondo3-couvercle",
+        "rondo3-manuel"
+      ]
+    },
+    "diag_sound_center": {
+      "statut": "confirme",
+      "sources": [
+        "rondo3-manuel",
+        "rondo3-micros"
+      ]
+    },
+    "diag_sound_program": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-manuel",
+        "rondo3-voyants"
+      ],
+      "note": "MED-EL ne donne au bouton que la marche, l’arrêt et l’état de la batterie ; le changement de programme n’est décrit qu’avec la télécommande."
+    },
+    "diag_noise_wind": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet-faq",
+        "rondo3-faq"
+      ],
+      "note": "Réduction automatique du vent confirmée pour cette gestion du son ; les gestes sont de bon sens."
+    },
+    "diag_noise_feedback_contact": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "MED-EL ne décrit un sifflement que pour l’embout d’oreille des modèles EAS."
+    },
+    "diag_noise_feedback_internal": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "MED-EL ne décrit un sifflement que pour l’embout d’oreille des modèles EAS."
+    },
+    "diag_noise_mic_covers": {
+      "statut": "deduit",
+      "sources": [
+        "rondo3-entretien",
+        "rondo3-couvercle",
+        "sonnet2-guide-bruit"
+      ],
+      "note": "Remplacement, membranes et interdiction du kit de séchage confirmés ; l’effet sur les grésillements est repris du SONNET 2."
+    },
+    "diag_noise_electrode": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet2-guide-bruit"
+      ],
+      "note": "Renvoi vers le centre, comme à la fin du guide SONNET 2."
+    },
+    "diag_as_pairing": {
+      "statut": "a-corriger",
+      "sources": [
+        "audiostream-jumelage",
+        "audiostream-adaptateur-pose"
+      ],
+      "note": "Écran de connectivité, repris avec les guides animés : le jumelage se fait avec le téléphone et AudioKey, pas avec le processeur ; le RONDO 3 a besoin de l’adaptateur AudioStream."
+    },
+    "diag_as_battery": {
+      "statut": "deduit",
+      "sources": [
+        "audiostream-montage",
+        "audiostream-faq"
+      ],
+      "note": "Alimentation par le processeur déduite du montage et de la FAQ."
+    },
     "diag_as_distance": {
       "statut": "deduit",
       "sources": [
@@ -72,6 +455,205 @@
         "audiostream-faq"
       ],
       "note": "Bluetooth confirmé ; effet de la distance déduit."
+    },
+    "diag_as_reset": {
+      "statut": "a-corriger",
+      "sources": [
+        "audiostream-faq",
+        "audiostream-jumelage"
+      ],
+      "note": "Écran de connectivité, repris avec les guides animés : AudioStream n’a pas de bouton : on le retire puis on le remet ; la réinitialisation se fait dans AudioKey."
+    },
+    "diag_ak_bluetooth": {
+      "statut": "a-corriger",
+      "sources": [
+        "audiostream-faq",
+        "rondo3-faq"
+      ],
+      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+    },
+    "diag_ak_update": {
+      "statut": "a-corriger",
+      "sources": [
+        "audiostream-faq",
+        "rondo3-faq"
+      ],
+      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+    },
+    "diag_ak_restart": {
+      "statut": "a-corriger",
+      "sources": [
+        "audiostream-faq",
+        "rondo3-faq"
+      ],
+      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+    },
+    "diag_ak_repair": {
+      "statut": "a-corriger",
+      "sources": [
+        "audiostream-faq",
+        "rondo3-faq"
+      ],
+      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+    },
+    "diag_maestro_max": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Outil réservé aux professionnels : aucune notice publique trouvée."
+    },
+    "diag_maestro_coil_position": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Outil réservé aux professionnels : aucune notice publique trouvée."
+    },
+    "diag_maestro_swap": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Outil réservé aux professionnels : aucune notice publique trouvée."
+    },
+    "diag_maestro_processor": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Outil réservé aux professionnels : aucune notice publique trouvée."
+    },
+    "diag_son_mic_cover_loose": {
+      "statut": "confirme",
+      "sources": [
+        "sonnet2-guide-couvre-micro",
+        "sonnet3-couvre-micro"
+      ]
+    },
+    "diag_son_zinc_wait": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet2-manuel",
+        "sonnet2-guide-marche",
+        "blog-piles"
+      ],
+      "note": "Languette, sens des piles et voyant confirmés ; l’attente de 1 à 2 minutes n’a pas de source."
+    },
+    "diag_son_zinc_swap": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet2-manuel",
+        "sonnet2-guide-marche"
+      ],
+      "note": "Changer les deux piles ensemble est confirmé ; la date de péremption est de bon sens."
+    },
+    "diag_son_rech_charge": {
+      "statut": "confirme",
+      "sources": [
+        "blog-batteries",
+        "blog-pro-batteries"
+      ]
+    },
+    "diag_son_power_contacts": {
+      "statut": "confirme",
+      "sources": [
+        "sonnet2-entretien",
+        "sonnet2-guide-marche"
+      ]
+    },
+    "diag_son_power_internal": {
+      "statut": "confirme",
+      "sources": [
+        "sonnet2-guide-marche",
+        "sonnet2-voyants"
+      ]
+    },
+    "diag_son_magnet_strength": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet2-manuel",
+        "rondo3-manuel"
+      ],
+      "note": "Aimant à faire changer par le centre et irritation confirmés ; « aimant plus fort » repris du RONDO 3."
+    },
+    "diag_son_magnet_demag": {
+      "statut": "deduit",
+      "sources": [
+        "manuel-sonnet",
+        "sonnet2-manuel"
+      ],
+      "note": "Danger de l’IRM et portiques confirmés ; l’aimant abîmé n’est décrit que pour une pièce du SONNET EAS."
+    },
+    "diag_son_magnet_strength_check": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet2-manuel",
+        "rondo3-manuel"
+      ],
+      "note": "Aimant à faire changer par le centre et irritation confirmés ; « aimant plus fort » repris du RONDO 3."
+    },
+    "diag_son_shutoff_antenne": {
+      "statut": "confirme",
+      "sources": [
+        "manuel-sonnet"
+      ]
+    },
+    "diag_son_shutoff_alim": {
+      "statut": "confirme",
+      "sources": [
+        "sonnet3-depannage",
+        "sonnet2-voyants"
+      ]
+    },
+    "diag_son_shutoff_internal": {
+      "statut": "confirme",
+      "sources": [
+        "sonnet3-depannage",
+        "sonnet2-voyants"
+      ]
+    },
+    "diag_son_crackle_first_steps": {
+      "statut": "confirme",
+      "sources": [
+        "sonnet2-guide-bruit",
+        "sonnet2-guide-interferences",
+        "sonnet2-entretien"
+      ]
+    },
+    "diag_son_crackle_repair": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Durées de garantie données par l’auteur de l’application, sans page MED-EL."
+    },
+    "diag_son_crackle_quote": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Durées de garantie données par l’auteur de l’application, sans page MED-EL."
+    },
+    "diag_son_crackle_check_age": {
+      "statut": "confirme",
+      "sources": [
+        "sonnet2-manuel"
+      ]
+    },
+    "diag_son_noise_wind": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet-faq"
+      ],
+      "note": "Réduction automatique du vent confirmée ; les gestes sont de bon sens."
+    },
+    "diag_son_feedback_contact": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet2-manuel"
+      ],
+      "note": "MED-EL ne décrit un sifflement que pour l’embout d’oreille des modèles EAS. Le reste est sans source."
+    },
+    "diag_son_feedback_internal": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet2-manuel"
+      ],
+      "note": "MED-EL ne décrit un sifflement que pour l’embout d’oreille des modèles EAS. Le reste est sans source."
+    },
+    "diag_son_maestro_processor": {
+      "statut": "sans-source",
+      "sources": [],
+      "note": "Outil réservé aux professionnels : aucune notice publique trouvée."
     }
   }
 }
