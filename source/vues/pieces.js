@@ -37,6 +37,8 @@
       p ? E('div',{key:k,style:{marginTop:'14px',animation:'melRise .35s ease'}},
         E('div',{style:{display:'flex',gap:'14px',alignItems:'center'}}, cles.length===1?this.dessinPiece(k,'92px'):null,
           E('div',null,E('b',{style:{fontSize:'17px'}},p.nom),E('div',{style:{...doux,marginTop:'2px'}},p.role))),
+        E('div',{style:{margin:'14px 0 0',background:'#fff',border:'1px solid var(--line)',borderRadius:'14px',padding:'10px'}}, this.placeEl(k,'170px'),
+          E('div',{style:{fontSize:'14px',fontWeight:700,textAlign:'center',color:'var(--ink-soft)',marginTop:'4px'}},'Sa place sur le '+a.nom)),
         E('div',{style:{margin:'14px 0 10px',fontSize:'16px',lineHeight:1.45}},E('b',null,'Est-ce votre cas ? '),p.si),
         E('div',{style:{display:'flex',gap:'10px'}},choix('oui','Oui'),choix('non','Pas sûr')),
         rep==='oui' ? E('div',{key:'o',style:{marginTop:'14px',display:'flex',flexDirection:'column',gap:'10px',animation:'melRise .35s ease'}},

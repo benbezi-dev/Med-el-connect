@@ -45,8 +45,9 @@
     const visible = !!node.objet3d || (!!this.state.appareil && (key==='aide' || !!node.vue || node.type==='bilan' || !!node.zones));
     const photo = a ? this.image(a.img) : null;
     // Par défaut la photo ; l'onglet reste sur le choix du visiteur.
-    // Catalogue 3D et zones de diagnostic visibles en 3D : la vue 3D passe d'abord ; ailleurs, la photo.
-    const d3 = key.startsWith('acc_') || (!!(node.zones && node.zones.length) && !!this.urlGlb(node));
+    // SONNET 2 et 3 : la pièce concernée entourée à sa place. Sinon la vue 3D si elle sait la montrer, sinon la photo.
+    const place = this.placeZone(node);
+    const d3 = !place && (!!(node.zones && node.zones.length) && !!this.urlGlb(node));
     const montrePhoto = photo && (d3 ? this.state.vue3d === false : this.state.vue3d !== true);
     const onglet = (actif)=>({ flex:1, border:0, fontFamily:'inherit', fontWeight:700, fontSize:'14px',
       padding:'10px', borderRadius:'10px', cursor:'pointer',
@@ -59,10 +60,10 @@
       aVue3d: visible, aPhoto: !!photo,
       aLegende: false, legendeReperes: reperes,
       montrePhoto: !!montrePhoto, montre3d: !montrePhoto,
-      photoEl: photo ? React.createElement('img',{src:photo, alt:(a?a.nom:''),
+      photoEl: place ? this.placeEl(place,'100%') : photo ? React.createElement('img',{src:photo, alt:(a?a.nom:''),
         style:{maxWidth:'100%',maxHeight:'100%',objectFit:'contain'}}) : null,
       photoAlt: a ? a.nom : '',
-      photoLegende: a ? (a.legendePhoto || a.nom+' — visuel officiel MED-EL.') : '',
+      photoLegende: place ? 'En rouge : '+this.NOMS_PLACE[place]+'.' : a ? (a.legendePhoto || a.nom+' — visuel officiel MED-EL.') : '',
       onMontrerPhoto:this.montrerPhoto, onMontrer3d:this.montrer3d,
       ongletPhotoStyle: onglet(!!montrePhoto), onglet3dStyle: onglet(!montrePhoto),
       setVue3dRef:this.setVue3dRef, onVueInitiale:this.vueInitiale,
