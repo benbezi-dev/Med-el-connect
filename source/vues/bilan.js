@@ -20,6 +20,7 @@
         title:node.title, resume:node.resume,
         hasActions:actions.length>0, actions, pro:!!pro, proEl:pro?this.H(pro):null,
         hasGarantie:!!this.garantieEl(this.curKey()), garantieEl:this.garantieEl(this.curKey()) },
+      hasVoyant:!!(node.voyant && (this.appareil()||{}).voyant), voyantEl:node.voyant?this.voyantEl():null,
       contactEl:this.contactEl() };
   }
 

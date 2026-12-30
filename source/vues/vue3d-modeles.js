@@ -41,7 +41,8 @@
     // SONNET et SONNET 2 ont les mêmes 13 repères (schéma « SONNET Handling Overview »).
     sonnet:{url:'modeles/sonnet.glb', rot:[0,0,0], pieces:'sonnet'},
     s1:{url:'modeles/sonnet.glb', rot:[0,0,0], pieces:'sonnet'},
-    s2:{url:'modeles/sonnet.glb', rot:[0,0,0], pieces:'sonnet'},
+    // SONNET 2 : le voyant est entre les deux microphones (indiqué par le SAV), pas derrière.
+    s2:{url:'modeles/sonnet.glb', rot:[0,0,0], pieces:'sonnet', deplace:{r08_voyant_processeur:[-0.108,0.058,-0.054]}},
   };
   // Pièces touchables d'un modèle : clé = nom du nœud glb (voir outils/sonnet_pieces.py).
   // `vendu` : l'article se trouve sur la boutique MED-EL. Les prix n'y sont visibles
@@ -55,7 +56,7 @@
     r05_protection_micros:{n:5, nom:'Protection des microphones', role:'Couvre les microphones et les protège de la poussière et de l’humidité. Elle se change.', vendu:true},
     r06_unite_commande:{n:6, nom:'Unité de commande', role:'Le cœur du processeur : il capte le son, le traite et l’envoie à l’antenne.'},
     r07_microphones:{n:7, nom:'Microphones', role:'Captent les sons autour de vous.'},
-    r08_voyant_processeur:{n:8, nom:'Voyant du processeur', role:'S’allume ou clignote pour indiquer l’état du processeur.'},
+    r08_voyant_processeur:{n:8, nom:'Voyant du processeur', role:'S’allume ou clignote pour indiquer l’état du processeur. Sur le Sonnet 2, il est sur le dessus, entre les deux microphones.'},
     r09_ergot_coude:{n:9, nom:'Ergot du coude', role:'Point où le coude se fixe sur le processeur.'},
     r12_coude_ci:{n:12, nom:'Coude CI', role:'Crochet qui maintient le processeur derrière l’oreille.', vendu:true},
     r13_entrees_air:{n:13, nom:'Entrées d’air', role:'Laissent passer l’air jusqu’au boîtier de pile : ne pas les boucher.'},
@@ -113,7 +114,9 @@
       const draco=new DRACOLoader().setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
       new GLTFLoader().setDRACOLoader(draco).load(url, g=>{
         if(v.mort) return;
-        const m=g.scene, box=new THREE.Box3().setFromObject(m);
+        const m=g.scene, dep=(this.MODELES3D[(this.objet3d()||{}).cle]||{}).deplace||{};
+        for(const k in dep){ const o=m.getObjectByName(k); if(o) o.position.add(new THREE.Vector3(...dep[k])); }
+        const box=new THREE.Box3().setFromObject(m);
         const s=box.getSize(new THREE.Vector3()), c=box.getCenter(new THREE.Vector3());
         m.position.sub(c); const w=new THREE.Group(); w.scale.setScalar(1.85/Math.max(s.x,s.y,s.z)); w.add(m);
         // Tripo ne pose pas l'objet face à nous : `rot` le redresse (radians, ordre XYZ).

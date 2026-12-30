@@ -178,7 +178,7 @@
       "sources": [
         "blog-piles"
       ],
-      "note": "Aucun délai trouvé chez MED-EL ; son blog dit que la pile démarre dès la languette retirée."
+      "note": "Attente de 60 à 90 secondes : cahier des charges du SAV. Aucun délai trouvé chez MED-EL ; son blog dit que la pile démarre dès la languette retirée."
     },
     "q_son_power_zinc_2": {
       "statut": "deduit",
@@ -530,7 +530,7 @@
         "sonnet2-guide-marche",
         "blog-piles"
       ],
-      "note": "Languette, sens des piles et voyant confirmés ; l’attente de 1 à 2 minutes n’a pas de source."
+      "note": "Languette, sens des piles et voyant confirmés ; l’attente de 60 à 90 secondes vient du cahier des charges du SAV, pas de MED-EL."
     },
     "diag_son_zinc_swap": {
       "statut": "deduit",

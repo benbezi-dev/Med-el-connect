@@ -748,7 +748,7 @@
   "type": "choice",
   "eyebrow": "Piles zinc-air",
   "device": "sonnet",
-  "question": "Les piles ont-elles été activées (languette retirée, attente de 1-2 minutes) ?",
+  "question": "Les piles ont-elles été activées (languette retirée, attente de 60 à 90 secondes) ?",
   "sub": "Les piles zinc-air ont besoin d'air pour s'activer après retrait de la languette.",
   "highlights": [
    "battery"
@@ -1602,10 +1602,11 @@
   ],
   "actions": [
    "Retirez la languette des deux piles",
-   "Laissez-les à l'air 1 à 2 minutes",
+   "Laissez-les à l'air 60 à 90 secondes",
    "Insérez-les dans le bon sens (repère +), puis remontez complètement le couvercle",
    "Le voyant vert doit clignoter jusqu'à quatre fois"
-  ]
+  ],
+  "voyant": true
  },
  "diag_son_zinc_swap": {
   "id": "diag_son_zinc_swap",
@@ -1765,7 +1766,8 @@
    "Contactez votre centre d'implantation pour une vérification",
    "Notez au bout de combien de temps le son se coupe et la couleur du voyant à ce moment-là",
    "Demandez un processeur de prêt si la coupure vous gêne au quotidien"
-  ]
+  ],
+  "voyant": true
  },
  "diag_son_crackle_first_steps": {
   "id": "diag_son_crackle_first_steps",
