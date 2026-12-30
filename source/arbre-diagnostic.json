@@ -477,31 +477,32 @@
   "type": "choice",
   "eyebrow": "AudioStream",
   "device": "rondo3",
-  "question": "L'AudioStream est-il chargé et allumé ?",
+  "question": "Le processeur est-il allumé, avec une batterie chargée ou des piles neuves ?",
   "options": [
    {
     "label": "Oui",
     "next": "q_as_3"
    },
    {
-    "label": "Non / batterie faible",
+    "label": "Non, ou batterie faible",
     "next": "diag_as_battery"
    }
-  ]
+  ],
+  "sub": "L'AudioStream n'a pas de batterie à recharger : il utilise l'énergie du processeur."
  },
  "q_as_3": {
   "id": "q_as_3",
   "type": "choice",
   "eyebrow": "AudioStream",
   "device": "rondo3",
-  "question": "À quelle distance se trouve la source audio (TV, téléphone) de l'AudioStream ?",
+  "question": "Votre téléphone est-il près de vous, avec le Bluetooth activé ?",
   "options": [
    {
-    "label": "Plus de 5 mètres ou avec obstacles",
+    "label": "Non, ou il est dans une autre pièce",
     "next": "diag_as_distance"
    },
    {
-    "label": "Moins de 5 mètres, en vue directe",
+    "label": "Oui, tout près et Bluetooth activé",
     "next": "diag_as_reset"
    }
   ]
@@ -865,18 +866,18 @@
   "type": "choice",
   "eyebrow": "Extinction prématurée",
   "device": "sonnet",
-  "question": "Avez-vous remplacé récemment les couvre-microphones (Mic Covers) ?",
-  "sub": "L'extinction après 3-5 min est presque toujours liée à des couvre-microphones encrassés ou humides.",
+  "question": "L'antenne est-elle bien en place, face à l'implant, quand le son se coupe ?",
+  "sub": "Sans liaison avec l'implant, l'antenne se coupe d'elle-même au bout de 5 minutes. C'est normal.",
   "highlights": [
-   "mic_cover"
+   "coil"
   ],
   "options": [
    {
-    "label": "Non, plus de 2 mois",
-    "next": "diag_son_shutoff_mic_cover"
+    "label": "Non, ou pas sûr",
+    "next": "diag_son_shutoff_antenne"
    },
    {
-    "label": "Oui, récemment changés",
+    "label": "Oui, elle est bien en place",
     "next": "q_son_shutoff_2"
    }
   ]
@@ -886,18 +887,18 @@
   "type": "choice",
   "eyebrow": "Extinction prématurée",
   "device": "sonnet",
-  "question": "Avez-vous séché le processeur dans un kit déshumidificateur sur une nuit ?",
+  "question": "Avez-vous déjà essayé avec des piles neuves (ou une batterie chargée), puis avec un autre câble d'antenne ?",
   "highlights": [
-   "mic_cover"
+   "battery"
   ],
   "options": [
    {
-    "label": "Oui, sans amélioration",
-    "next": "diag_son_shutoff_internal"
+    "label": "Non, pas encore",
+    "next": "diag_son_shutoff_alim"
    },
    {
-    "label": "Non, pas encore",
-    "next": "diag_son_shutoff_dry"
+    "label": "Oui, sans amélioration",
+    "next": "diag_son_shutoff_internal"
    }
   ]
  },
@@ -907,7 +908,7 @@
   "eyebrow": "Son grésille",
   "device": "sonnet",
   "question": "Avez-vous d'abord changé les couvre-microphones et séché le processeur ?",
-  "sub": "Étape obligatoire avant tout envoi : 90 % des grésillements disparaissent avec ces gestes.",
+  "sub": "À faire avant tout envoi : un couvre-microphones usé ou de l'humidité peuvent dégrader le son.",
   "highlights": [
    "mic_cover"
   ],
@@ -1123,7 +1124,7 @@
   "actions": [
    "Contactez immédiatement votre centre d'implantation",
    "Demandez un processeur de prêt en attendant la réparation",
-   "MED-EL France : 01 41 06 81 06 (support technique)"
+   "Contactez aussi le SAV avec le bouton en bas de cet écran"
   ]
  },
  "diag_magnet_debris": {
@@ -1213,7 +1214,7 @@
   "severity": "critical",
   "device": "rondo3",
   "title": "Fissure provenant de l'aimant — boîtier compromis",
-  "summary": "Une fissure rayonnant depuis l'aimant indique généralement un sur-serrage ou une fragilité du boîtier. L'étanchéité IP54 du Rondo 3 n'est plus garantie.",
+  "summary": "Une fissure rayonnant depuis l'aimant indique généralement un sur-serrage ou une fragilité du boîtier. L'étanchéité du Rondo 3 (IP68 à l'état neuf) n'est plus garantie.",
   "highlights": [
    "magnet",
    "casing_top"
@@ -1271,7 +1272,7 @@
   "actions": [
    "Mettez le Rondo 3 en charge au moins 2 heures",
    "Après charge complète, appuyez 2-3 secondes sur le bouton de mise en marche",
-   "Si toujours pas de LED : contactez votre centre ou MED-EL France au 01 41 06 81 06"
+   "Si toujours pas de LED : contactez votre centre, ou le SAV avec le bouton en bas de cet écran"
   ]
  },
  "diag_sound_mic_covers": {
@@ -1280,7 +1281,7 @@
   "severity": "info",
   "device": "rondo3",
   "title": "Couvre-microphones à changer",
-  "summary": "Les Microphone Covers encrassés ou obturés bloquent l'entrée acoustique. C'est la cause n°1 de perte de son progressive chez les utilisateurs Rondo 3.",
+  "summary": "Des couvre-microphones encrassés ou obturés gênent l'arrivée du son. Les changer est un geste simple à essayer en premier.",
   "highlights": [
    "microphones"
   ],
@@ -1386,12 +1387,12 @@
   "type": "diagnosis",
   "severity": "critical",
   "device": "rondo3",
-  "title": "Grésillements persistants — investigation approfondie",
-  "summary": "Des grésillements avec des Mic Covers propres et sèches peuvent indiquer un problème d'électrode, un court-circuit interne, ou un artefact de stimulation.",
+  "title": "Grésillements persistants : à faire vérifier par votre centre",
+  "summary": "Les protections des microphones sont propres et sèches, et le bruit continue. Une application ne peut pas en trouver la cause : votre centre a les outils pour le faire.",
   "actions": [
-   "Consultez votre centre d'implantation pour un test d'impédances et de télémétrie",
-   "N'attendez pas — une électrode défaillante peut progresser",
-   "Notez la fréquence et le contexte d'apparition des grésillements"
+   "Contactez votre centre d'implantation sans attendre",
+   "Notez quand les grésillements apparaissent, et à quelle fréquence",
+   "Apportez le processeur et ses accessoires au rendez-vous"
   ]
  },
  "diag_as_pairing": {
@@ -1415,12 +1416,12 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "AudioStream à recharger",
-  "summary": "L'AudioStream ne peut pas fonctionner si sa batterie est déchargée.",
+  "title": "Recharger le processeur",
+  "summary": "L'AudioStream utilise l'énergie du processeur. L'écoute en continu vide la batterie plus vite.",
   "actions": [
-   "Branchez l'AudioStream sur son câble de charge (USB-C)",
-   "Attendez que le témoin indique une charge complète avant de tester à nouveau",
-   "L'autonomie AudioStream est d'environ 15h en usage normal"
+   "Rechargez la batterie du processeur ou mettez des piles neuves",
+   "Remettez l'AudioStream en place : le processeur se rallume",
+   "Refaites un essai près de votre téléphone"
   ]
  },
  "diag_as_distance": {
@@ -1428,12 +1429,12 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Distance ou obstacles à réduire",
-  "summary": "L'AudioStream utilise une technologie FM/radio à courte portée. Obstacles et distance > 5m dégradent la liaison.",
+  "title": "Rapprocher le téléphone",
+  "summary": "L'AudioStream reçoit le son du téléphone par Bluetooth basse consommation. L'éloignement et les murs affaiblissent la liaison.",
   "actions": [
-   "Rapprochez l'AudioStream de la source audio (< 3m idéalement)",
-   "Placez l'AudioStream en vue directe de la source",
-   "Si la liaison reste mauvaise à courte distance, testez un appairage neuf"
+   "Vérifiez que le Bluetooth du téléphone est activé",
+   "Gardez le téléphone près de vous, dans la même pièce",
+   "Si le son ne revient pas, retirez l'AudioStream, puis remettez-le en place"
   ]
  },
  "diag_as_reset": {
@@ -1644,7 +1645,7 @@
   "actions": [
    "Contactez votre centre d'implantation — prise en charge SAV à prévoir",
    "Demandez un processeur de prêt pour ne pas rester sans entendre",
-   "MED-EL France : 01 41 06 81 06"
+   "Contactez aussi le SAV avec le bouton en bas de cet écran"
   ]
  },
  "diag_son_magnet_strength": {
@@ -1694,36 +1695,37 @@
    "Photographiez l'aimant et notez si le problème est constant ou lié à certaines activités"
   ]
  },
- "diag_son_shutoff_mic_cover": {
-  "id": "diag_son_shutoff_mic_cover",
+ "diag_son_shutoff_antenne": {
+  "id": "diag_son_shutoff_antenne",
   "type": "diagnosis",
   "severity": "info",
   "device": "sonnet",
-  "title": "Changer les couvre-microphones",
-  "summary": "L'extinction après 5 minutes est un mécanisme de sécurité : le Sonnet détecte un blocage microphone et coupe l'alimentation.",
+  "title": "Replacer l'antenne",
+  "summary": "Quand l'antenne ne trouve plus l'implant, elle s'éteint d'elle-même après 5 minutes. Ce n'est pas forcément une panne.",
   "highlights": [
-   "mic_cover"
+   "coil"
   ],
   "actions": [
-   "Retirez et remplacez les couvre-microphones (ProWax ou MicWax selon modèle)",
-   "Testez immédiatement après remplacement",
-   "Si le problème persiste après remplacement : passez à l'étape déshumidification"
+   "Replacez l'antenne face à l'implant et ajustez doucement sa position",
+   "Éteignez le processeur, puis rallumez-le",
+   "Si le son se coupe encore alors que l'antenne tient bien, revenez ici et répondez « Oui, elle est bien en place »"
   ]
  },
- "diag_son_shutoff_dry": {
-  "id": "diag_son_shutoff_dry",
+ "diag_son_shutoff_alim": {
+  "id": "diag_son_shutoff_alim",
   "type": "diagnosis",
   "severity": "info",
   "device": "sonnet",
-  "title": "Déshumidifier le Sonnet",
-  "summary": "L'humidité accumulée dans le canal microphone peut déclencher des courts-circuits temporaires et provoquer l'extinction automatique.",
+  "title": "Tester les piles, puis le câble d'antenne",
+  "summary": "Changez une seule pièce à la fois : si le son revient, vous saurez laquelle était en cause.",
   "highlights": [
-   "mic_cover"
+   "battery"
   ],
   "actions": [
-   "Placez le Sonnet dans un kit déshumidificateur (boîte à gel de silice) pendant une nuit entière",
-   "Retirez les piles ou la batterie pendant la déshumidification",
-   "Testez le lendemain — si l'extinction persiste, consultez votre centre"
+   "Mettez des piles neuves ou une batterie bien chargée, puis testez",
+   "Vérifiez que rien ne bouche les ouvertures des microphones",
+   "Remplacez le câble d'antenne par un autre, si vous en avez un, puis testez",
+   "N'échangez jamais les processeurs gauche et droit : chacun est réglé pour une seule oreille"
   ]
  },
  "diag_son_shutoff_internal": {
@@ -1731,12 +1733,12 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "sonnet",
-  "title": "Panne interne à explorer",
-  "summary": "Si l'extinction persiste malgré Mic Covers neufs et déshumidification, une panne électronique interne est possible.",
+  "title": "À faire vérifier par votre centre",
+  "summary": "Si le son se coupe encore avec l'antenne en place, des piles neuves et un autre câble, le processeur doit être contrôlé.",
   "actions": [
-   "Consultez votre centre d'implantation pour inspection et test Maestro",
-   "Documentez la durée avant extinction et les conditions (activité, température)",
-   "Demandez un processeur de prêt si l'extinction est gênante au quotidien"
+   "Contactez votre centre d'implantation pour une vérification",
+   "Notez au bout de combien de temps le son se coupe et la couleur du voyant à ce moment-là",
+   "Demandez un processeur de prêt si la coupure vous gêne au quotidien"
   ]
  },
  "diag_son_crackle_first_steps": {
@@ -1745,14 +1747,14 @@
   "severity": "info",
   "device": "sonnet",
   "title": "Commencer par les gestes de base",
-  "summary": "Avant tout envoi en SAV, deux gestes simples éliminent 90% des grésillements Sonnet.",
+  "summary": "Avant tout envoi en SAV, commencez par ces deux gestes d'entretien.",
   "highlights": [
    "mic_cover"
   ],
   "actions": [
-   "1. Changez les couvre-microphones (MicWax / ProWax)",
-   "2. Placez le Sonnet dans un déshumidificateur une nuit entière (piles retirées)",
-   "3. Testez le lendemain — si le son grésille encore, revenez pour continuer le diagnostic"
+   "Changez le couvre-microphones. MED-EL conseille de le faire tous les 3 mois, ou dès que le son se dégrade",
+   "Placez le Sonnet dans un déshumidificateur une nuit entière (piles retirées)",
+   "Testez le lendemain — si le son grésille encore, revenez pour continuer le diagnostic"
   ]
  },
  "diag_son_crackle_repair": {
@@ -1800,7 +1802,7 @@
   "actions": [
    "Localisez le numéro de série (étiquette sous la batterie du Sonnet)",
    "Communiquez-le à votre centre ou directement à MED-EL France",
-   "MED-EL France : 01 41 06 81 06 — le service pourra vous indiquer la couverture applicable"
+   "Contactez le SAV avec le bouton en bas de cet écran : il pourra vous indiquer la couverture applicable"
   ]
  },
  "diag_son_noise_wind": {
