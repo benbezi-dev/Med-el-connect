@@ -98,12 +98,11 @@
       "note": "Remplacement, membranes et interdiction du kit de séchage confirmés ; l’effet sur les grésillements est repris du SONNET 2."
     },
     "q_as_1": {
-      "statut": "a-corriger",
+      "statut": "confirme",
       "sources": [
-        "audiostream-jumelage",
+        "adaptateur-faq",
         "audiostream-adaptateur-pose"
-      ],
-      "note": "Écran de connectivité, repris avec les guides animés : le jumelage se fait avec le téléphone et AudioKey, pas avec le processeur ; le RONDO 3 a besoin de l’adaptateur AudioStream."
+      ]
     },
     "q_as_2": {
       "statut": "deduit",
@@ -121,28 +120,27 @@
       "note": "Bluetooth confirmé ; effet de la distance déduit."
     },
     "q_ak_1": {
-      "statut": "a-corriger",
+      "statut": "confirme",
       "sources": [
-        "audiostream-faq",
-        "rondo3-faq"
+        "audiokey3",
+        "adaptateur-faq"
       ],
-      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+      "note": "Localisation : écrite pour la configuration de l’adaptateur dans AudioKey 3."
     },
     "q_ak_2": {
-      "statut": "a-corriger",
+      "statut": "confirme",
       "sources": [
-        "audiostream-faq",
-        "rondo3-faq"
-      ],
-      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+        "audiokey3",
+        "adaptateur-faq"
+      ]
     },
     "q_ak_3": {
-      "statut": "a-corriger",
+      "statut": "deduit",
       "sources": [
-        "audiostream-faq",
-        "rondo3-faq"
+        "audiokey3",
+        "rondo3-marche"
       ],
-      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+      "note": "Redémarrage : dépannage courant, non écrit par MED-EL pour AudioKey 3."
     },
     "q_maestro_1": {
       "statut": "sans-source",
@@ -433,12 +431,13 @@
       "note": "Renvoi vers le centre, comme à la fin du guide SONNET 2."
     },
     "diag_as_pairing": {
-      "statut": "a-corriger",
+      "statut": "confirme",
       "sources": [
-        "audiostream-jumelage",
-        "audiostream-adaptateur-pose"
-      ],
-      "note": "Écran de connectivité, repris avec les guides animés : le jumelage se fait avec le téléphone et AudioKey, pas avec le processeur ; le RONDO 3 a besoin de l’adaptateur AudioStream."
+        "adaptateur-faq",
+        "audiostream-adaptateur-pose",
+        "adaptateur-android",
+        "adaptateur-ios"
+      ]
     },
     "diag_as_battery": {
       "statut": "deduit",
@@ -457,44 +456,42 @@
       "note": "Bluetooth confirmé ; effet de la distance déduit."
     },
     "diag_as_reset": {
-      "statut": "a-corriger",
+      "statut": "confirme",
       "sources": [
-        "audiostream-faq",
-        "audiostream-jumelage"
-      ],
-      "note": "Écran de connectivité, repris avec les guides animés : AudioStream n’a pas de bouton : on le retire puis on le remet ; la réinitialisation se fait dans AudioKey."
+        "adaptateur-faq",
+        "audiostream-adaptateur-pose"
+      ]
     },
     "diag_ak_bluetooth": {
-      "statut": "a-corriger",
+      "statut": "confirme",
       "sources": [
-        "audiostream-faq",
-        "rondo3-faq"
+        "audiokey3",
+        "adaptateur-faq"
       ],
-      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+      "note": "Le chemin exact dans les réglages dépend du téléphone."
     },
     "diag_ak_update": {
-      "statut": "a-corriger",
+      "statut": "confirme",
       "sources": [
-        "audiostream-faq",
-        "rondo3-faq"
-      ],
-      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+        "audiokey3",
+        "adaptateur-faq"
+      ]
     },
     "diag_ak_restart": {
-      "statut": "a-corriger",
+      "statut": "deduit",
       "sources": [
-        "audiostream-faq",
-        "rondo3-faq"
+        "rondo3-marche",
+        "audiokey3",
+        "terrain-sav"
       ],
-      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+      "note": "Bouton au centre : MED-EL pour allumer, l’auteur (SAV) pour éteindre. Effet du redémarrage déduit."
     },
     "diag_ak_repair": {
-      "statut": "a-corriger",
+      "statut": "deduit",
       "sources": [
-        "audiostream-faq",
-        "rondo3-faq"
+        "audiokey3"
       ],
-      "note": "Écran de connectivité, repris avec les guides animés : MED-EL renvoie aujourd’hui à AudioKey 3 ; ces écrans citent AudioKey 2."
+      "note": "Connexion directe et activation par l’audiologiste confirmées. Refaire l’ajout du processeur est déduit."
     },
     "diag_maestro_max": {
       "statut": "sans-source",
