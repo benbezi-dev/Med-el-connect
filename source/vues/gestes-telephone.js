@@ -37,7 +37,7 @@
       // Le processeur, qui reçoit le son.
       +'<g data-g="son"><circle data-g="onde0" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle data-g="onde1" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle cx="270" cy="306" r="33" fill="#E9DFDB" stroke="#E2001A" stroke-width="3"/>'
       +(rondo?'<g transform="translate(270 307) scale(.38)">'+this.dessinRondo3()+'</g>'
-        :'<g transform="translate(282 249) scale(.27)">'+(nom==='Sonnet 3'?this.dessinSonnet3():this.dessinSonnet2({manchon:'audiostream'})).replace(/ data-g="\w+"/g,'')+'</g>')+'</g>';
+        :'<g transform="'+(nom==='Sonnet 3'?'translate(282 249) scale(.27)':'translate(280.500 253) scale(.24)')+'">'+(nom==='Sonnet 3'?this.dessinSonnet3():this.dessinSonnet2({manchon:'audiostream'})).replace(/ data-g="\w+"/g,'')+'</g>')+'</g>';
   }
 
   dessinProcesseur(sonnet2,audiostream){

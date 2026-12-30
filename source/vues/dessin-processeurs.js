@@ -1,6 +1,6 @@
   // ---------- SONNET 2, SONNET 3 et RONDO 3, dessins maison réutilisables ----------
   // Proportions relevées sur les appareils. SONNET : vus de côté, coude à gauche, axe des piles sur x = 0.
-  // Ils occupent x -125 à 35 et y 103 à 316. L'antenne et son câble sont à part : antenneSonnet.
+  // Ils occupent x -125 à 35 et y 103 à 316 (342 avec l'AudioStream). L'antenne et son câble sont à part : antenneSonnet.
   // manchon : 'plein', 'audiostream' (SONNET 1 et 2 seulement) ou null (ouvert).
   // piles : montre les piles, sinon les logements vides et leur contact doré.
   socleSonnet(piles){
@@ -32,9 +32,10 @@
       // Sur la tranche du dessus, vus de profil : un microphone, le voyant, l'autre microphone (place montrée par l'auteur, SAV).
       +'<path d="M-80 114L-72 108.500M-20 111.500L-11 115.500" stroke="#8C8386" stroke-width="4" stroke-dasharray="2 1.600"/>'
       +'<g transform="translate(-37 106.500) rotate(11)"><rect x="-8" y="-3" width="16" height="6" rx="3" fill="#6B6467" stroke="#1F1B1D" stroke-width="1.200"/><g data-g="led"><path d="M-16-7L-22-15M0-10V-21M16-7L22-15" stroke="#1E9E5A" stroke-width="3.500" stroke-linecap="round"/><rect x="-8" y="-3.500" width="16" height="7" rx="3.500" fill="#2FD37C" stroke="#fff" stroke-width="1.400"/></g></g>'
-      +(manchon?'<g data-g="couv"><rect x="-31" y="163" width="62" height="151" rx="28" '+(manchon==='audiostream'
-        ?'fill="#fff" stroke="#A79FA1" stroke-width="2.500"/><path transform="translate(0 238) scale(1.500)" d="'+this.BT+'" fill="none" stroke="#1F5FC4" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>'
-        :'fill="#262123" stroke="#6B6467" stroke-width="2"/><path d="M-22 196V188Q-21 175-9 172" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>')+'</g>':'');
+      // Manchon AudioStream : plus long que le manchon ordinaire, droit, bas presque carré, relief le long du bord arrière.
+      +(manchon?'<g data-g="couv">'+(manchon==='audiostream'
+        ?'<path d="M29 203h3q3 0 3 3V336q0 3-3 3h-3Z" fill="#1A1718" stroke="#6B6467" stroke-width="1.600"/><path d="M-31 184A31 21 0 0 1 31 184V336Q31 342 25 342H-25Q-31 342-31 336Z" fill="#262123" stroke="#6B6467" stroke-width="2"/><path d="M-23 192V188Q-20 175-8 171" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/><path transform="translate(0 256) scale(1.500)" d="'+this.BT+'" fill="none" stroke="#8FBBFF" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>'
+        :'<rect x="-31" y="163" width="62" height="151" rx="28" fill="#262123" stroke="#6B6467" stroke-width="2"/><path d="M-22 196V188Q-21 175-9 172" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>')+'</g>':'');
   }
 
   // Le verrou du manchon : pièce en relief en bas du bord intérieur (confirmé par l'auteur, SAV).
