@@ -1,7 +1,7 @@
-"""index.html -> source/app.html + source/ressources/
+"""index.html -> source/extrait.html + source/ressources/
 
-À lancer une seule fois, ou pour repartir d'un index.html reçu d'ailleurs.
-Écrase le source éditable : à ne pas lancer après avoir édité source/app.html.
+Pour récupérer le contenu d'un index.html reçu d'ailleurs. Le gabarit extrait
+est d'un seul bloc : il se compare à source/, il ne le remplace pas.
 """
 
 import json
@@ -20,7 +20,8 @@ def main():
 
     bundle.SOURCE.parent.mkdir(parents=True, exist_ok=True)
     bundle.RESSOURCES.mkdir(parents=True, exist_ok=True)
-    bundle.SOURCE.write_text(template, encoding="utf-8")
+    extrait = bundle.SOURCE.with_name("extrait.html")
+    extrait.write_text(template, encoding="utf-8")
 
     index = {}
     for uid, entree in manifeste.items():
@@ -32,7 +33,7 @@ def main():
     bundle.MANIFESTE.write_text(
         json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-    print(f"source/app.html : {len(template)} octets")
+    print(f"source/extrait.html : {len(template)} octets")
     print(f"source/ressources : {len(index)} fichiers")
 
 

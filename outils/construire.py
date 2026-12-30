@@ -1,10 +1,15 @@
-"""source/app.html + source/images/ + source/ressources/ -> index.html
+"""source/ -> index.html
 
-C'est la commande à lancer après chaque édition du source.
+C'est la commande à lancer après chaque édition du source :
+    python3 outils/construire.py && node outils/verifier.mjs
 
-Les fichiers de source/images/ sont embarqués dans le bundle comme les polices :
-chacun reçoit un identifiant stable, et le chargeur le remplace au démarrage par
-une URL blob. L'application reste un fichier unique, utilisable hors ligne.
+source/app.html      gabarit de la page et ossature du composant
+source/vues/*.js     morceaux du composant, un par sujet (//@inclure)
+source/logique/*.js  règles de calcul pures, typées et testées (//@logique)
+source/donnees/*.json données MED-EL et leurs sources (//@donnees, //@arbre)
+source/images/       visuels, embarqués comme les polices (//@images)
+
+L'application reste un fichier unique, utilisable hors ligne.
 """
 
 import hashlib
@@ -16,16 +21,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bundle
+import convertir_arbre
 
-IMAGES = bundle.RACINE / "source" / "images"
+SRC = bundle.RACINE / "source"
+IMAGES = SRC / "images"
 TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
          ".webp": "image/webp", ".svg": "image/svg+xml"}
-
-_BLOC_RE = re.compile(
-    r"(  // ---------- IMAGES-DEBUT ----------\n).*?(  // ---------- IMAGES-FIN ----------\n)",
-    re.S,
-)
-
 
 def identifiant(nom):
     """Identifiant stable dérivé du nom, au format des autres ressources."""
@@ -44,28 +45,46 @@ def recenser_images():
     return trouvees
 
 
-def ecrire_bloc(images):
-    """Réécrit la table IMAGES du source entre ses marqueurs."""
+def donnees():
+    """Valeurs des fichiers de données. Notes et registre des sources restent dans le dépôt."""
+    hors = {"arbre-diagnostic", "sources", "sources-diagnostic"}
+    return {f.stem: json.loads(f.read_text(encoding="utf-8"))["valeurs"]
+            for f in sorted((SRC / "donnees").glob("*.json")) if f.stem not in hors}
+
+
+def logique():
+    corps, noms = [], []
+    for f in sorted((SRC / "logique").glob("*.js")):
+        code = f.read_text(encoding="utf-8")
+        noms += re.findall(r"^export (?:function|const) (\w+)", code, re.M)
+        corps.append(re.sub(r"^export ", "", code, flags=re.M))
+    return ("const Logique = (()=>{\n" + "\n".join(corps)
+            + "\nreturn {" + ", ".join(noms) + "};\n})();\n")
+
+
+def assembler(images):
     app = bundle.SOURCE.read_text(encoding="utf-8")
-    if not _BLOC_RE.search(app):
-        raise SystemExit("marqueurs IMAGES-DEBUT / IMAGES-FIN absents de source/app.html")
-    lignes = [
-        "  // Visuels officiels MED-EL. Table régénérée par outils/construire.py",
-        "  // à partir de source/images/ : ne pas la modifier à la main.",
-        "  IMAGES = {",
-    ]
-    for cle, (_, _, uid) in images.items():
-        lignes.append(f"    {json.dumps(cle)}: {json.dumps(uid)},")
-    lignes.append("  };")
-    bloc = "\n".join(lignes) + "\n"
-    app = _BLOC_RE.sub(lambda m: m.group(1) + bloc + m.group(2), app, count=1)
-    bundle.SOURCE.write_text(app, encoding="utf-8")
+    app = re.sub(r"^ *//@inclure (\S+)\n",
+                 lambda m: (SRC / m.group(1)).read_text(encoding="utf-8"), app, flags=re.M)
+    table = {cle: uid for cle, (_, _, uid) in images.items()}
+    blocs = {
+        "donnees": "const DONNEES = " + json.dumps(donnees(), ensure_ascii=False) + ";\n",
+        "logique": logique(),
+        "images": "  IMAGES = " + json.dumps(table) + ";\n",
+        "arbre": convertir_arbre.convertir(),
+    }
+    for nom, bloc in blocs.items():
+        app, n = re.subn(r"^ *//@" + nom + r"\n", lambda m: bloc, app, flags=re.M)
+        if n != 1:
+            raise SystemExit(f"//@{nom} attendu une fois, trouvé {n}")
+    if re.search(r"^ *//@", app, re.M):
+        raise SystemExit("marqueur //@ inconnu dans source/")
     return app
 
 
 def main():
     images = recenser_images()
-    template = ecrire_bloc(images)
+    template = assembler(images)
     index = json.loads(bundle.MANIFESTE.read_text(encoding="utf-8"))
 
     manifeste = {}

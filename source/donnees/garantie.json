@@ -1,0 +1,39 @@
+{
+  "description": "Durées de garantie et conclusions concernées.",
+  "note": "Règles données par l’auteur de l’application le 2026-10-21, sans page MED-EL associée.",
+  "valeurs": {
+    "ansProcesseur": 5,
+    "ansAccessoire": 2,
+    "panne": [
+      "diag_charge_coil",
+      "diag_sound_off",
+      "diag_noise_feedback_internal",
+      "diag_maestro_processor",
+      "diag_son_power_internal",
+      "diag_son_shutoff_internal",
+      "diag_son_crackle_repair",
+      "diag_son_crackle_quote",
+      "diag_son_crackle_check_age",
+      "diag_son_feedback_internal",
+      "diag_son_maestro_processor"
+    ],
+    "casse": [
+      "diag_crack_magnet",
+      "diag_crack_impact",
+      "diag_crack_progressive",
+      "diag_magnet_ergot"
+    ],
+    "accessoires": {
+      "diag_charge_battery": "la batterie",
+      "diag_charge_led_error": "le chargeur ou la batterie",
+      "diag_as_reset": "l’AudioStream"
+    },
+    "exceptionsCasse": {
+      "s1": [],
+      "s2": [],
+      "s3": [],
+      "r2": [],
+      "r3": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "description": "Contact proposé aux patients. Dépôt public : uniquement des coordonnées de service, jamais celles d’une personne.",
+  "sources": [
+    "site-fr"
+  ],
+  "note": "Mail, téléphone et horaires : site MED-EL France. Mobile (SMS et visio WhatsApp) : donné par le SAV le 2026-12-30.",
+  "valeurs": {
+    "nom": "le SAV de MED-EL France",
+    "email": "SAVFrance@medel.com",
+    "tel": "+33483880600",
+    "telAffiche": "04 83 88 06 00",
+    "mobile": "+33783834262",
+    "mobileAffiche": "07 83 83 42 62",
+    "horaires": "du lundi au vendredi, 9 h à 13 h et 14 h à 17 h",
+    "plages": [
+      [
+        "09:00",
+        "13:00"
+      ],
+      [
+        "14:00",
+        "17:00"
+      ]
+    ]
+  }
+}

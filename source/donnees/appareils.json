@@ -1,0 +1,169 @@
+{
+  "description": "Les processeurs. `connecte` : parcours de connexion ouverts. `reperes` : numéros du schéma officiel de l’appareil.",
+  "aVerifier": [
+    "s1 : photo du SONNET 2 affichée en attendant celle du SONNET 1.",
+    "s3 : MED-EL décrit un appairage du FineTuner Echo récent avec le SONNET 3 ; il n’est pas encore proposé ici.",
+    "r2 : incompatibilité avec AudioLink, reprise du contenu d’origine."
+  ],
+  "valeurs": {
+    "s1": {
+      "img": "s2",
+      "vign": "s2",
+      "legendePhoto": "Photo du SONNET 2, en attendant une photo du SONNET 1.",
+      "imgFlux": "audiostream",
+      "nom": "Sonnet 1",
+      "fam": "Sonnet",
+      "sous": "Contour d’oreille, antenne séparée",
+      "tech": "Pas de Bluetooth intégré. Streaming via AudioLink ou clé AudioStream. Pile zinc-air ou accu rechargeable.",
+      "connecte": [
+        "audiolink",
+        "audiolinkxt",
+        "finetuner",
+        "audiokey",
+        "proc",
+        "mixte"
+      ],
+      "reperes": [
+        {"n": 1, "nom": "Antenne"},
+        {"n": 2, "nom": "Voyant de l’antenne"},
+        {"n": 3, "nom": "Câble de l’antenne"},
+        {"n": 4, "nom": "Boîtier de pile"},
+        {"n": 5, "nom": "Protection des microphones"},
+        {"n": 6, "nom": "Unité de commande"},
+        {"n": 7, "nom": "Microphones"},
+        {"n": 8, "nom": "Voyant du processeur"},
+        {"n": 9, "nom": "Ergot du coude"},
+        {"n": 10, "nom": "Coude EAS"},
+        {"n": 11, "nom": "Verrou du couvercle de pile"},
+        {"n": 12, "nom": "Coude CI"},
+        {"n": 13, "nom": "Entrées d’air"}
+      ],
+      "sources": [
+        "connectivite",
+        "audiostream"
+      ]
+    },
+    "s2": {
+      "img": "s2",
+      "vign": "s2",
+      "imgFlux": "audiostream",
+      "nom": "Sonnet 2",
+      "fam": "Sonnet",
+      "sous": "Contour d’oreille, antenne séparée",
+      "tech": "Pas de Bluetooth intégré. Streaming via AudioLink ou clé AudioStream. Même logique d’appairage que le Sonnet 1.",
+      "connecte": [
+        "audiolink",
+        "audiolinkxt",
+        "finetuner",
+        "audiokey",
+        "proc",
+        "mixte"
+      ],
+      "reperes": [
+        {"n": 1, "nom": "Antenne"},
+        {"n": 2, "nom": "Voyant de l’antenne"},
+        {"n": 3, "nom": "Câble de l’antenne"},
+        {"n": 4, "nom": "Boîtier de pile"},
+        {"n": 5, "nom": "Protection des microphones"},
+        {"n": 6, "nom": "Unité de commande"},
+        {"n": 7, "nom": "Microphones"},
+        {"n": 8, "nom": "Voyant du processeur"},
+        {"n": 9, "nom": "Ergot du coude"},
+        {"n": 10, "nom": "Coude EAS"},
+        {"n": 11, "nom": "Verrou du couvercle de pile"},
+        {"n": 12, "nom": "Coude CI"},
+        {"n": 13, "nom": "Entrées d’air"}
+      ],
+      "sources": [
+        "connectivite",
+        "audiostream",
+        "audiolink-xt"
+      ]
+    },
+    "s3": {
+      "img": "s3",
+      "vign": "s3",
+      "imgFlux": "audiostream",
+      "nom": "Sonnet 3",
+      "fam": "Sonnet",
+      "sous": "Contour d’oreille, Bluetooth intégré",
+      "tech": "Bluetooth intégré : appairage direct au téléphone, sans accessoire. AudioLink classique incompatible, AudioLink XT requis.",
+      "connecte": [
+        "audiolinkxt",
+        "audiokey",
+        "proc",
+        "mixte"
+      ],
+      "reperes": [
+        {"n": 1, "nom": "Antenne"},
+        {"n": 2, "nom": "Voyant de l’antenne"},
+        {"n": 3, "nom": "Câble de l’antenne"},
+        {"n": 4, "nom": "Entrées d’air"},
+        {"n": 5, "nom": "Boîtier de pile"},
+        {"n": 6, "nom": "Touche tactile"},
+        {"n": 7, "nom": "Ouvertures des microphones"},
+        {"n": 8, "nom": "Protection des microphones"},
+        {"n": 9, "nom": "Voyant du processeur"},
+        {"n": 10, "nom": "Coude CI"},
+        {"n": 11, "nom": "Coude EAS"},
+        {"n": 12, "nom": "Unité de commande"},
+        {"n": 13, "nom": "Verrou du couvercle de pile"}
+      ],
+      "sources": [
+        "sonnet3",
+        "audiolink-xt"
+      ]
+    },
+    "r2": {
+      "img": "r2",
+      "vign": "r2-vignette",
+      "nom": "Rondo 2",
+      "fam": "Rondo",
+      "sous": "Disque unique aimanté, charge par induction",
+      "tech": "Recharge par socle à induction. Télécoil intégré : boucle magnétique et systèmes FM. Ni Bluetooth ni AudioStream ; AudioLink incompatible.",
+      "connecte": [],
+      "aucuneConnectivite": true,
+      "reperes": [
+        {"n": 1, "nom": "Voyants"},
+        {"n": 2, "nom": "Couvercle"},
+        {"n": 3, "nom": "Bouton marche/arrêt"},
+        {"n": 4, "nom": "Microphone"},
+        {"n": 5, "nom": "Unité de traitement"}
+      ],
+      "sources": [
+        "connectivite"
+      ]
+    },
+    "r3": {
+      "img": "r3",
+      "vign": "r3",
+      "imgFlux": "audiostream-rondo",
+      "nom": "Rondo 3",
+      "fam": "Rondo",
+      "sous": "Disque unique aimanté, clé AudioStream",
+      "tech": "Pas de Bluetooth intégré. Streaming via clé AudioStream insérée dans le processeur.",
+      "connecte": [
+        "audiolink",
+        "audiolinkxt",
+        "finetuner",
+        "audiokey",
+        "proc",
+        "mixte"
+      ],
+      "reperes": [
+        {"n": 1, "nom": "Voyant principal"},
+        {"n": 2, "nom": "Bouton marche/arrêt"},
+        {"n": 3, "nom": "Ouvertures des microphones"},
+        {"n": 4, "nom": "Encoches pour les doigts"},
+        {"n": 5, "nom": "Encoches pour le support"},
+        {"n": 6, "nom": "Capuchon de la prise"},
+        {"n": 7, "nom": "Aimant"},
+        {"n": 8, "nom": "Voyant de charge"}
+      ],
+      "sources": [
+        "adaptateur-audiostream",
+        "audiolink-xt"
+      ]
+    }
+  }
+}
