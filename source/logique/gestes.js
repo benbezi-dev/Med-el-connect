@@ -48,6 +48,17 @@ export const GESTES = {
   'fm-ecouter': { type: 'toucher', de: [178, 122], zone: [146, 90, 66, 66], avant: { etat: 1 }, apres: { etat: 1, ecoute: 1 } },
   'boucle-placer': { type: 'glisser', de: [160, 312], vers: [160, 166], zone: [85, 240, 150, 118], avant: { etat: 1 }, apres: { etat: 1, monte: 1 }, suit: 'monte' },
   'boucle-toucher': { type: 'toucher', de: [99, 140], zone: [68, 110, 56, 62], avant: { etat: 1 }, apres: { etat: 1, tele: 1, ecoute: 1 } },
+  // SONNET 3 d'un côté, SONNET 2 ou RONDO 3 de l'autre.
+  'oter-as': { type: 'glisser', de: [140, 240], vers: [140, 325], zone: [85, 140, 110, 210], avant: {}, apres: { couv: 3, parti: 1 }, suit: 'couv' },
+  'mixte-rondo-off': { type: 'maintenir', de: [160, 140], zone: [100, 80, 120, 120], avant: {}, apres: { eteint: 1 } },
+  'mixte-poser-s3': { type: 'glisser', de: [160, 308], vers: [72, 195], zone: [105, 250, 115, 110], avant: { couv: 1, etat: 1, cligne: 1 }, apres: { couv: 1, etat: 1, cligne: 1, monte: 1 }, suit: 'monte' },
+  'mixte-allumer-s3': { type: 'glisser', de: [285, 280], vers: [285, 240], zone: [235, 180, 85, 150], avant: { couv: 1, etat: 1, cligne: 1, monte: 1 }, apres: { etat: 1, cligne: 1, monte: 1, trouve: 1, led: 1 }, suit: 'couv' },
+  'mixte-poser-s2': { type: 'glisser', de: [160, 308], vers: [72, 195], zone: [105, 250, 115, 110], avant: { couv: 1.6, etat: 1, cligne: 1, trouve: 1 }, apres: { couv: 1.6, etat: 1, cligne: 1, trouve: 1, monte: 1 }, suit: 'monte' },
+  'mixte-allumer-s2': { type: 'glisser', de: [285, 300], vers: [285, 250], zone: [235, 190, 85, 165], avant: { couv: 1.6, etat: 1, cligne: 1, trouve: 1, monte: 1 }, apres: { etat: 1, trouve: 1, aide: 1, monte: 1, led: 1 }, suit: 'couv' },
+  'mixte-poser-r3': { type: 'glisser', de: [256, 190], vers: [110, 190], zone: [205, 135, 110, 170], avant: { etat: 1, cligne: 1, trouve: 1 }, apres: { etat: 1, cligne: 1, trouve: 1, monte: 1 }, suit: 'monte' },
+  'mixte-allumer-r3': { type: 'maintenir', de: [110, 190], zone: [72, 145, 76, 90], avant: { etat: 1, cligne: 1, trouve: 1, monte: 1 }, apres: { etat: 1, trouve: 1, aide: 1, monte: 1 } },
+  'mixte-micro-s2': { type: 'toucher', de: [193, 100], zone: [170, 76, 48, 50], avant: { etat: 1 }, apres: { etat: 1, micro: 1 } },
+  'mixte-micro-r3': { type: 'toucher', de: [193, 100], zone: [170, 76, 48, 50], avant: { etat: 1 }, apres: { etat: 1, micro: 1 } },
   // Écrans enchaînés : dessinés dans source/vues/gestes-ecrans.js.
   'ios-reglages': page(234, 275, 58, 68),
   'ios-defiler': { type: 'glisser', de: [160, 310], vers: [160, 160], zone: [48, 100, 224, 260], avant: {}, apres: { defile: 1 }, suit: 'defile' },

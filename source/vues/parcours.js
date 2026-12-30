@@ -128,7 +128,7 @@
         if(ok.includes('audiolink')) L.push({img:'audiolink',to:'audiolink',n:String(++n),title:'AudioLink',sub:'Boîtier de streaming audio'});
         if(ok.includes('audiolinkxt')) L.push({img:'audiolinkxt',to:'audiolinkxt',n:String(++n),title:'AudioLink XT',sub:'Boîtier de streaming'+(st.appareil==='s3'?'':' · avec AudioStream')});
         if(st.appareil==='s3') L.push({img:'audiolinkxt',to:'tele_s3',n:String(++n),title:'Écouter la télévision',sub:'Avec l’AudioLink XT et sa station'});
-        if(st.appareil==='s3') L.push({img:'audiolinkxt',to:'aide_s3',n:String(++n),title:'Relier une aide auditive',sub:'De l’autre côté, avec l’AudioLink XT'},{to:'aide_tel_s3',icon:'phone',n:String(++n),title:'Aide auditive et téléphone',sub:'Écouter le téléphone des deux côtés'},{img:'audiolinkxt',to:'fm_s3',n:String(++n),title:'Récepteur FM',sub:'En classe ou en réunion, avec l’AudioLink XT'},{img:'audiolinkxt',to:'boucle_s3',n:String(++n),title:'Boucle magnétique',sub:'Théâtre, guichet… avec l’AudioLink XT'});
+        if(st.appareil==='s3') L.push({img:'audiolinkxt',to:'aide_s3',n:String(++n),title:'Relier une aide auditive',sub:'De l’autre côté, avec l’AudioLink XT'},{to:'aide_tel_s3',icon:'phone',n:String(++n),title:'Aide auditive et téléphone',sub:'Écouter le téléphone des deux côtés'},{img:'audiolinkxt',to:'fm_s3',n:String(++n),title:'Récepteur FM',sub:'En classe ou en réunion, avec l’AudioLink XT'},{img:'audiolinkxt',to:'boucle_s3',n:String(++n),title:'Boucle magnétique',sub:'Théâtre, guichet… avec l’AudioLink XT'},{img:'audiolinkxt',to:'mixte_s2',n:String(++n),title:'Sonnet 3 et Sonnet 2',sub:'Un de chaque côté, avec l’AudioLink XT'},{img:'audiolinkxt',to:'mixte_r3',n:String(++n),title:'Sonnet 3 et Rondo 3',sub:'Un de chaque côté, avec l’AudioLink XT'});
         if(ok.includes('finetuner')) L.push({img:'finetuner',to:'finetuner',n:String(++n),title:'FineTuner Echo',sub:'Télécommande'});
         if(ok.includes('audiokey')) L.push({to:'opt2',icon:'phone',title:'Application AudioKey',sub:'Réglages depuis votre smartphone'});
         if(ok.includes('proc')) L.push({to: a.fam==='Sonnet' ? (st.appareil==='s3'?'sonnet3':'sonnet12') : 'rondo3',
@@ -204,7 +204,7 @@
           pro:'Réinitialisation usine (vidéo MED-EL) : bouton principal + volume + + micro ensemble, relâcher quand les touches s’allument.'},
         {scene:'micro',h:'À vous de jouer !',p:'<b>TV</b> : reliez la station d’accueil à la TV (câble audio pour vous seul, RCA pour écouter à plusieurs), prise TV réglée en <b>sortie</b>.',
           p2:'<b>Micro à distance</b> : appuyez sur la touche micro, elle s’allume. Station pour un groupe, clip pour une conversation à deux. Réappuyez pour arrêter.',
-          branches:s3?[br('Une aide auditive de l’autre côté ?','Coupez le Bluetooth du téléphone. Mettez l’XT en appairage (télécoil + micro 2 s), posez Sonnet 3 et aide auditive à côté et allumez-les. <a href="https://www.youtube.com/watch?v=S8XaskywIcI" target="_blank" rel="noopener">Vidéo</a>')]:[],
+          branches:s3?[br('Une aide auditive de l’autre côté ?','Coupez le Bluetooth du téléphone. Mettez l’AudioLink XT en appairage (télécoil + micro 2 s), posez Sonnet 3 et aide auditive à côté et allumez-les. <a href="https://www.youtube.com/watch?v=S8XaskywIcI" target="_blank" rel="noopener">Vidéo</a>')]:[],
           video:V('ABR6r3XMCQM','Voir la vidéo : micro à distance'),
           q:{t:'Petit jeu : le voyant d’état est orange et fixe. Ça veut dire…',oui:'Il charge',non:'Il est en panne',ok:'Exact ! Orange fixe = en charge, vert fixe = chargé.',ko:'Pas de panique : orange fixe veut dire qu’il est en charge. Vert fixe = chargé.'},
           pro:'AudioKey → '+K('Options de connectivité')+' → AudioLink XT → '+K('Configurer')+' ; mode configuration : volume + et bouton principal 2 s. Réglages : bip, arrêt du streaming après X minutes de silence.'}
@@ -219,6 +219,14 @@
       notice:(st)=>avecNotePro(st,'Il faut l’<b>AudioLink XT</b> et une aide auditive <b>compatible ASHA</b>, Starkey par exemple. Un doute ? Demandez à votre audioprothésiste.'),
       steps:(st)=>gestes('sonnet3-aide',st,{ 'xt-allumer':{video:V('WuKWgdfxL6s','Voir la vidéo : allumer l’AudioLink XT')}, 'xt-appairer':{video:V('S8XaskywIcI','Voir la vidéo : SONNET 3 et aide auditive')}, 'xt-micro':{video:V('ABR6r3XMCQM','Voir la vidéo : micro à distance')} }),
       done:{h:'Vos deux côtés sont reliés',p:'Pour la télévision, reprenez le guide « Écouter la télévision » : l’appairage est déjà fait.'}},
+    mixte_s2:{type:'steps',crumb:'Sonnet 3 et Sonnet 2',objet3d:'audiolinkxt',trail:'Sonnet 3 et Sonnet 2',title:'Sonnet 3 d’un côté, Sonnet 2 de l’autre',
+      notice:(st)=>avecNotePro(st,'Il faut l’<b>AudioLink XT</b>, et un <b>AudioStream</b> sur le Sonnet 2. Sans lui, le Sonnet 2 ne peut pas communiquer avec l’AudioLink XT.'),
+      steps:(st)=>gestes('sonnet3-mixte-sonnet2',st,{ 'xt-allumer':{video:V('WuKWgdfxL6s','Voir la vidéo : allumer l’AudioLink XT')}, 'xt-appairer':{video:V('cJCltlddM_Y','Voir la vidéo : appairer l’AudioLink XT')} }),
+      done:{h:'Vos deux côtés sont reliés',p:'Télévision, micro FM, boucle magnétique : l’appairage est déjà fait.'}},
+    mixte_r3:{type:'steps',crumb:'Sonnet 3 et Rondo 3',objet3d:'audiolinkxt',trail:'Sonnet 3 et Rondo 3',title:'Sonnet 3 d’un côté, Rondo 3 de l’autre',
+      notice:(st)=>avecNotePro(st,'Il faut l’<b>AudioLink XT</b>, et l’<b>adaptateur AudioStream</b> sur le Rondo 3. Sans lui, le Rondo 3 ne peut pas communiquer avec l’AudioLink XT.'),
+      steps:(st)=>gestes('sonnet3-mixte-rondo3',st,{ 'xt-allumer':{video:V('WuKWgdfxL6s','Voir la vidéo : allumer l’AudioLink XT')}, 'xt-appairer':{video:V('YC1nb7XwUfw','Voir la vidéo : appairer l’AudioLink XT')} }),
+      done:{h:'Vos deux côtés sont reliés',p:'Télévision, micro FM, boucle magnétique : l’appairage est déjà fait.'}},
     fm_s3:{type:'steps',crumb:'Récepteur FM',objet3d:'audiolinkxt',trail:'Récepteur FM',title:'Sonnet 3 · Récepteur FM',
       notice:(st)=>avecNotePro(st,'Il faut l’<b>AudioLink XT</b>, son <b>adaptateur FM</b> et votre <b>récepteur FM</b>. Un doute sur la compatibilité ? Contactez-nous.'),
       steps:(st)=>gestes('sonnet3-fm',st,{ 'xt-allumer':{video:V('WuKWgdfxL6s','Voir la vidéo : allumer l’AudioLink XT')} }),

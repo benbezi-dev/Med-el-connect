@@ -1245,6 +1245,197 @@
           "ko": "Tournez l’AudioLink XT ou changez de place : le son dépend de la distance et de la position. Vous pouvez aussi monter son volume."
         }
       }
+    ],
+    "sonnet3-mixte-sonnet2": [
+      {
+        "reprend": "sonnet3-android/eteindre",
+        "h": "Éteindre le SONNET 3",
+        "p2": "Coupez aussi le <b>Bluetooth du téléphone</b>. Cet appairage se fait <b>une seule fois</b>.",
+        "sources": [
+          "xt-manuel",
+          "sonnet3-marche-arret"
+        ]
+      },
+      {
+        "geste": "oter-as",
+        "action": "Enlever l’AudioStream",
+        "h": "Éteindre le SONNET 2",
+        "p": "Le SONNET 2 doit porter son <b>AudioStream</b>. Tirez-le <b>vers le bas</b> jusqu’à l’enlever : le processeur s’éteint.",
+        "sources": [
+          "xt-manuel",
+          "audiostream-assemblage",
+          "terrain-sav"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "reprend": "sonnet3-tv/xt-allumer"
+      },
+      {
+        "reprend": "sonnet3-tv/xt-appairer",
+        "p": "Appuyez <b>en même temps</b>, pendant 2 secondes, sur les <b>deux touches du milieu</b>, oreille et micro. Les symboles de connexion clignotent.",
+        "p2": "Vous avez ensuite environ <b>60 secondes</b> : lisez d’abord les étapes suivantes.",
+        "sources": [
+          "xt-appairage",
+          "xt-manuel",
+          "terrain-sav"
+        ]
+      },
+      {
+        "geste": "mixte-poser-s3",
+        "action": "Poser l’antenne sur l’AudioLink XT",
+        "h": "Poser l’antenne du SONNET 3",
+        "p": "Posez l’<b>antenne du SONNET 3</b> sur l’AudioLink XT, <b>sous la grande touche</b> du haut.",
+        "sources": [
+          "xt-manuel",
+          "terrain-sav"
+        ],
+        "statut": "terrain",
+        "note": "MED-EL écrit seulement « près de l'AudioLink XT ». Poser l'antenne dessus : pratique de l'auteur, SAV. Place exacte déduite de celle donnée pour le RONDO 3."
+      },
+      {
+        "geste": "mixte-allumer-s3",
+        "action": "Glisser le couvercle vers le haut",
+        "h": "Rallumer le SONNET 3",
+        "p": "Remontez son <b>couvercle</b>. De son côté, le symbole <b>reste allumé en bleu</b>. L’autre continue de clignoter.",
+        "sources": [
+          "xt-manuel",
+          "terrain-sav"
+        ],
+        "statut": "confirme",
+        "note": "Symbole fixe : manuel. Bleu : pratique de l'auteur, SAV."
+      },
+      {
+        "geste": "mixte-poser-s2",
+        "action": "Poser l’antenne sur l’AudioLink XT",
+        "h": "Poser l’antenne du SONNET 2",
+        "p": "Retirez l’antenne du SONNET 3. À sa place, posez l’<b>antenne du SONNET 2</b>.",
+        "sources": [
+          "xt-manuel",
+          "terrain-sav"
+        ],
+        "statut": "terrain",
+        "note": "Pratique de l'auteur, SAV. Retirer d'abord la première antenne est déduit."
+      },
+      {
+        "geste": "mixte-allumer-s2",
+        "action": "Glisser l’AudioStream vers le haut",
+        "h": "Rallumer le SONNET 2",
+        "p": "Remettez l’<b>AudioStream</b> jusqu’en haut. Le second symbole <b>reste allumé en bleu</b>.",
+        "sources": [
+          "xt-manuel",
+          "terrain-sav"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "Le second symbole est resté allumé, lui aussi ?",
+          "ok": "Bravo, vos deux côtés sont reliés !",
+          "ko": "L’appairage dure environ 60 secondes. Éteignez les deux processeurs et reprenez à l’étape 3. Déjà relié à d’autres appareils ? En mode appairage, appuyez ensemble 2 secondes sur <b>volume +</b> et <b>volume −</b> pour tout effacer."
+        }
+      },
+      {
+        "reprend": "sonnet3-aide/xt-micro",
+        "geste": "mixte-micro-s2",
+        "q": {
+          "t": "Entendez-vous la voix des deux côtés ?",
+          "ok": "Parfait, tout est prêt !",
+          "ko": "Vérifiez que les deux processeurs sont allumés, puis montez le volume de l’AudioLink XT."
+        }
+      }
+    ],
+    "sonnet3-mixte-rondo3": [
+      {
+        "reprend": "sonnet3-android/eteindre",
+        "h": "Éteindre le SONNET 3",
+        "p2": "Coupez aussi le <b>Bluetooth du téléphone</b>. Cet appairage se fait <b>une seule fois</b>.",
+        "sources": [
+          "xt-manuel",
+          "sonnet3-marche-arret"
+        ]
+      },
+      {
+        "geste": "mixte-rondo-off",
+        "action": "Garder le doigt au centre",
+        "h": "Éteindre le RONDO 3",
+        "p": "Le RONDO 3 doit porter son <b>adaptateur AudioStream</b>. Appuyez <b>au centre</b> du processeur jusqu’à ce qu’il s’éteigne.",
+        "sources": [
+          "xt-manuel",
+          "rondo3-marche",
+          "terrain-sav"
+        ],
+        "statut": "deduit",
+        "note": "Bouton au centre : confirmé pour allumer (2 s). Durée pour éteindre non trouvée."
+      },
+      {
+        "reprend": "sonnet3-tv/xt-allumer"
+      },
+      {
+        "reprend": "sonnet3-tv/xt-appairer",
+        "p": "Appuyez <b>en même temps</b>, pendant 2 secondes, sur les <b>deux touches du milieu</b>, oreille et micro. Les symboles de connexion clignotent.",
+        "p2": "Vous avez ensuite environ <b>60 secondes</b> : lisez d’abord les étapes suivantes.",
+        "sources": [
+          "xt-appairage",
+          "xt-manuel",
+          "terrain-sav"
+        ]
+      },
+      {
+        "geste": "mixte-poser-s3",
+        "action": "Poser l’antenne sur l’AudioLink XT",
+        "h": "Poser l’antenne du SONNET 3",
+        "p": "Posez l’<b>antenne du SONNET 3</b> sur l’AudioLink XT, <b>sous la grande touche</b> du haut.",
+        "sources": [
+          "xt-manuel",
+          "terrain-sav"
+        ],
+        "statut": "terrain",
+        "note": "MED-EL écrit seulement « près de l'AudioLink XT ». Poser l'antenne dessus : pratique de l'auteur, SAV. Place exacte déduite de celle donnée pour le RONDO 3."
+      },
+      {
+        "geste": "mixte-allumer-s3",
+        "action": "Glisser le couvercle vers le haut",
+        "h": "Rallumer le SONNET 3",
+        "p": "Remontez son <b>couvercle</b>. De son côté, le symbole <b>reste allumé en bleu</b>. L’autre continue de clignoter.",
+        "sources": [
+          "xt-manuel",
+          "terrain-sav"
+        ],
+        "statut": "confirme",
+        "note": "Symbole fixe : manuel. Bleu : pratique de l'auteur, SAV."
+      },
+      {
+        "geste": "mixte-poser-r3",
+        "action": "Poser le RONDO 3 sur l’AudioLink XT",
+        "h": "Poser le RONDO 3",
+        "p": "Retirez l’antenne du SONNET 3. Posez le RONDO 3 <b>éteint</b> sur l’AudioLink XT, <b>sous la grande touche</b> du haut.",
+        "sources": [
+          "xt-manuel",
+          "terrain-sav"
+        ],
+        "statut": "terrain",
+        "note": "Pratique de l'auteur, SAV. MED-EL écrit seulement « près de l'AudioLink XT »."
+      },
+      {
+        "geste": "mixte-allumer-r3",
+        "action": "Garder le doigt au centre",
+        "h": "Allumer le RONDO 3",
+        "p": "Appuyez environ <b>2 secondes au centre</b> du RONDO 3. Le second symbole <b>reste allumé en bleu</b>.",
+        "sources": [
+          "xt-manuel",
+          "rondo3-marche",
+          "terrain-sav"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "Le second symbole est resté allumé, lui aussi ?",
+          "ok": "Bravo, vos deux côtés sont reliés !",
+          "ko": "L’appairage dure environ 60 secondes. Éteignez les deux processeurs et reprenez à l’étape 3. Déjà relié à d’autres appareils ? En mode appairage, appuyez ensemble 2 secondes sur <b>volume +</b> et <b>volume −</b> pour tout effacer."
+        }
+      },
+      {
+        "reprend": "sonnet3-mixte-sonnet2/mixte-micro-s2",
+        "geste": "mixte-micro-r3"
+      }
     ]
   }
 }
