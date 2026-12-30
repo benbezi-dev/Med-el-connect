@@ -8,6 +8,9 @@
 
 const REG = { reg: 1 }, LISTE = { reg: 1, sw: 1, rech: 1, trouve: 1 };
 
+/** Toucher qui mène d'un écran au suivant. @param {number} x @param {number} y @returns {Geste} */
+const page = (x, y, l = 208, h = 50) => ({ type: 'toucher', de: [x, y], zone: [l > 200 ? 56 : x - l / 2, y - h / 2, l, h], avant: {}, apres: { suite: 1 } });
+
 /** @type {Record<string, Geste>} */
 export const GESTES = {
   eteindre: { type: 'glisser', de: [160, 262], vers: [160, 300], zone: [105, 190, 110, 150], avant: { led: 1 }, apres: { couv: 1 }, suit: 'couv' },
@@ -19,8 +22,38 @@ export const GESTES = {
   rechercher: { type: 'toucher', de: [160, 188], zone: [56, 160, 208, 56], avant: { reg: 1, sw: 1 }, apres: LISTE },
   choisir: { type: 'toucher', de: [150, 220], zone: [56, 192, 208, 56], avant: LISTE, apres: { ...LISTE, dial: 1 } },
   valider: { type: 'toucher', de: [216, 292], zone: [160, 266, 108, 52], avant: { ...LISTE, dial: 1 }, apres: { ...LISTE, ok: 1 } },
+  // Matériel : ancien couvercle, AudioStream, prise et adaptateur du RONDO 3.
+  oter: { type: 'glisser', de: [160, 240], vers: [160, 325], zone: [105, 140, 110, 210], avant: {}, apres: { couv: 3, parti: 1 }, suit: 'couv' },
+  audiostream: { type: 'glisser', de: [122, 325], vers: [122, 225], zone: [60, 235, 124, 125], avant: { couv: 2.6, tel: 1 }, apres: { tel: 1, led: 1 }, suit: 'couv' },
+  cache: { type: 'glisser', de: [172, 226], vers: [146, 262], zone: [100, 175, 120, 100], avant: {}, apres: { cap: 1 }, suit: 'cap' },
+  adaptateur: { type: 'glisser', de: [100, 325], vers: [100, 262], zone: [45, 245, 110, 115], avant: { cap: 1, bas: 1, tel: 1 }, apres: { cap: 1, tel: 1, branche: 1 }, suit: 'bas' },
+  // Écrans enchaînés : dessinés dans source/vues/gestes-ecrans.js.
+  'ios-reglages': page(234, 275, 58, 68),
+  'ios-defiler': { type: 'glisser', de: [160, 310], vers: [160, 160], zone: [48, 100, 224, 260], avant: {}, apres: { defile: 1 }, suit: 'defile' },
+  'ios-accessibilite': page(150, 240), 'ios-auditifs': page(150, 156), 'ios-chercher': page(150, 130, 208, 60),
+  'ios-choisir': page(150, 226), 'ios-connecter': page(150, 226), 'ios-jumeler': page(210, 276, 104, 52),
+  'ak-ouvrir': page(160, 275, 58, 68), 'ak-menu': page(74, 78, 48, 48), 'ak-options': page(130, 150),
+  'ak-audiostream': page(150, 214), 'ak-configurer': page(150, 128), 'ak-cote': page(150, 184),
+  'ak-nom': page(160, 234, 180, 52), 'ak-jumeler': page(210, 276, 104, 52),
   ecouter: { type: 'toucher', de: [160, 288], zone: [118, 246, 84, 84], avant: { mus: 1 }, apres: { mus: 1, joue: 1 } },
 };
+
+/**
+ * Étapes d'un parcours, étapes reprises d'un autre parcours comprises.
+ * @param {Record<string, any[]>} table @param {string} cle
+ * @returns {any[]}
+ */
+export function etapesGestes(table, cle) {
+  /** @param {any} e @returns {any} */
+  const lire = (e) => {
+    if (!e.reprend) return e;
+    const [p, g] = e.reprend.split('/'), base = (table[p] || []).find((/** @type {any} */ x) => (x.geste || x.reprend.split('/')[1]) === g);
+    if (!base) throw new Error('étape à reprendre introuvable : ' + e.reprend);
+    const { reprend, ...propre } = e;
+    return { ...lire(base), ...propre };
+  };
+  return table[cle].map(lire);
+}
 
 /** Durée d'une démonstration, volontairement lente (ms). */
 export const DUREE = 7600;

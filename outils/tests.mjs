@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { etatGarantie } from '../source/logique/garantie.js';
 import { etatStandard } from '../source/logique/horaires.js';
 import { resumeDiagnostic } from '../source/logique/diagnostic.js';
-import { GESTES, DUREE, poseGeste, avanceeGlisse, dansCible } from '../source/logique/gestes.js';
+import { GESTES, DUREE, poseGeste, avanceeGlisse, dansCible, etapesGestes } from '../source/logique/gestes.js';
 import { photographier, relire } from '../source/logique/progression.js';
 
 test('garantie : au mois près', () => {
@@ -74,4 +74,10 @@ test('gestes : un essai au doigt est jugé avec tolérance', () => {
   assert.ok(avanceeGlisse(b, 60, dy / 2) > .49);
   assert.ok(dansCible(b, x + 20, y + 10));
   assert.ok(!dansCible(GESTES.maintenir, 10, 370));
+});
+test('gestes : la cible du doigt est dans la zone, une étape reprise garde ses changements', () => {
+  for (const [nom, g] of Object.entries(GESTES)) assert.ok(dansCible(g, g.de[0], g.de[1]), nom);
+  const t = { a: [{ geste: 'x', h: 'A', p: 'p' }], b: [{ reprend: 'a/x', h: 'B' }], c: [{ reprend: 'b/x' }], d: [{ reprend: 'a/y' }] };
+  assert.deepEqual(etapesGestes(t, 'c'), [{ geste: 'x', h: 'B', p: 'p' }]);
+  assert.throws(() => etapesGestes(t, 'd'));
 });

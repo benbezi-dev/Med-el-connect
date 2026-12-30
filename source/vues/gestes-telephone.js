@@ -2,9 +2,10 @@
   // Dessins maison, sans image MED-EL ni copie d'un Android précis. La scène est dessinée
   // une fois, puis poserScene() déplace ses calques selon source/logique/gestes.js.
   // Deux usages : regarder la démonstration, ou faire le geste soi-même sur le dessin.
+  BT_LIGNE='<path d="M-6-6 6 6 0 12V-12L6-6-6 6"/>';
   BT='M-7-7 7 7 0 14V-14L7-7-7 7';
 
-  dessinTelephone(){
+  dessinTelephone(nom,rondo){
     const T=(x,y,t,s,p)=>'<text x="'+x+'" y="'+y+'" font-size="'+(s||14)+'" '+(p||'')+'>'+t+'</text>';
     const m='text-anchor="middle"', gras='font-weight="700"', doux='fill="#5A5356"';
     const tuile=(x,y,nom,ic,id)=>'<g transform="translate('+x+' '+y+')"><circle r="26" fill="#4A4346" '+(id||'')+'/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+ic+'</g>'+T(0,45,nom,13,m+' fill="#fff" font-weight="600"')+'</g>';
@@ -26,18 +27,20 @@
       +'<rect x="214" y="113" width="46" height="26" rx="13" fill="#A79FA1"/><rect data-g="swOn2" x="214" y="113" width="46" height="26" rx="13" fill="#2D7FF9"/><circle data-g="bouton" cx="227" cy="126" r="10" fill="#fff"/>'
       +'<g data-g="associer"><rect x="56" y="162" width="208" height="52" rx="16" fill="#fff"/><path d="M76 188h14M83 181v14" stroke="#1F5FC4" stroke-width="2.600" stroke-linecap="round"/>'+T(100,184,'Associer un',14,gras+' fill="#1F5FC4"')+T(100,201,'nouvel appareil',14,gras+' fill="#1F5FC4"')+'</g>'
       +'<g data-g="liste">'+T(60,182,'Appareils disponibles',14,gras+' '+doux)+'<g data-g="roue" transform="translate(252 177)"><g data-g="tourne"><path d="M0-8a8 8 0 0 1 8 8" fill="none" stroke="#2D7FF9" stroke-width="3" stroke-linecap="round"/></g></g></g>'
-      +ligne(194,'trouve','SONNET 3','<path d="M4-11q-11-4-11 7v9q0 7 6 7t5-8v-8q0-4 5-3"/>')+'<g data-g="ok">'+'<rect x="56" y="194" width="208" height="52" rx="16" fill="#E6F5ED" stroke="#1E9E5A" stroke-width="2"/><circle cx="82" cy="220" r="13" fill="#1E9E5A"/><path d="m76 220 4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+T(104,217,'SONNET 3',15,gras+' fill="#1A1718"')+T(104,235,'Connecté',14,gras+' fill="#0B6135"')+'</g>'
+      +ligne(194,'trouve',nom,this.BT_LIGNE)+'<g data-g="ok">'+'<rect x="56" y="194" width="208" height="52" rx="16" fill="#E6F5ED" stroke="#1E9E5A" stroke-width="2"/><circle cx="82" cy="220" r="13" fill="#1E9E5A"/><path d="m76 220 4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+T(104,217,nom,15,gras+' fill="#1A1718"')+T(104,235,'Connecté',14,gras+' fill="#0B6135"')+'</g>'
       +ligne(254,'autre','Téléviseur','<rect x="-11" y="-9" width="22" height="15" rx="2"/><path d="M-5 10H5"/>')
-      +'<g data-g="dial"><rect x="48" y="22" width="224" height="380" fill="#1A1718" opacity=".5"/><g data-g="boite"><rect x="58" y="188" width="204" height="138" rx="24" fill="#fff"/>'+T(160,222,'Associer avec',15,m+' '+doux)+T(160,246,'SONNET 3 ?',19,m+' '+gras+' fill="#1A1718"')+T(108,297,'Annuler',15,m+' '+gras+' '+doux)+'<rect x="164" y="270" width="88" height="44" rx="22" fill="#1F5FC4"/>'+T(208,297,'Associer',15,m+' '+gras+' fill="#fff"')+'</g></g></g>';
+      +'<g data-g="dial"><rect x="48" y="22" width="224" height="380" fill="#1A1718" opacity=".5"/><g data-g="boite"><rect x="58" y="188" width="204" height="138" rx="24" fill="#fff"/>'+T(160,222,'Associer avec',15,m+' '+doux)+T(160,246,nom+' ?',19,m+' '+gras+' fill="#1A1718"')+T(108,297,'Annuler',15,m+' '+gras+' '+doux)+'<rect x="164" y="270" width="88" height="44" rx="22" fill="#1F5FC4"/>'+T(208,297,'Associer',15,m+' '+gras+' fill="#fff"')+'</g></g></g>';
     const musique='<g data-g="mus"><rect x="48" y="22" width="224" height="380" fill="#2B2224"/><rect x="100" y="66" width="120" height="120" rx="22" fill="#E2001A"/><path d="M148 146V100l28-7v44" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="147" r="9" fill="#fff"/><circle cx="168" cy="138" r="9" fill="#fff"/>'
       +T(160,214,'Votre musique',16,m+' '+gras+' fill="#fff"')+'<rect x="80" y="232" width="160" height="5" rx="2.500" fill="#fff" opacity=".28"/><rect data-g="temps" x="80" y="232" width="160" height="5" rx="2.500" fill="#fff"/><circle cx="160" cy="288" r="32" fill="#fff"/><path data-g="lire" d="M151 273v30l25-15z" fill="#1A1718"/><path data-g="pause" d="M152 275v26M168 275v26" stroke="#1A1718" stroke-width="7" stroke-linecap="round"/>'+'</g>';
     return '<rect x="38" y="12" width="244" height="420" rx="40" fill="#1A1718"/><g clip-path="url(#gtEcran)">'+accueil+reglages+panneau+musique
       +'<g data-g="barre">'+T(66,42,'10:52',13,gras+' data-g="heure" fill="#fff"')+'</g></g><circle cx="160" cy="36" r="5" fill="#1A1718"/>'
       // Le processeur, qui reçoit le son.
-      +'<g data-g="son"><circle data-g="onde0" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle data-g="onde1" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle cx="270" cy="306" r="33" fill="#fff" stroke="#E2001A" stroke-width="3"/><g transform="translate(274 271) scale(.225)"><path d="M-14 128C-50 118-62 90-60 62" fill="none" stroke="#8C8386" stroke-width="8" stroke-linecap="round"/><circle cx="-60" cy="50" r="28" fill="#3A3335"/><path d="M-8 98C-14 58 34 44 46 84" fill="none" stroke="#A79FA1" stroke-width="14" stroke-linecap="round"/><path d="M-30 128q0-36 30-36t30 36v60h-60z" fill="#3A3335"/><rect x="-33" y="174" width="66" height="112" rx="19" fill="#E2001A"/></g></g>';
+      +'<g data-g="son"><circle data-g="onde0" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle data-g="onde1" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle cx="270" cy="306" r="33" fill="#fff" stroke="#E2001A" stroke-width="3"/>'
+      +(rondo?'<circle cx="270" cy="306" r="20" fill="#3A3335"/><circle cx="270" cy="306" r="12" fill="none" stroke="#8C8386" stroke-width="2"/>'
+        :'<g transform="translate(274 271) scale(.225)"><path d="M-14 128C-50 118-62 90-60 62" fill="none" stroke="#8C8386" stroke-width="8" stroke-linecap="round"/><circle cx="-60" cy="50" r="28" fill="#3A3335"/><path d="M-8 98C-14 58 34 44 46 84" fill="none" stroke="#A79FA1" stroke-width="14" stroke-linecap="round"/><path d="M-30 128q0-36 30-36t30 36v60h-60z" fill="#3A3335"/><rect x="-33" y="174" width="66" height="112" rx="19" fill="#E2001A"/></g>')+'</g>';
   }
 
-  dessinProcesseur(){
+  dessinProcesseur(audiostream){
     const T=(x,y,t,s,p)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" text-anchor="middle" '+(p||'')+'>'+t+'</text>';
     return '<g data-g="tel"><rect x="188" y="30" width="180" height="300" rx="30" fill="#1A1718"/><rect x="197" y="39" width="162" height="282" rx="22" fill="url(#gtFond)"/>'+T(262,104,'10:52',34,'fill="#fff" font-weight="600"')
       +'<g data-g="mesure"><path d="M156 346H187M156 339v14M187 339v14" stroke="#E2001A" stroke-width="3" stroke-linecap="round"/>'+T(112,351,'3 cm max',16,'fill="#B00015" font-weight="800"')+'</g></g>'
@@ -47,16 +50,17 @@
       +'<circle cx="0" cy="124" r="6.500" fill="#5A5356"/><g data-g="led"><circle cx="0" cy="124" r="14" fill="#fff" opacity=".4"/><circle cx="0" cy="124" r="6.500" fill="#fff"/></g>'
       +'<rect x="-25" y="200" width="50" height="104" rx="12" fill="#CFC8C9"/><circle cx="0" cy="236" r="16" fill="#EEE9E7" stroke="#A79FA1" stroke-width="2"/><circle cx="0" cy="274" r="16" fill="#EEE9E7" stroke="#A79FA1" stroke-width="2"/>'
       +'<path d="M-19 182H19M-19 191H8" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".9"/>'
-      +'<g data-g="couv"><rect x="-33" y="174" width="66" height="140" rx="19" fill="#E2001A"/><path d="M-22 190q0-7 8-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M-10 246H10M-10 254H10M-10 262H10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></g></g>'
+      +'<g data-g="couv">'+(audiostream?'<rect x="-33" y="174" width="66" height="140" rx="19" fill="#fff" stroke="#A79FA1" stroke-width="2.500"/><path transform="translate(0 232) scale(1.500)" d="'+this.BT+'" fill="none" stroke="#1F5FC4" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>':'<rect x="-33" y="174" width="66" height="140" rx="19" fill="#E2001A"/><path d="M-22 190q0-7 8-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M-10 246H10M-10 254H10M-10 262H10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>')+'</g></g>'
       +'<g data-g="attente"><circle cx="262" cy="120" r="34" fill="#fff"/><circle data-g="tour" cx="262" cy="120" r="34" fill="none" stroke="#1E9E5A" stroke-width="7" stroke-linecap="round" stroke-dasharray="214" transform="rotate(-90 262 120)"/><text data-g="sec" x="262" y="128" font-size="22" font-weight="800" text-anchor="middle" fill="#1A1718">2 s</text></g>';
   }
 
   // Applique un état au dessin : que des transform et des opacités.
   poserScene(R,nom,e,{doigt,prog,res,t,essai}){
     const v=k=>e[k]||0, op=(k,x)=>{ if(R[k]) R[k].setAttribute('opacity',Math.max(0,Math.min(1,x)).toFixed(3)); }, tr=(k,x)=>{ if(R[k]) R[k].setAttribute('transform',x); };
-    if(R.proc){
-      tr('proc','translate('+(nom==='eteindre'?160:122-36*v('loin'))+' -22)'); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')');
-      op('tel',v('tel')); op('mesure',nom==='approcher'?res:1); op('led',v('led')*(nom==='allumer'&&res>.05?.55+.45*Math.cos(t/170):1));
+    if(R.pageB||R.rondo||R.contenu) this.poserEcrans(R,nom,v,op,tr);
+    else if(R.proc){
+      tr('proc','translate('+(nom==='eteindre'||nom==='oter'?160:122-36*v('loin'))+' -22)'); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')');
+      op('tel',v('tel')); op('mesure',nom==='approcher'?res:nom==='allumer'?1:0); if(nom==='oter') op('couv',1-v('parti')); op('led',v('led')*(res>.05&&nom!=='eteindre'?.55+.45*Math.cos(t/170):1));
       op('attente',nom==='eteindre'?res:0);
       if(nom==='eteindre'){ const a=essai?res:Math.max(0,Math.min(1,(t-4600)/2000)); R.tour.setAttribute('stroke-dashoffset',(214*(1-a)).toFixed(1)); R.sec.textContent=a>=1?'OK':a>=.5?'1 s':'2 s'; }
     } else {
@@ -79,16 +83,16 @@
     op('trace',R.g.type==='glisser'?(res>0?1-res:1)*(essai?1:.35+.65*doigt.appui):0);
   }
 
-  monterGeste(hote,{geste,action,marque,choix,surMarque}){
+  monterGeste(hote,{geste,action,marque,choix,surMarque,appareil,rondo}){
     const g=Logique.GESTES[geste]; if(!g) return;
     const G=marque==='samsung'&&geste==='rechercher' ? {...g,de:[228,74],zone:[180,44,96,60]} : g;
-    const proc=['eteindre','approcher','allumer'].includes(geste), calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const proc=['eteindre','approcher','allumer','oter','audiostream'].includes(geste), calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
     const [a,b]=[G.de,G.vers||G.de], long=Math.hypot(b[0]-a[0],b[1]-a[1]), ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
     const bt='font-family:inherit;font-size:15px;font-weight:700;min-height:48px;border-radius:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;';
     const svg=(d)=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
     hote.innerHTML=(choix?'<div role="group" aria-label="Marque du téléphone" style="display:flex;gap:6px;margin-bottom:10px">'+[['samsung','Samsung'],['autre','Autre marque']].map(([k,n])=>'<button type="button" data-m="'+k+'" aria-pressed="'+(marque===k)+'" style="'+bt+'flex:1;border:2px solid '+(marque===k?'var(--ink)':'var(--line)')+';background:'+(marque===k?'var(--ink)':'var(--card-bg)')+';color:'+(marque===k?'#fff':'var(--ink)')+'">'+n+'</button>').join('')+'</div>':'')
       +'<div style="position:relative;border-radius:16px;overflow:hidden;background:#E9DFDB;border:1px solid var(--line)"><svg data-s viewBox="0 0 320 360" width="100%" role="img" style="display:block;font-family:Manrope,system-ui,sans-serif;user-select:none;-webkit-user-select:none"><defs><linearGradient id="gtFond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9354A"/><stop offset="1" stop-color="#6D2A4A"/></linearGradient><clipPath id="gtEcran"><rect x="48" y="22" width="224" height="410" rx="31"/></clipPath></defs>'
-      +(proc?this.dessinProcesseur():this.dessinTelephone())
+      +(proc?this.dessinProcesseur(geste==='audiostream'):this.dessinEcrans(geste,appareil||'Sonnet 3')||this.dessinTelephone(appareil||'Sonnet 3',rondo))
       +'<g data-g="trace"><g transform="translate('+a[0]+' '+a[1]+') rotate('+ang+')"><path d="M0 0H'+(long-4)+'" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".9"/><path d="M0 0H'+(long-8)+'M'+(long-16)+'-8 '+(long-6)+' 0 '+(long-16)+' 8" fill="none" stroke="#1A1718" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
       +'<rect data-g="cible" x="'+G.zone[0]+'" y="'+G.zone[1]+'" width="'+G.zone[2]+'" height="'+G.zone[3]+'" rx="20" fill="#FFD84A" fill-opacity=".22" stroke="#FFC400" stroke-width="4" opacity="0"/>'
       +'<g data-g="touche"><circle r="27" fill="#FFC400" opacity=".5"/><circle r="27" fill="none" stroke="#fff" stroke-width="3"/></g>'
@@ -147,8 +151,8 @@
     hote.allerA=x=>{ essai=false; joue=false; t=x; habiller(); peindre(); };
   }
 
-  gesteTelEl(geste,action,choix){
-    const marque=this.state.marque, cle=geste+marque;
+  gesteTelEl({tel:geste,action,parMarque:choix,appareil,rondo}){
+    const marque=this.state.marque, cle=geste+marque+(appareil||'')+(rondo?'r':'');
     return React.createElement('div',{key:cle,ref:n=>{ if(!n||n.dataset.cle===cle) return; n.dataset.cle=cle;
-      this.monterGeste(n,{geste,action,marque,choix,surMarque:m=>this.setState({marque:m})}); }});
+      this.monterGeste(n,{geste,action,marque,choix,appareil,rondo,surMarque:m=>this.setState({marque:m})}); }});
   }

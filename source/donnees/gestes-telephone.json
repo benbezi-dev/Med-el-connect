@@ -2,81 +2,654 @@
   "description": "Gestes animés de l'aide à la connectivité. Chaque étape cite ses sources (sources.json). statut : confirme, ou deduit avec une note.",
   "notes": [
     "Le balayage puis l'appui long sur l'icône Bluetooth est le seul chemin décrit à la fois par Google et par Samsung : il évite les menus propres à chaque marque.",
-    "Non trouvé : le nom exact affiché par le téléphone pour un SONNET 3, et la durée pendant laquelle il reste visible, la couleur du voyant à l'allumage (dessiné en blanc).",
-    "variantes : textes propres à une marque, choisis par l'utilisateur."
+    "Le téléphone affiche « Sonnet 3 » : indiqué par l’auteur (SAV MED-EL France), le 2026-12-30.",
+    "Non trouvé : la durée pendant laquelle le SONNET 3 reste visible, et la couleur du voyant à l'allumage (dessiné en blanc).",
+    "variantes : textes propres à une marque, choisis par l'utilisateur.",
+    "reprend : reprend l'étape « parcours/geste » d'un autre parcours ; les champs écrits à côté la remplacent.",
+    "Android et AudioStream : le parcours passe directement par le Bluetooth, choix de l'auteur d'après le terrain. MED-EL fait d'abord configurer l'AudioStream dans AudioKey ; c'est indiqué si l'AudioStream n'apparaît pas.",
+    "Écrans d'AudioKey : les barres grises remplacent ce que nous n'avons pas pu vérifier."
   ],
   "valeurs": {
     "sonnet3-android": [
       {
-        "geste": "eteindre", "action": "Glisser le couvercle vers le bas",
+        "geste": "eteindre",
+        "action": "Glisser le couvercle vers le bas",
         "h": "Éteindre le processeur",
         "p": "Vérifiez que le verrou est ouvert, puis tirez le <b>couvercle des piles vers le bas</b> jusqu’à voir toutes les inscriptions. Attendez <b>2 secondes</b>.",
         "p2": "Vous avez deux SONNET 3 ? Éteignez les deux.",
-        "sources": ["sonnet3-marche-arret", "sonnet3-appairage"], "statut": "confirme"
+        "sources": [
+          "sonnet3-marche-arret",
+          "sonnet3-appairage"
+        ],
+        "statut": "confirme"
       },
       {
-        "geste": "approcher", "action": "Rapprocher du téléphone",
+        "geste": "approcher",
+        "action": "Rapprocher du téléphone",
         "h": "Le poser contre le téléphone",
         "p": "Posez le processeur tout près du téléphone, à <b>moins de 3 cm</b>.",
-        "sources": ["sonnet3-appairage"], "statut": "confirme"
+        "sources": [
+          "sonnet3-appairage"
+        ],
+        "statut": "confirme"
       },
       {
-        "geste": "allumer", "action": "Glisser le couvercle vers le haut",
+        "geste": "allumer",
+        "action": "Glisser le couvercle vers le haut",
         "h": "Rallumer le processeur",
         "p": "Faites glisser le couvercle <b>jusqu’en haut</b>. Le voyant clignote : le processeur est allumé.",
         "p2": "Laissez-le à côté du téléphone jusqu’à la fin.",
-        "sources": ["sonnet3-marche-arret", "sonnet3-appairage"], "statut": "confirme"
+        "sources": [
+          "sonnet3-marche-arret",
+          "sonnet3-appairage"
+        ],
+        "statut": "confirme"
       },
       {
-        "geste": "balayer", "action": "Balayer vers le bas",
+        "geste": "balayer",
+        "action": "Balayer vers le bas",
         "h": "Ouvrir les réglages rapides",
         "p": "Posez le doigt <b>tout en haut</b> de l’écran du téléphone et faites-le glisser <b>vers le bas</b>.",
-        "sources": ["google-bluetooth", "samsung-bluetooth"], "statut": "confirme"
+        "sources": [
+          "google-bluetooth",
+          "samsung-bluetooth"
+        ],
+        "statut": "confirme"
       },
       {
-        "geste": "maintenir", "action": "Garder le doigt sur Bluetooth",
+        "geste": "maintenir",
+        "action": "Garder le doigt sur Bluetooth",
         "h": "Appuyer longtemps sur Bluetooth",
         "p": "Posez le doigt sur l’icône <b>Bluetooth</b> et <b>gardez-le appuyé 2 à 3 secondes</b>. La page Bluetooth s’ouvre.",
         "p2": "Vous ne voyez pas l’icône ? Balayez encore une fois vers le bas.",
-        "sources": ["google-bluetooth", "samsung-bluetooth"], "statut": "deduit",
+        "sources": [
+          "google-bluetooth",
+          "samsung-bluetooth"
+        ],
+        "statut": "deduit",
         "note": "Geste et durée confirmés ; le second balayage si l'icône manque est déduit."
       },
       {
-        "geste": "activer", "action": "Toucher l’interrupteur",
+        "geste": "activer",
+        "action": "Toucher l’interrupteur",
         "h": "Allumer le Bluetooth",
         "p": "Touchez l’<b>interrupteur</b> pour qu’il soit allumé. S’il l’est déjà, ne touchez à rien.",
-        "sources": ["samsung-bluetooth", "sonnet3-appairage"], "statut": "deduit",
+        "sources": [
+          "samsung-bluetooth",
+          "sonnet3-appairage"
+        ],
+        "statut": "deduit",
         "note": "Bluetooth à activer : confirmé. Samsung décrit un glissement de l'interrupteur ; le toucher est déduit."
       },
       {
-        "geste": "rechercher", "action": "Toucher Associer un nouvel appareil",
+        "geste": "rechercher",
+        "action": "Toucher Associer un nouvel appareil",
         "h": "Chercher le processeur",
         "p": "Touchez <b>Associer un nouvel appareil</b>. Le téléphone cherche autour de lui.",
         "variantes": {
-          "samsung": { "action": "Toucher Analyser", "p": "Regardez sous <b>Appareils disponibles</b>. Si votre processeur n’y est pas, touchez <b>Analyser</b>, en haut à droite." }
+          "samsung": {
+            "action": "Toucher Analyser",
+            "p": "Regardez sous <b>Appareils disponibles</b>. Si votre processeur n’y est pas, touchez <b>Analyser</b>, en haut à droite."
+          }
         },
-        "sources": ["google-bluetooth", "samsung-bluetooth"], "statut": "confirme"
+        "sources": [
+          "google-bluetooth",
+          "samsung-bluetooth"
+        ],
+        "statut": "confirme"
       },
       {
-        "geste": "choisir", "action": "Toucher SONNET 3",
+        "geste": "choisir",
+        "action": "Toucher Sonnet 3",
         "h": "Choisir votre SONNET 3",
-        "p": "Votre processeur apparaît dans la liste. Touchez <b>son nom</b>.",
-        "sources": ["sonnet3-appairage"], "statut": "confirme",
-        "q": { "t": "Vous voyez votre SONNET 3 dans la liste ?", "ok": "Parfait, touchez-le.", "ko": "Éteignez-le, attendez 2 secondes, rapprochez-le à moins de 3 cm et rallumez-le. Puis relancez la recherche." }
+        "p": "Votre processeur apparaît dans la liste. Touchez <b>Sonnet 3</b>.",
+        "sources": [
+          "sonnet3-appairage"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "Vous voyez votre SONNET 3 dans la liste ?",
+          "ok": "Parfait, touchez-le.",
+          "ko": "Éteignez-le, attendez 2 secondes, rapprochez-le à moins de 3 cm et rallumez-le. Puis relancez la recherche."
+        }
       },
       {
-        "geste": "valider", "action": "Toucher Associer",
+        "geste": "valider",
+        "action": "Toucher Associer",
         "h": "Accepter l’association",
         "p": "Si le téléphone pose une question, touchez <b>Associer</b> (ou <b>OK</b>, selon le téléphone).",
         "p2": "Deux SONNET 3 ? Attendez que le premier soit connecté, puis choisissez le second.",
-        "sources": ["samsung-auditif", "samsung-bluetooth", "google-auditif"], "statut": "confirme",
-        "q": { "t": "Le téléphone affiche votre SONNET 3 connecté ?", "ok": "Bravo, c’est connecté ! C’est à faire une seule fois par processeur.", "ko": "Rapprochez le SONNET 3 du téléphone et reprenez à l’étape 1." }
+        "sources": [
+          "samsung-auditif",
+          "samsung-bluetooth",
+          "google-auditif"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "Le téléphone affiche votre SONNET 3 connecté ?",
+          "ok": "Bravo, c’est connecté ! C’est à faire une seule fois par processeur.",
+          "ko": "Rapprochez le SONNET 3 du téléphone et reprenez à l’étape 1."
+        }
       },
       {
-        "geste": "ecouter", "action": "Lancer une musique",
+        "geste": "ecouter",
+        "action": "Lancer une musique",
         "h": "Écouter",
         "p": "Lancez une <b>musique</b> ou passez un <b>appel</b> : le son arrive dans le SONNET 3. Le volume se règle <b>sur le téléphone</b>.",
-        "sources": ["sonnet3-musique", "sonnet3-appels"], "statut": "confirme"
+        "sources": [
+          "sonnet3-musique",
+          "sonnet3-appels"
+        ],
+        "statut": "confirme"
+      }
+    ],
+    "sonnet3-iphone": [
+      {
+        "reprend": "sonnet3-android/eteindre"
+      },
+      {
+        "reprend": "sonnet3-android/approcher"
+      },
+      {
+        "reprend": "sonnet3-android/allumer"
+      },
+      {
+        "geste": "ios-reglages",
+        "action": "Toucher Réglages",
+        "h": "Ouvrir les Réglages",
+        "p": "Sur l’iPhone, touchez l’icône <b>Réglages</b>.",
+        "p2": "Sur la ligne Bluetooth, il doit être écrit qu’il est activé. Sinon, touchez cette ligne et allumez l’interrupteur.",
+        "sources": [
+          "apple-auditif",
+          "sonnet3-appairage"
+        ],
+        "statut": "deduit",
+        "note": "Bluetooth à activer : confirmé. L'indication lue sur la ligne est déduite."
+      },
+      {
+        "geste": "ios-defiler",
+        "action": "Faire glisser vers le haut",
+        "h": "Descendre dans la liste",
+        "p": "Posez le doigt au milieu de l’écran et faites-le glisser <b>vers le haut</b>, jusqu’à voir <b>Accessibilité</b>.",
+        "sources": [
+          "audiostream-ios",
+          "apple-auditif"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ios-accessibilite",
+        "action": "Toucher Accessibilité",
+        "h": "Ouvrir Accessibilité",
+        "p": "Touchez la ligne <b>Accessibilité</b>.",
+        "sources": [
+          "apple-auditif"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ios-auditifs",
+        "action": "Toucher Appareils auditifs",
+        "h": "Ouvrir Appareils auditifs",
+        "p": "Touchez <b>Appareils auditifs</b>. Descendez dans la page si vous ne le voyez pas.",
+        "sources": [
+          "apple-auditif"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ios-chercher",
+        "action": "Toucher Jumeler l’appareil auditif",
+        "h": "Lancer la recherche",
+        "p": "Touchez <b>Jumeler l’appareil auditif MFi</b>. L’iPhone cherche autour de lui.",
+        "p2": "Cette ligne n’est pas là ? Passez à l’étape suivante.",
+        "sources": [
+          "apple-auditif"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ios-choisir",
+        "action": "Toucher Sonnet 3",
+        "h": "Choisir votre SONNET 3",
+        "p": "Votre processeur apparaît dans la liste. Touchez <b>Sonnet 3</b>.",
+        "sources": [
+          "apple-auditif",
+          "sonnet3-appairage"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "Vous voyez votre SONNET 3 dans la liste ?",
+          "ok": "Parfait, touchez-le.",
+          "ko": "Éteignez-le, attendez 2 secondes, rapprochez-le à moins de 3 cm et rallumez-le."
+        }
+      },
+      {
+        "geste": "ios-jumeler",
+        "action": "Toucher Jumeler",
+        "h": "Accepter le jumelage",
+        "p": "L’iPhone demande votre accord : touchez <b>Jumeler</b>.",
+        "p2": "Deux SONNET 3 ? Acceptez aussi pour le second.",
+        "sources": [
+          "apple-auditif"
+        ],
+        "statut": "deduit",
+        "note": "Accord à donner : confirmé. Une seconde demande pour le second processeur est déduite.",
+        "q": {
+          "t": "L’iPhone affiche votre SONNET 3 connecté ?",
+          "ok": "Bravo, c’est connecté ! C’est à faire une seule fois par processeur.",
+          "ko": "Rapprochez le SONNET 3 de l’iPhone et reprenez à l’étape 1."
+        }
+      },
+      {
+        "reprend": "sonnet3-android/ecouter"
+      }
+    ],
+    "audiostream-android": [
+      {
+        "geste": "oter",
+        "action": "Enlever le couvercle des piles",
+        "h": "Enlever le couvercle des piles",
+        "p": "Vérifiez que le verrou est ouvert, puis tirez le <b>couvercle vers le bas</b> jusqu’à l’enlever.",
+        "sources": [
+          "audiostream-assemblage"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "Voyez-vous le symbole de compatibilité AudioStream sur le boîtier des piles ou l’adaptateur de batterie ?",
+          "ok": "Super, il est compatible.",
+          "ko": "Sans ce symbole, il ne convient pas à l’AudioStream. Demandez l’aide d’un technicien."
+        }
+      },
+      {
+        "geste": "audiostream",
+        "action": "Glisser l’AudioStream vers le haut",
+        "h": "Installer l’AudioStream",
+        "p": "Faites glisser l’AudioStream <b>jusqu’en haut</b>. Le processeur s’allume. Posez-le à côté du téléphone.",
+        "p2": "Il reste visible <b>3 minutes</b> pour un nouveau téléphone. Trop long ? Retirez-le et remettez-le.",
+        "sources": [
+          "audiostream-assemblage",
+          "audiostream-faq"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "reprend": "sonnet3-android/balayer"
+      },
+      {
+        "reprend": "sonnet3-android/maintenir"
+      },
+      {
+        "reprend": "sonnet3-android/activer"
+      },
+      {
+        "reprend": "sonnet3-android/rechercher",
+        "sources": [
+          "google-bluetooth",
+          "samsung-bluetooth"
+        ]
+      },
+      {
+        "reprend": "sonnet3-android/choisir",
+        "action": "Toucher AudioStream",
+        "h": "Choisir AudioStream",
+        "p": "Votre AudioStream apparaît dans la liste. Touchez <b>son nom</b>.",
+        "sources": [
+          "audiostream-android"
+        ],
+        "q": {
+          "t": "Vous voyez AudioStream dans la liste ?",
+          "ok": "Parfait, touchez-le.",
+          "ko": "Retirez puis remettez l’AudioStream, tout près du téléphone. Attendez quelques secondes. Toujours rien ? Il faut d’abord configurer l’AudioStream une fois dans l’application AudioKey : menu, Options de connectivité, AudioStream, Configurer."
+        }
+      },
+      {
+        "reprend": "sonnet3-android/valider",
+        "p2": "Deux AudioStream ? Attendez que le premier soit connecté, puis choisissez le second.",
+        "q": {
+          "t": "Le téléphone affiche AudioStream connecté ?",
+          "ok": "Gagné ! Il se reconnectera tout seul dès qu’il sera allumé et le Bluetooth actif.",
+          "ko": "Retirez puis remettez l’AudioStream et reprenez à l’étape 3."
+        }
+      },
+      {
+        "reprend": "sonnet3-android/ecouter",
+        "p": "Lancez une <b>musique</b> ou passez un <b>appel</b> : le son arrive dans le processeur. Le volume se règle <b>sur le téléphone</b>.",
+        "sources": [
+          "audiostream-faq"
+        ]
+      }
+    ],
+    "adaptateur-android": [
+      {
+        "geste": "cache",
+        "action": "Ouvrir le petit cache",
+        "h": "Ouvrir la prise du RONDO 3",
+        "p": "Retirez le RONDO 3 de votre tête. Ouvrez le <b>petit cache</b> de sa prise.",
+        "p2": "Prise ouverte, le RONDO 3 ne résiste plus à l’eau : gardez-le au sec.",
+        "sources": [
+          "adaptateur-assemblage"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "adaptateur",
+        "action": "Pousser l’adaptateur dans la prise",
+        "h": "Brancher l’adaptateur",
+        "p": "Enlevez son capuchon en caoutchouc, puis branchez l’adaptateur <b>jusqu’au bout</b>. Posez le RONDO 3, allumé, à côté du téléphone.",
+        "p2": "Il reste visible <b>3 minutes</b> pour un nouveau téléphone. Trop long ? Débranchez-le et rebranchez-le.",
+        "sources": [
+          "adaptateur-assemblage",
+          "adaptateur-android",
+          "adaptateur-faq"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "reprend": "sonnet3-android/balayer"
+      },
+      {
+        "reprend": "sonnet3-android/maintenir"
+      },
+      {
+        "reprend": "sonnet3-android/activer"
+      },
+      {
+        "reprend": "sonnet3-android/rechercher"
+      },
+      {
+        "reprend": "audiostream-android/choisir",
+        "p": "Votre adaptateur apparaît dans la liste. Touchez <b>AudioStream</b> (ou AudioStream Adapter).",
+        "sources": [
+          "adaptateur-android"
+        ],
+        "statut": "deduit",
+        "note": "Se connecter à l'adaptateur : confirmé. Le nom exact dans la liste est déduit.",
+        "q": {
+          "t": "Vous voyez AudioStream dans la liste ?",
+          "ok": "Parfait, touchez-le.",
+          "ko": "Débranchez puis rebranchez l’adaptateur, tout près du téléphone. Attendez quelques secondes. Toujours rien ? Il faut d’abord configurer l’AudioStream une fois dans l’application AudioKey : menu, Options de connectivité, AudioStream, Configurer."
+        }
+      },
+      {
+        "reprend": "audiostream-android/valider",
+        "p2": "Deux adaptateurs ? Attendez que le premier soit connecté, puis choisissez le second.",
+        "q": {
+          "t": "Le téléphone affiche AudioStream connecté ?",
+          "ok": "Gagné ! Il se reconnectera tout seul dès qu’il sera branché et le Bluetooth actif.",
+          "ko": "Débranchez puis rebranchez l’adaptateur et reprenez à l’étape 3."
+        }
+      },
+      {
+        "reprend": "audiostream-android/ecouter",
+        "sources": [
+          "adaptateur-faq"
+        ]
+      }
+    ],
+    "audiostream-iphone": [
+      {
+        "reprend": "audiostream-android/oter",
+        "p2": "Laissez l’AudioStream de côté pour l’instant."
+      },
+      {
+        "geste": "ak-ouvrir",
+        "action": "Toucher AudioKey",
+        "h": "Ouvrir AudioKey",
+        "p": "Installez la dernière version d’<b>AudioKey</b>, activez le <b>Bluetooth</b> du téléphone, puis ouvrez l’application.",
+        "sources": [
+          "audiostream-ios",
+          "audiostream-faq"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ak-menu",
+        "action": "Toucher le menu",
+        "h": "Ouvrir le menu",
+        "p": "Touchez les <b>trois traits</b>, en haut à gauche.",
+        "sources": [
+          "audiostream-ios"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ak-options",
+        "action": "Toucher Options de connectivité",
+        "h": "Options de connectivité",
+        "p": "Dans le menu, touchez <b>Options de connectivité</b>.",
+        "sources": [
+          "audiostream-ios"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ak-audiostream",
+        "action": "Toucher AudioStream",
+        "h": "Choisir AudioStream",
+        "p": "Dans la liste, touchez <b>AudioStream</b>.",
+        "sources": [
+          "audiostream-ios"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ak-configurer",
+        "action": "Toucher Configurer",
+        "h": "Lancer la configuration",
+        "p": "Touchez <b>Configurer</b>.",
+        "sources": [
+          "audiostream-ios"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ak-cote",
+        "action": "Toucher votre côté",
+        "h": "Indiquer le côté",
+        "p": "Touchez le côté où vous portez l’AudioStream, puis <b>Suivant</b>.",
+        "p2": "Un de chaque côté ? Choisissez Droite et Gauche.",
+        "sources": [
+          "audiostream-ios"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "audiostream",
+        "action": "Glisser l’AudioStream vers le haut",
+        "h": "Installer l’AudioStream",
+        "p": "Faites glisser l’AudioStream <b>jusqu’en haut</b>. Posez le processeur à côté du téléphone et touchez <b>Suivant</b>.",
+        "sources": [
+          "audiostream-ios",
+          "audiostream-assemblage"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "AudioKey a trouvé votre AudioStream ?",
+          "ok": "Bravo ! Pour un second AudioStream, refaites cette étape en laissant le premier allumé.",
+          "ko": "Rapprochez le processeur du téléphone, retirez puis remettez l’AudioStream, et touchez Réessayer."
+        }
+      },
+      {
+        "geste": "ak-nom",
+        "action": "Toucher Sauvegarder",
+        "h": "Choisir un nom",
+        "p": "Tapez un nom de <b>7 lettres au maximum</b>, sans accent, puis touchez <b>Sauvegarder</b>.",
+        "sources": [
+          "audiostream-ios"
+        ],
+        "statut": "deduit",
+        "note": "Alphabet latin demandé par MED-EL ; éviter les accents est déduit.",
+        "q": {
+          "t": "Petit jeu : quel nom l’application accepte-t-elle ?",
+          "ok": "Exact ! MAMIE a 5 lettres.",
+          "ko": "Raté : GRANDMAMAN a 10 lettres, c’est trop.",
+          "oui": "MAMIE",
+          "non": "GRANDMAMAN"
+        }
+      },
+      {
+        "geste": "ak-jumeler",
+        "action": "Toucher Jumeler",
+        "h": "Accepter le jumelage",
+        "p": "Le téléphone demande votre accord : touchez <b>Jumeler</b>, puis <b>OK</b>.",
+        "p2": "Deux AudioStream ? Acceptez aussi pour le second.",
+        "sources": [
+          "audiostream-ios"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "reprend": "sonnet3-iphone/ios-reglages",
+        "p": "Quittez AudioKey, puis touchez l’icône <b>Réglages</b> de l’iPhone.",
+        "p2": "",
+        "sources": [
+          "audiostream-ios"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "reprend": "sonnet3-iphone/ios-defiler"
+      },
+      {
+        "reprend": "sonnet3-iphone/ios-accessibilite",
+        "sources": [
+          "audiostream-ios"
+        ]
+      },
+      {
+        "reprend": "sonnet3-iphone/ios-auditifs",
+        "sources": [
+          "audiostream-ios"
+        ]
+      },
+      {
+        "geste": "ios-connecter",
+        "action": "Toucher AudioStream",
+        "h": "Connecter l’AudioStream",
+        "p": "Sous <b>Appareils auditifs MFi</b>, touchez la ligne de votre AudioStream et patientez quelques secondes.",
+        "sources": [
+          "audiostream-ios"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "La connexion est confirmée à l’écran ?",
+          "ok": "Gagné ! Il se reconnectera tout seul dès qu’il sera allumé et le Bluetooth actif.",
+          "ko": "Retirez puis remettez l’AudioStream. Sinon, éteignez et rallumez le Bluetooth de l’iPhone."
+        }
+      },
+      {
+        "reprend": "audiostream-android/ecouter"
+      }
+    ],
+    "adaptateur-iphone": [
+      {
+        "reprend": "adaptateur-android/cache"
+      },
+      {
+        "reprend": "audiostream-iphone/ak-ouvrir",
+        "sources": [
+          "adaptateur-ios"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-menu",
+        "sources": [
+          "adaptateur-ios"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-options",
+        "sources": [
+          "adaptateur-ios"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-audiostream",
+        "sources": [
+          "adaptateur-ios"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-configurer",
+        "sources": [
+          "adaptateur-ios"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-cote",
+        "sources": [
+          "adaptateur-ios"
+        ],
+        "p": "Touchez le côté où vous portez l’adaptateur, puis <b>Suivant</b>."
+      },
+      {
+        "geste": "adaptateur",
+        "action": "Pousser l’adaptateur dans la prise",
+        "h": "Brancher l’adaptateur",
+        "p": "Vérifiez que le RONDO 3 est allumé et branchez l’adaptateur <b>jusqu’au bout</b>. Posez-le à côté du téléphone et touchez <b>Suivant</b>.",
+        "sources": [
+          "adaptateur-ios",
+          "adaptateur-assemblage"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "AudioKey a trouvé votre adaptateur ?",
+          "ok": "Bravo ! Pour un second RONDO 3, refaites cette étape en laissant le premier allumé.",
+          "ko": "Rapprochez le RONDO 3 du téléphone, débranchez puis rebranchez l’adaptateur, et touchez Réessayer."
+        }
+      },
+      {
+        "reprend": "audiostream-iphone/ak-nom",
+        "sources": [
+          "adaptateur-ios"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-jumeler",
+        "sources": [
+          "adaptateur-ios"
+        ],
+        "p2": "Deux adaptateurs ? Acceptez aussi pour le second."
+      },
+      {
+        "reprend": "audiostream-iphone/ios-reglages",
+        "sources": [
+          "adaptateur-ios"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ios-defiler",
+        "sources": [
+          "adaptateur-ios"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ios-accessibilite",
+        "sources": [
+          "adaptateur-ios"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ios-auditifs",
+        "sources": [
+          "adaptateur-ios"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ios-connecter",
+        "h": "Connecter l’adaptateur",
+        "sources": [
+          "adaptateur-ios"
+        ],
+        "q": {
+          "t": "La connexion est confirmée à l’écran ?",
+          "ok": "Gagné ! Il se reconnectera tout seul dès qu’il sera branché et le Bluetooth actif.",
+          "ko": "Débranchez puis rebranchez l’adaptateur. Sinon, éteignez et rallumez le Bluetooth de l’iPhone."
+        }
+      },
+      {
+        "reprend": "adaptateur-android/ecouter"
       }
     ]
   }
