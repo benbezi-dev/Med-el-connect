@@ -122,7 +122,6 @@
           {to:'opt1',n:'1',title:'AudioLink · FineTuner Echo',sub:'Streaming audio & télécommande'},
           {to:'opt2',icon:'phone',title:'Application AudioKey',sub:'Réglages depuis votre smartphone'},
           {to:'opt3',icon:'chip',title:'Connexion du processeur',sub:'Sonnet 1·2 · Sonnet 3 · Rondo 3'},
-          {to:'accessoires3d',icon:'chip',title:'Accessoires en 3D',sub:'Voir et tourner chaque accessoire'},
           {to:'help',icon:'support',title:'Demander l’aide d’un technicien',sub:'Par mail, SMS ou téléphone',accent:true}
         ];
         const ok=a.connecte, L=[]; let n=0;
@@ -135,7 +134,6 @@
           img: st.appareil==='s3' ? a.img : (a.imgFlux||a.img), icon:'chip', title:'Connecter le '+a.nom+' au téléphone',
           sub: st.appareil==='s3' ? 'Bluetooth intégré' : 'Via la clé AudioStream'});
         if(ok.includes('mixte')) L.push({to:'mixte',icon:'bluetooth',title:'Sonnet 3 + AudioStream',sub:'Un processeur différent de chaque côté'});
-        L.push({to:'accessoires3d',icon:'chip',title:'Accessoires en 3D',sub:'Voir et tourner chaque accessoire'});
         L.push({to:'help',icon:'support',title:'Demander l’aide d’un technicien',sub:'Par mail, SMS ou téléphone',accent:true});
         return L;
       },
@@ -164,7 +162,8 @@
         const poserR='Éteignez le Rondo 3, posez-le <b>au centre du clavier</b> de l’AudioLink, puis rallumez-le.';
         return [
         {scene:'audiolink',h:'Allumer l’AudioLink',p:'Appuyez <b>2 secondes</b> sur le bouton principal. Le voyant d’état s’allume en vert ou en orange.',video:V('yqspNVtnhfw','Voir la vidéo : allumer l’AudioLink'),
-          q:{t:'Le voyant s’allume ?',ok:'C’est parti !',ko:'Mettez l’AudioLink en charge, puis réessayez. Orange qui clignote = batterie faible.'}},
+          q:{t:'Le voyant s’allume ?',ok:'C’est parti !',ko:'Mettez l’AudioLink en charge, puis réessayez. Orange qui clignote = batterie faible.'},
+          tip:{ic:'batterie',t:'Batterie à retirer ?',s:'Séparez-la avec l’outil d’ouverture AudioLink, sans le tourner dans la rainure : le boîtier s’abîmerait.'}},
         {scene:'dock-blink',geste:'coil-audiolink',h:'Le relier au processeur',p:R?poserR:S?poserS:'Selon votre processeur :',branches:(R||S)?[]:[br('Sonnet',poserS),br('Rondo 3',poserR)],
           video:V(R?'hBVwZHeWGrg':'Y0QVh6rAl64','Voir la vidéo : appairer le processeur'),
           q:{t:'Les symboles de connexion gauche et droite s’allument ?',ok:'Appairé ! Deux processeurs ? Faites le second juste après, de la même façon.',ko:'Recommencez en posant bien le processeur au centre du clavier.'},
@@ -272,16 +271,6 @@
           pro:'La vidéo dit seulement « dernière version d’AudioKey » (sans numéro).'}
       ],
       done:{h:'Les deux côtés sont connectés',p:'Le son du téléphone arrive au Sonnet 3 et à l’AudioStream.'}},
-    accessoires3d:{type:'menu',crumb:'Accessoires en 3D',trail:'Accessoires 3D',eyebrow:'Accessoires',
-      title:'Le matériel en <em style="font-style:italic;color:var(--accent)">3D</em>',
-      lede:'Touchez un accessoire pour le voir en 3D, le tourner dans tous les sens et savoir à quoi il sert.',
-      options:(st,c)=>c.ACCESSOIRES.map(a=>({to:'acc_'+a.k, icon:'chip', title:a.nom, sub:a.cat}))},
-    ...Object.fromEntries(this.ACCESSOIRES.map(a=>['acc_'+a.k, {type:'menu', objet3d:a.k, crumb:a.nom, trail:a.nom, eyebrow:a.cat,
-      title:a.nom, lede:a.desc+(a.electronique ? ' Garantie : '+this.GARANTIE.ansAccessoire+' ans, sauf casse.' : a.noteGarantie||''),
-      options:[
-        {href:this.BOUTIQUE, icon:'support', title:'Boutique MED-EL', sub:'Prix affiché après connexion à votre compte myMED-EL', accent:true},
-        {to:'help', icon:'support', title:'Demander l’aide d’un technicien', sub:'Par mail, SMS ou téléphone'}
-      ]}])),
     p_legacy:{type:'menu',crumb:'Sonnet 1·2 · Rondo 3',trail:'AudioStream',eyebrow:'AudioStream',title:'Quel <em style="font-style:italic;color:var(--accent)">modèle</em> ?',lede:'La connexion se fait via l’accessoire AudioStream.',
       options:[
         {to:'sonnet12',n:'1',title:'Sonnet 1 et 2',sub:'Cover AudioStream'},

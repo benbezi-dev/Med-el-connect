@@ -61,10 +61,11 @@
     zones.magnet=[0.72,1.12,0]; zones.magnet_thread=[0.72,1.14,0];
     zones.antenna_zone=[0.72,1.05,0]; zones.charging_coil=[0.72,1.05,0];
     zones.coil=[0.72,1.05,0]; zones.electrode=[0.72,1.05,0];
-    if(cle==='s3'){ // témoin Bluetooth
-      pousser(this.deplacer(this.revolution([[0,0],[0.06,0],[0.06,0.03]],12,ROUGE), -1.1, 0.35, 0.18));
-      zones.led=[-1.2,0.35,0.22];
-    } else { zones.led=[-1.2,0.35,0.2]; }
+    // Voyant du processeur : dans la corne pour le SONNET 3, entre les microphones sinon.
+    if(cle==='s3'){
+      pousser(this.deplacer(this.revolution([[0,0],[0.07,0],[0.07,0.05]],14,ROUGE), -0.62, 0.86, 0));
+      zones.led=[-0.62,0.95,0];
+    } else { zones.led=[-0.92,0.84,0]; }
     // La clé AudioStream se loge sous le compartiment d'alimentation.
     zones.audiostream=[-0.92,-1.05,0];
     return {F, zones, echelle:0.95};

@@ -1,12 +1,19 @@
 {
-  "description": "Écran « Où est le problème ? ». `points` : position des bulles sur la photo, en %. `pannes` : repère vers questions de départ (« * » : professionnels seulement).",
+  "description": "Écran « Où est le problème ? ». `points` : position des bulles sur la photo, en %. `pannes` : repère vers questions de départ (« * » : professionnels seulement). `pointsPar` : bulles propres à un modèle.",
   "valeurs": {
     "sonnet12": {
       "points": {
-        "4": [66, 68],
-        "6": [60, 24],
-        "9": [18, 17],
-        "12": [13, 28]
+        "1": [80.9, 72.6],
+        "3": [60.9, 51.3],
+        "4": [40.9, 67.5],
+        "6": [40, 21],
+        "9": [15.5, 21.8],
+        "12": [9.7, 39.7]
+      },
+      "pointsPar": {
+        "s2": {
+          "8": [29.7, 6.0]
+        }
       },
       "pannes": {
         "1": [
@@ -49,7 +56,7 @@
         "3": [12.5, 75],
         "5": [33, 66],
         "7": [48, 9],
-        "9": [54, 24],
+        "9": [59.5, 21],
         "10": [65, 40],
         "12": [36, 28],
         "13": [41, 81]

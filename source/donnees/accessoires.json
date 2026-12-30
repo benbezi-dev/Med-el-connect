@@ -1,182 +1,49 @@
 {
-  "description": "Catalogue « Accessoires en 3D », dans l’ordre d’affichage. `electronique` : garantie de 2 ans. `noteGarantie` : fiche montrant un processeur.",
-  "aVerifier": [
-    "Textes repris du contenu d’origine, pas encore rapprochés un à un des pages MED-EL (module 3)."
-  ],
+  "description": "Modèles 3D utilisés par les gestes animés et les parcours de connexion.",
   "valeurs": [
     {
       "k": "sonnet",
-      "nom": "SONNET, pièce par pièce",
-      "cat": "Processeurs et antennes",
-      "desc": "Touchez chaque pièce du processeur pour savoir ce que c’est et à quoi elle sert.",
-      "noteGarantie": " Garantie : 5 ans pour l’audio processeur, 2 ans pour l’antenne, sauf casse."
+      "nom": "SONNET, pièce par pièce"
     },
     {
       "k": "audiolink",
-      "nom": "AudioLink",
-      "cat": "AudioLink",
-      "desc": "Boîtier de streaming : téléphone, TV, musique et micro à distance.",
-      "electronique": true
+      "nom": "AudioLink"
     },
     {
       "k": "finetuner",
-      "nom": "FineTuner Echo",
-      "cat": "Streaming et connectivité",
-      "desc": "Télécommande du processeur : volume, programmes, sensibilité.",
-      "electronique": true
+      "nom": "FineTuner Echo"
     },
     {
       "k": "audiostream",
-      "nom": "Cover AudioStream",
-      "cat": "Streaming et connectivité",
-      "desc": "Se glisse sur le pack-piles du SONNET ou du SONNET 2 pour recevoir le son du téléphone en Bluetooth.",
-      "electronique": true
+      "nom": "Cover AudioStream"
     },
     {
       "k": "audiostream-adapter",
-      "nom": "Adaptateur AudioStream (RONDO 3)",
-      "cat": "Streaming et connectivité",
-      "desc": "Se branche dans la prise du RONDO 3 pour recevoir le son du téléphone en Bluetooth.",
-      "electronique": true
+      "nom": "Adaptateur AudioStream (RONDO 3)"
     },
     {
       "k": "sonnet2-audiostream",
-      "nom": "SONNET 2 + AudioStream",
-      "cat": "Processeurs et antennes",
-      "desc": "Le SONNET 2 équipé du cover AudioStream, qui lui fait recevoir le son du téléphone en Bluetooth.",
-      "noteGarantie": " Garantie : 5 ans pour l’audio processeur, 2 ans pour l’AudioStream, sauf casse."
+      "nom": "SONNET 2 + AudioStream"
     },
     {
       "k": "dl-coil",
-      "nom": "Antenne DL-Coil",
-      "cat": "Processeurs et antennes",
-      "desc": "Se pose sur la tête, au-dessus de l’implant, et tient par un aimant.",
-      "electronique": true
-    },
-    {
-      "k": "aimant-rondo3",
-      "nom": "Aimant du RONDO 3",
-      "cat": "Processeurs et antennes",
-      "desc": "Maintient le RONDO 3 sur la tête, au-dessus de l’implant."
+      "nom": "Antenne DL-Coil"
     },
     {
       "k": "cadre-pile",
-      "nom": "Cadre de pile SONNET",
-      "cat": "Alimentation",
-      "desc": "Reçoit les piles du pack-piles SONNET.",
-      "electronique": true
-    },
-    {
-      "k": "accu-standard",
-      "nom": "Accu rechargeable Standard",
-      "cat": "Alimentation",
-      "desc": "Accu rechargeable du SONNET, à la place des piles jetables.",
-      "electronique": true
-    },
-    {
-      "k": "adaptateur-accu",
-      "nom": "Adaptateur d’accu rechargeable",
-      "cat": "Alimentation",
-      "desc": "Adaptateur du pack-piles pour l’accu rechargeable du SONNET.",
-      "electronique": true
-    },
-    {
-      "k": "couvercle-micro",
-      "nom": "Couvercle Micro",
-      "cat": "Alimentation",
-      "desc": "Couvercle de pack-piles SONNET, format Micro."
-    },
-    {
-      "k": "couvercle-max",
-      "nom": "Couvercle Max",
-      "cat": "Alimentation",
-      "desc": "Couvercle de pack-piles SONNET, format Max."
-    },
-    {
-      "k": "chargeur",
-      "nom": "Chargeur SONNET",
-      "cat": "Alimentation",
-      "desc": "Recharge les accus du SONNET.",
-      "electronique": true
-    },
-    {
-      "k": "audiostream-pack",
-      "nom": "Pack AudioStream",
-      "cat": "Streaming et connectivité",
-      "desc": "Le cover AudioStream et son cadre de pile, pour les SONNET et SONNET 2.",
-      "electronique": true
+      "nom": "Cadre de pile SONNET"
     },
     {
       "k": "audiolinkxt",
-      "nom": "AudioLink XT",
-      "cat": "Streaming et connectivité",
-      "desc": "Boîtier de streaming et micro à distance : TV, téléphone, conversations.",
-      "electronique": true
-    },
-    {
-      "k": "adaptateur-telecoil",
-      "nom": "Adaptateur télécoil",
-      "cat": "Streaming et connectivité",
-      "desc": "Adaptateur pour capter les boucles magnétiques (télécoil).",
-      "electronique": true
-    },
-    {
-      "k": "adaptateur-fm",
-      "nom": "Adaptateur FM",
-      "cat": "Streaming et connectivité",
-      "desc": "Adaptateur pour brancher un récepteur FM.",
-      "electronique": true
-    },
-    {
-      "k": "tour-de-cou",
-      "nom": "Tour de cou Artone 3 MAX",
-      "cat": "Streaming et connectivité",
-      "desc": "Tour de cou télécoil avec entrée Bluetooth : il transmet le son d’un téléphone par induction.",
-      "electronique": true
+      "nom": "AudioLink XT"
     },
     {
       "k": "station-accueil",
-      "nom": "Station d’accueil AudioLink",
-      "cat": "AudioLink",
-      "desc": "Relie la TV ou un lecteur audio à l’AudioLink.",
-      "electronique": true
-    },
-    {
-      "k": "batterie-audiolink",
-      "nom": "Batterie AudioLink",
-      "cat": "AudioLink",
-      "desc": "Batterie de l’AudioLink, qui s’emboîte dans l’unité principale.",
-      "electronique": true
-    },
-    {
-      "k": "clip-audiolink",
-      "nom": "Clip AudioLink",
-      "cat": "AudioLink",
-      "desc": "Pour accrocher l’AudioLink à un vêtement, près de la bouche pendant un appel."
-    },
-    {
-      "k": "outil-ouverture",
-      "nom": "Outil d’ouverture AudioLink",
-      "cat": "AudioLink",
-      "desc": "Sépare l’unité principale de la batterie. Ne pas le tourner dans la rainure : le boîtier s’abîmerait."
-    },
-    {
-      "k": "cable-jack",
-      "nom": "Câble jack 3,5 mm",
-      "cat": "AudioLink",
-      "desc": "Relie l’AudioLink ou sa station à un appareil à prise casque."
+      "nom": "Station d’accueil AudioLink"
     },
     {
       "k": "cable-cinch",
-      "nom": "Câble RCA (Cinch) vers jack 3,5 mm",
-      "cat": "AudioLink",
-      "desc": "Relie la station d’accueil à une TV, pour écouter à plusieurs."
-    },
-    {
-      "k": "cable-adaptateur",
-      "nom": "Câble adaptateur AudioLink",
-      "cat": "AudioLink",
-      "desc": "Adaptateur de prise pour les câbles de l’AudioLink."
+      "nom": "Câble RCA (Cinch) vers jack 3,5 mm"
     }
   ]
 }

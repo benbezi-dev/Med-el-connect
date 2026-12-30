@@ -77,6 +77,8 @@ def convertir_bilan(cle, n):
         champs.append(f"zones:{js(n['highlights'])}")
     if n.get("device"):
         champs.append(f"vue:{js(n['device'])}")
+    if n.get("voyant"):
+        champs.append("voyant:true")
     if n.get("actions"):
         actions = ",\n        ".join(js(a) for a in n["actions"])
         champs.append("actions:[\n        " + actions + "\n      ]")
