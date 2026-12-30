@@ -1,7 +1,7 @@
 /* MED-EL Connect — service worker
    Met l'application en cache pour un fonctionnement hors ligne
    et pour satisfaire les critères d'installation (PWA). */
-const CACHE = 'medel-connect-v2';
+const CACHE = 'medel-connect-v3';
 const ASSETS = [
   './',
   './index.html',

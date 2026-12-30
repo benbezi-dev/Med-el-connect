@@ -328,6 +328,11 @@
   @keyframes melPop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
   @keyframes melScene{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
   @keyframes melFall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+  @keyframes melRabat{0%{transform:scaleY(1)}45%{transform:scaleY(-.7)}100%{transform:scaleY(1)}}
+  @keyframes melPoint{50%{transform:translateY(-5px)}}
+  @keyframes melSonne{20%,60%{transform:rotate(-14deg)}40%,80%{transform:rotate(14deg)}}
+  @keyframes melSignal{0%{opacity:0}45%{opacity:1}100%{opacity:.75}}
+  @keyframes melPose{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important}.mel-pulse::after{display:none}}
 </style>
 </helmet>
@@ -466,7 +471,7 @@
           </sc-if>
 
           <div style="display:flex;flex-direction:column;gap:10px">
-            <button onclick="{{ onTechnicien }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:14px;padding:15px;cursor:pointer">Demander l’aide d’un technicien</button>
+            <div>{{ contactEl }}</div>
             <button onclick="{{ onHome }}" style="width:100%;font-family:inherit;font-size:14.5px;font-weight:700;color:var(--ink-soft);background:var(--card-bg);border:1px solid var(--line);border-radius:14px;padding:13px;cursor:pointer">Reprendre depuis le début</button>
           </div>
         </div>
@@ -588,7 +593,7 @@
             <label style="display:flex;flex-direction:column;gap:7px"><span style="font-size:13px;font-weight:700">Mail de rappel</span><input value="{{ form.mail }}" onchange="{{ onFmail }}" type="email" placeholder="vous@exemple.fr" autocomplete="email" style="{{ inputStyle }}"></label>
             <label style="display:flex;flex-direction:column;gap:7px"><span style="font-size:13px;font-weight:700">Téléphone de rappel</span><input value="{{ form.tel }}" onchange="{{ onFtel }}" type="tel" placeholder="06 12 34 56 78" autocomplete="tel" style="{{ inputStyle }}"></label>
             <label style="display:flex;flex-direction:column;gap:7px"><span style="font-size:13px;font-weight:700">Modèle de processeur / accessoire</span>
-              <select value="{{ form.modele }}" onchange="{{ onFmodele }}" style="{{ inputStyle }}"><option value="">— Sélectionner —</option><option>Sonnet 1</option><option>Sonnet 2</option><option>Sonnet 3</option><option>Rondo 3</option><option>AudioLink</option><option>AudioLink XT</option><option>FineTuner Echo</option><option>AudioStream</option><option>AudioKey</option><option>Autre / je ne sais pas</option></select></label>
+              <select value="{{ form.modele }}" onchange="{{ onFmodele }}" style="{{ inputStyle }}"><option value="">— Sélectionner —</option><option>Sonnet 1</option><option>Sonnet 2</option><option>Sonnet 3</option><option>Rondo 2</option><option>Rondo 3</option><option>AudioLink</option><option>AudioLink XT</option><option>FineTuner Echo</option><option>AudioStream</option><option>AudioKey</option><option>Autre / je ne sais pas</option></select></label>
             <div style="display:flex;flex-direction:column;gap:7px"><span style="font-size:13px;font-weight:700">Urgence</span>
               <div style="display:flex;gap:9px">
                 <sc-for list="{{ form.urgBtns }}" as="u" hint-placeholder-count="3">
@@ -597,12 +602,13 @@
               </div>
             </div>
             <label style="display:flex;flex-direction:column;gap:7px"><span style="font-size:13px;font-weight:700">Description du besoin</span><textarea value="{{ form.desc }}" onchange="{{ onFdesc }}" rows="4" placeholder="Décrivez votre problème de connexion ou votre question…" style="{{ textareaStyle }}"></textarea></label>
+            <sc-if value="{{ form.hasDiag }}" hint-placeholder-val="{{ false }}"><div style="background:var(--card-bg);border:1px solid var(--line);border-radius:13px;padding:13px 15px;font-size:13.5px;line-height:1.5;color:var(--ink-soft)"><strong style="display:block;color:var(--ink);margin-bottom:5px">Joint à votre message : votre auto-diagnostic</strong><sc-for list="{{ form.diag }}" as="l" hint-placeholder-count="2"><div>{{ l.t }}</div></sc-for></div></sc-if>
             <sc-if value="{{ form.err }}" hint-placeholder-val="{{ false }}"><div style="background:var(--accent-soft);color:var(--accent-dark);border:1px solid #F4C9CE;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600">{{ form.err }}</div></sc-if>
             <div style="display:flex;gap:11px;margin-top:2px;flex-wrap:wrap">
               <button onclick="{{ onSendMail }}" style="flex:1;min-width:160px;font-family:inherit;font-weight:700;font-size:15px;padding:15px;border-radius:14px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:var(--accent-dark)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="m3 7 9 6 9-6"></path></svg> Envoyer par mail</button>
               <button onclick="{{ onSendSms }}" style="flex:1;min-width:160px;font-family:inherit;font-weight:700;font-size:15px;padding:15px;border-radius:14px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#000"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 21l1.3-4a8.4 8.4 0 0 1-.8-3.6A8.4 8.4 0 0 1 12 5a8.4 8.4 0 0 1 9 6.5z"></path></svg> Envoyer par SMS</button>
             </div>
-            <p style="display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--ink-soft);background:var(--page-bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:2px 0 0;line-height:1.5"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#C77800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path></svg><span>Vos informations ne sont pas stockées ici : elles sont uniquement transmises à l’équipe via votre application mail ou SMS.</span></p>
+            <p style="display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--ink-soft);background:var(--page-bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:2px 0 0;line-height:1.5"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#C77800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path></svg><span>Vos informations ne sont pas stockées ici : elles partent uniquement par votre application mail ou SMS, vers {{ contact.nom }}. Par téléphone : {{ contact.telAffiche }} ({{ contact.horaires }}) ou {{ contact.mobileAffiche }}.</span></p>
           </div>
         </div>
       </sc-if>
@@ -655,8 +661,13 @@ class Component extends DCLogic {
     profil:null, appareil:null,
     form:{nom:'',mail:'',tel:'',modele:'',desc:'',urgency:'',err:''} };
 
-  // ---------- contact (À REMPLACER) ----------
-  CONTACT = { email:'marine.teillon@medel.com,vincent.jourdes@medel.com,melodie.froment@medel.com', phone:'+33783834262' };
+  // ---------- contact ----------
+  // Seul endroit où changer le contact proposé aux patients. Le dépôt est public :
+  // n'y mettre que des coordonnées de service, jamais celles d'une personne.
+  // Mail et fixe : https://www.medel.com/fr-fr (relevé le 30/12/2026). Mobile : choisi par le SAV.
+  CONTACT = { nom:'le SAV de MED-EL France', email:'SAVFrance@medel.com', tel:'+33483880600', telAffiche:'04 83 88 06 00',
+    mobile:'+33783834262', mobileAffiche:'07 83 83 42 62',
+    horaires:'du lundi au vendredi, 9 h à 13 h et 14 h à 17 h' };
 
   theme(){
     const accent = this.props.accentColor || '#E2001A';
@@ -1604,7 +1615,7 @@ class Component extends DCLogic {
         title:node.title, resume:node.resume,
         hasActions:actions.length>0, actions, pro:!!pro, proEl:pro?this.H(pro):null,
         hasGarantie:!!this.garantieEl(this.curKey()), garantieEl:this.garantieEl(this.curKey()) },
-      onTechnicien:()=>this.go('help') };
+      contactEl:this.contactEl() };
   }
 
   menuVM(node){
@@ -1700,14 +1711,146 @@ class Component extends DCLogic {
         background: rep==='oui'?'var(--ok-soft)':'var(--accent-soft)', color: rep==='oui'?'#0B6135':'var(--accent-dark)'} };
   }
 
+  // ---------- bloc de contact (fin de l'auto-diagnostic) ----------
+  // Trois canaux au choix, une oreille à toucher, un message rempli en direct.
+  // Rien n'est envoyé d'ici : on ouvre l'application mail, SMS ou téléphone.
+  CANAUX = [['mail','Mail'],['sms','SMS'],['appel','Appel']];
+  majContact(p){ try{ navigator.vibrate&&navigator.vibrate(12); }catch(_){}
+    this.setState(s=>({contact:{canal:'mail',oreilles:[],...(s.contact||{}),fait:'',...p,sur:this.curKey()}})); }
+  toucherOreille(c){ const o=(this.state.contact||{}).oreilles||[];
+    this.majContact({oreilles:o.includes(c)?o.filter(x=>x!==c):[...o,c]}); }
+  texteOreilles(){ const o=(this.state.contact||{}).oreilles||[];
+    return o.length===2?'les deux':o[0]==='g'?'gauche':o[0]==='d'?'droite':''; }
+
+  // Horaires habituels du SAV, à l'heure de Paris : lundi-vendredi, 9 h-13 h et 14 h-17 h.
+  etatSav(date=new Date()){
+    const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+      .formatToParts(date).map(x=>[x.type,x.value]));
+    const j=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday), m=Number(p.hour)*60+Number(p.minute);
+    if(j<5){
+      if(m<540) return {ouvert:false,texte:'Ouvre aujourd’hui à 9 h'};
+      if(m<780) return {ouvert:true,texte:'Ouvert jusqu’à 13 h'};
+      if(m<840) return {ouvert:false,texte:'En pause, reprise à 14 h'};
+      if(m<1020) return {ouvert:true,texte:'Ouvert jusqu’à 17 h'};
+    }
+    return {ouvert:false,texte:j===4||j===5?'Fermé, réouverture lundi à 9 h':'Fermé, réouverture demain à 9 h'};
+  }
+
+  messageContact(){
+    const a=this.appareil(), o=this.texteOreilles(), diag=this.resumeDiagnostic();
+    return ['Bonjour,','','Mon '+(a?a.nom:'processeur')+' est en panne'+(o?' (oreille'+(o==='les deux'?'s : ':' ')+o+')':'')+'.',
+      '','Auto-diagnostic :',...diag,'','Mon nom : '].join('\n');
+  }
+  ouvrirContact(canal){
+    const C=this.CONTACT, a=this.appareil(), t=encodeURIComponent(this.messageContact());
+    this.majContact({fait:canal});
+    if(canal==='mail') window.location.href='mailto:'+C.email+'?subject='+encodeURIComponent('Demande d’aide — '+(a?a.nom:'MED-EL'))+'&body='+t;
+    else window.location.href='sms:'+C.mobile+(/iphone|ipad|mac/i.test(navigator.userAgent)?'&':'?')+'body='+t;
+  }
+  copierContact=()=>{ const ok=()=>this.majContact({fait:'copie'}), ko=()=>this.majContact({fait:'copie-ko'});
+    try{ navigator.clipboard.writeText(this.messageContact()).then(ok,ko); }catch(_){ ko(); } };
+
+  iconeCanal(c,actif){
+    const E=React.createElement, t={fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'};
+    const an=x=>actif?{animation:x,transformBox:'fill-box',transformOrigin:'center'}:{};
+    return E('svg',{viewBox:'0 0 40 40',width:44,height:44,'aria-hidden':true,...t},
+      c==='mail' ? [E('rect',{key:1,x:5,y:11,width:30,height:21,rx:4}), E('path',{key:2,d:'m6 14 14 10 14-10',style:an('melRabat .7s ease')})]
+      : c==='sms' ? [E('path',{key:1,d:'M34 19a13 11 0 0 1-19 9.800L7 31l2.5-6A13 11 0 1 1 34 19z'}),
+          ...[15,21,27].map((x,i)=>E('circle',{key:'p'+i,cx:x,cy:19,r:1.6,fill:'currentColor',stroke:'none',style:an('melPoint .6s '+i*.14+'s ease 2')}))]
+      : E('g',{style:an('melSonne .8s ease')}, E('path',{d:'M33 27.500v3.700a3 3 0 0 1-3.3 3A25 25 0 0 1 6 10.3 3 3 0 0 1 9 7h3.800a3 3 0 0 1 3 2.500c.2 1.4.6 2.7 1 3.900a3 3 0 0 1-.7 3.100l-1.5 1.500a20 20 0 0 0 7.5 7.500l1.5-1.500a3 3 0 0 1 3.1-.7c1.2.4 2.5.8 3.9 1a3 3 0 0 1 2.4 3.200z'})));
+  }
+
+  // Tête vue de dos : la gauche du dessin est la gauche du porteur.
+  teteEl(){
+    const E=React.createElement, sel=(this.state.contact||{}).oreilles||[], a=this.appareil(), rondo=!!a&&a.fam==='Rondo';
+    const cote=c=>{ const on=sel.includes(c), k=on?'var(--accent)':'#3A3335';
+      return E('g',{key:c,transform:c==='d'?'translate(320 0) scale(-1 1)':undefined,onClick:()=>this.toucherOreille(c),style:{cursor:'pointer'}},
+        E('rect',{x:20,y:20,width:135,height:165,fill:'transparent'}),
+        E('path',{d:'M108 88c-15-9-25 2-22 17 2 13 9 24 21 23z',fill:'#D9A98C'}),
+        E('path',{d:'M104 97c-7-3-11 2-10 9 1 6 4 11 9 11',fill:'none',stroke:'#B98468',strokeWidth:3,strokeLinecap:'round'}),
+        rondo ? [E('circle',{key:1,cx:127,cy:76,r:16,fill:k,stroke:'#fff',strokeWidth:3}),E('circle',{key:2,cx:127,cy:76,r:5,fill:'#fff',opacity:.55})]
+          : [E('path',{key:1,d:'M113 80c4-14 9-19 16-19',fill:'none',stroke:'#fff',strokeWidth:6}),E('path',{key:2,d:'M113 80c4-14 9-19 16-19',fill:'none',stroke:k,strokeWidth:3}),
+             E('circle',{key:3,cx:135,cy:58,r:12,fill:k,stroke:'#fff',strokeWidth:3}),
+             E('path',{key:4,d:'M108 78c8 0 11 6 10 15l-2 25c-1 8-12 8-12 0l-1-27c0-8 0-13 5-13z',fill:k,stroke:'#fff',strokeWidth:3})],
+        on ? [0,1,2].map(i=>E('path',{key:'o'+i,d:'M'+(74-i*14)+' '+(86-i*7)+'q'+(-9-i*3)+' '+(21+i*7)+' 0 '+(42+i*14),fill:'none',stroke:'var(--accent)',strokeWidth:5,strokeLinecap:'round',
+              style:{animation:'melSignal 1.200s '+i*.15+'s ease 3 both'}}))
+          : E('circle',{cx:98,cy:106,r:27,fill:'none',stroke:'var(--accent)',strokeWidth:2.5,strokeDasharray:'5 6'})); };
+    return E('svg',{viewBox:'0 0 320 190',width:'100%','aria-hidden':true,style:{display:'block',maxWidth:'360px',margin:'0 auto'}},
+      E('path',{d:'M42 190c4-31 34-37 66-43 16-3 20-9 20-24h64c0 15 4 21 20 24 32 6 62 12 66 43z',fill:'var(--accent-dark)'}),
+      E('path',{d:'M130 118h60v24c0 17-60 17-60 0z',fill:'#D9A98C'}),
+      E('path',{d:'M160 16c-39 0-55 27-53 60 2 34 19 59 53 59s51-25 53-59c2-33-14-60-53-60z',fill:'#6B4A3A'}),
+      E('path',{d:'M126 40c9-12 21-16 36-16M142 128c-9-8-14-17-17-28M178 128c9-8 14-17 17-28',fill:'none',stroke:'#87614D',strokeWidth:4,strokeLinecap:'round'}),
+      cote('g'), cote('d'));
+  }
+
+  contactEl(){
+    const E=React.createElement, C=this.CONTACT, k={canal:'mail',oreilles:[],fait:'',...(this.state.contact||{})}, a=this.appareil(), o=this.texteOreilles();
+    const diag=this.resumeDiagnostic(), bilan=(diag[diag.length-1]||'').replace('Conclusion : ','');
+    const gros={width:'100%',minHeight:'62px',fontFamily:'inherit',fontSize:'18px',fontWeight:800,color:'#fff',background:'var(--accent)',border:0,borderRadius:'16px',padding:'14px',cursor:'pointer',boxShadow:'0 5px 0 var(--accent-dark)'};
+    const lien={fontFamily:'inherit',fontSize:'14.5px',fontWeight:700,color:'var(--ink)',background:'none',border:0,textDecoration:'underline',textUnderlineOffset:'3px',padding:'12px 2px',cursor:'pointer',minHeight:'44px'};
+    const ligne=(n,v,cle)=>E('div',{key:n,style:{display:'flex',gap:'12px',padding:'9px 0',borderTop:'1px solid var(--line)',fontSize:'15.5px',lineHeight:1.4}},
+      E('span',{style:{flex:'0 0 82px',color:'var(--ink-soft)'}},n),
+      v ? E('strong',{key:cle||v,style:{fontWeight:700,animation:'melPose .35s ease'}},v) : E('span',{style:{color:'var(--accent-dark)',fontWeight:700}},'touchez le dessin'));
+    const boutonOreille=(c,l)=>{ const on=k.oreilles.includes(c); return E('button',{key:c,type:'button','aria-pressed':on,onClick:()=>this.toucherOreille(c),
+      style:{flex:1,minHeight:'52px',fontFamily:'inherit',fontSize:'16.5px',fontWeight:800,borderRadius:'14px',cursor:'pointer',border:'2px solid '+(on?'var(--accent)':'var(--ink)'),background:on?'var(--accent)':'#fff',color:on?'#fff':'var(--ink)'}},(on?'✓ ':'')+l); };
+    const sav=this.etatSav();
+    const faits={mail:'Votre application mail s’ouvre. Relisez le message, puis touchez Envoyer.',sms:'Votre application SMS s’ouvre. Relisez le message, puis touchez Envoyer.',
+      copie:'Message copié. Collez-le où vous voulez.','copie-ko':'La copie n’a pas marché sur cet appareil.'};
+    const numero=(num,aff,nom,fort)=>E('a',{key:num,href:'tel:'+num,style:{...gros,display:'flex',alignItems:'center',justifyContent:'space-between',gap:'10px',padding:'12px 14px',textDecoration:'none',
+      ...(fort?{}:{background:'var(--ink)',boxShadow:'0 5px 0 #000'})}},E('span',{style:{fontSize:'15px',fontWeight:700}},nom),E('span',{style:{fontSize:'19px',whiteSpace:'nowrap'}},aff));
+    return E('section',{'aria-label':'Contacter le SAV',style:{background:'var(--card-bg)',borderRadius:'24px',overflow:'hidden',border:'1px solid var(--line)',boxShadow:'var(--shadow)',margin:'10px 0 6px'}},
+      E('div',{style:{padding:'22px 18px 18px'}},
+        E('h2',{style:{fontFamily:'var(--title-font)',fontWeight:'var(--h1-weight)',fontSize:'32px',lineHeight:1.05,margin:'0 0 7px'}},'Toujours en panne ?'),
+        E('p',{style:{margin:'0 0 16px',fontSize:'16px',lineHeight:1.5,color:'var(--ink-soft)'}},'On prend le relais. Comment préférez-vous nous joindre ?'),
+        E('div',{role:'group','aria-label':'Moyen de contact',style:{display:'flex',gap:'9px'}}, this.CANAUX.map(([c,l])=>{ const on=k.canal===c;
+          return E('button',{key:c,type:'button','aria-pressed':on,onClick:()=>this.majContact({canal:c}),style:{flex:1,minWidth:0,display:'flex',flexDirection:'column',alignItems:'center',gap:'4px',padding:'13px 4px 11px',
+            fontFamily:'inherit',fontSize:'17px',fontWeight:800,borderRadius:'18px',cursor:'pointer',transition:'transform .18s, background .18s',transform:on?'translateY(-3px)':'none',
+            border:'2px solid '+(on?'var(--accent)':'var(--line)'),background:on?'var(--accent)':'var(--card-bg)',color:on?'#fff':'var(--ink)'}},this.iconeCanal(c,on),l); }))),
+      E('div',{style:{background:'var(--accent-soft)',padding:'16px 18px 18px'}},
+        E('p',{style:{margin:'0 0 4px',textAlign:'center',fontSize:'17px',fontWeight:800}},'Quelle oreille est en panne ?'),
+        E('p',{style:{margin:'0 0 8px',textAlign:'center',fontSize:'14px',color:'var(--ink-soft)'}},'Touchez-la sur le dessin, vu de dos.'),
+        this.teteEl(),
+        E('div',{style:{display:'flex',gap:'10px',marginTop:'12px'}},boutonOreille('g','Gauche'),boutonOreille('d','Droite'))),
+      E('div',{style:{padding:'18px'}},
+        E('strong',{style:{display:'block',fontSize:'17px',marginBottom:'9px'}},k.canal==='appel'?'À dire au téléphone':'Votre message est déjà rempli'),
+        ligne('Appareil',a?a.nom:'Processeur'), ligne('Oreille',o&&o[0].toUpperCase()+o.slice(1)), ligne('Résultat',bilan),
+        E('div',{key:k.canal,style:{marginTop:'14px',display:'flex',flexDirection:'column',gap:'14px',animation:'melPose .3s ease'}},
+          k.canal==='appel' ? [
+            E('div',{key:'h',style:{display:'flex',alignItems:'center',gap:'10px',fontSize:'15.5px',fontWeight:700}},E('span',{style:{width:'13px',height:'13px',borderRadius:'50%',flex:'none',background:sav.ouvert?'var(--ok)':'#C77800'}}),'Standard : '+sav.texte),
+            numero(C.tel,C.telAffiche,'Standard',true), numero(C.mobile,C.mobileAffiche,'Mobile',false),
+            E('p',{key:'n',style:{margin:0,fontSize:'14px',lineHeight:1.5,color:'var(--ink-soft)'}},'Horaires habituels du standard : '+C.horaires+'. Le téléphone n’est pas pratique ? Choisissez Mail ou SMS.')]
+          : [E('button',{key:'b',type:'button',style:gros,onClick:()=>this.ouvrirContact(k.canal)},k.canal==='mail'?'Ouvrir mon mail':'Ouvrir mon SMS'),
+            E('p',{key:'d',style:{margin:0,textAlign:'center',fontSize:'14.5px',color:'var(--ink-soft)',overflowWrap:'anywhere'}},'Pour '+(k.canal==='mail'?C.email:C.mobileAffiche)+'. Rien ne part sans vous.')]),
+        E('div',{role:'status'}, k.sur===this.curKey()&&faits[k.fait] ? E('p',{key:k.fait,style:{margin:'12px 0 0',padding:'12px 14px',borderRadius:'13px',background:'var(--ok-soft)',color:'#0B6135',fontSize:'15px',fontWeight:700,lineHeight:1.45,animation:'melPose .35s ease'}},faits[k.fait]) : null),
+        k.canal==='appel' ? null : E('div',{style:{display:'flex',flexWrap:'wrap',justifyContent:'center',columnGap:'14px',marginTop:'6px'}},
+          E('button',{type:'button',style:lien,onClick:this.copierContact},'Copier le message'), E('button',{type:'button',style:lien,onClick:this.ecrireAuSav},'Ajouter des détails'))));
+  }
+  // ---------- fin du bloc de contact ----------
+
   // ---------- form ----------
+  // Le formulaire s'ouvre avec le processeur choisi ; le texte déjà saisi est gardé.
+  ecrireAuSav=()=>{ const a=this.appareil(); this.setState(s=>({form:{...s.form,modele:s.form.modele||(a?a.nom:''),err:''}})); this.go('help'); };
+  // Questions, réponses et conclusion de l'auto-diagnostic suivi, relues dans le parcours.
+  // Vide hors d'une conclusion ou du formulaire ouvert depuis elle.
+  resumeDiagnostic(){
+    const pile=this.state.stack, fin=pile.length-(this.curKey()==='help'?2:1), bilan=this.DATA[pile[fin]];
+    if(!bilan||bilan.type!=='bilan') return [];
+    const L=[];
+    for(let i=0;i<fin;i++){
+      const n=this.DATA[pile[i]];
+      if(!n||n.type!=='menu'||!Array.isArray(n.options)||typeof n.title!=='string'||!n.vue) continue;
+      const o=n.options.find(x=>x.to===pile[i+1]); if(o) L.push('- '+n.title+' '+o.title);
+    }
+    L.push('Conclusion : '+bilan.title);
+    return L;
+  }
   setF=(k)=>(e)=>{ const v=e.target.value; this.setState(s=>({form:{...s.form,[k]:v}})); };
   setUrg=(u)=>this.setState(s=>({form:{...s.form,urgency:u}}));
   gather(){ const f=this.state.form; return {nom:f.nom.trim(),mail:f.mail.trim(),tel:f.tel.trim(),modele:f.modele,desc:f.desc.trim()}; }
-  validate(d){ if(!d.desc) return 'Merci de décrire votre besoin.'; if(!d.mail&&!d.tel) return 'Indiquez au moins un mail ou un téléphone de rappel.'; return ''; }
-  bodyText(d){ const L=['Demande d\u2019aide \u2014 MED-EL Connect','']; if(d.nom)L.push('Nom : '+d.nom); if(d.mail)L.push('Mail de rappel : '+d.mail); if(d.tel)L.push('Téléphone de rappel : '+d.tel); if(d.modele)L.push('Matériel : '+d.modele); L.push('Urgence : '+(this.state.form.urgency||'non précisée')); L.push('','Besoin :',d.desc); return L.join('\n'); }
+  validate(d){ if(!d.desc&&!this.resumeDiagnostic().length) return 'Merci de décrire votre besoin.'; if(!d.mail&&!d.tel) return 'Indiquez au moins un mail ou un téléphone de rappel.'; return ''; }
+  bodyText(d){ const L=['Demande d\u2019aide \u2014 MED-EL Connect','']; if(d.nom)L.push('Nom : '+d.nom); if(d.mail)L.push('Mail de rappel : '+d.mail); if(d.tel)L.push('Téléphone de rappel : '+d.tel); if(d.modele)L.push('Matériel : '+d.modele); if(this.texteOreilles())L.push('Oreille : '+this.texteOreilles()); L.push('Urgence : '+(this.state.form.urgency||'non précisée')); if(d.desc)L.push('','Besoin :',d.desc); const diag=this.resumeDiagnostic(); if(diag.length)L.push('','Auto-diagnostic :',...diag); return L.join('\n'); }
   sendMail=()=>{ const d=this.gather(),e=this.validate(d); if(e){this.setState(s=>({form:{...s.form,err:e}}));return;} this.setState(s=>({form:{...s.form,err:''}})); const subj=encodeURIComponent('Demande d\u2019aide \u2014 '+(d.modele||'MED-EL')+(this.state.form.urgency==='forte'?' [URGENT]':'')); window.location.href='mailto:'+this.CONTACT.email+'?subject='+subj+'&body='+encodeURIComponent(this.bodyText(d)); };
-  sendSms=()=>{ const d=this.gather(),e=this.validate(d); if(e){this.setState(s=>({form:{...s.form,err:e}}));return;} this.setState(s=>({form:{...s.form,err:''}})); const sep=/iphone|ipad|mac/i.test(navigator.userAgent)?'&':'?'; window.location.href='sms:'+this.CONTACT.phone+sep+'body='+encodeURIComponent(this.bodyText(d)); };
+  sendSms=()=>{ const d=this.gather(),e=this.validate(d); if(e){this.setState(s=>({form:{...s.form,err:e}}));return;} this.setState(s=>({form:{...s.form,err:''}})); const sep=/iphone|ipad|mac/i.test(navigator.userAgent)?'&':'?'; window.location.href='sms:'+this.CONTACT.mobile+sep+'body='+encodeURIComponent(this.bodyText(d)); };
   formVM(node){
     const f=this.state.form;
     const inputStyle={ fontFamily:'inherit', fontSize:'16px', color:'var(--ink)', background:'var(--card-bg)', border:'1px solid var(--line)', borderRadius:'13px', padding:'13px 14px', width:'100%', transition:'.18s' };
@@ -1716,8 +1859,9 @@ class Component extends DCLogic {
       style:{ flex:1, fontFamily:'inherit', fontWeight:700, fontSize:'14px', borderRadius:'12px', padding:'12px', cursor:'pointer',
         background: f.urgency===u[0]?'var(--accent)':'var(--card-bg)', color: f.urgency===u[0]?'#fff':'var(--ink-soft)',
         border:'1px solid '+(f.urgency===u[0]?'var(--accent)':'var(--line)') } }));
-    return { form:{ titleEl:this.H(node.title), lede:node.lede, nom:f.nom, mail:f.mail, tel:f.tel, modele:f.modele, desc:f.desc, err:f.err, urgBtns },
-      inputStyle, textareaStyle:{...inputStyle, resize:'vertical', minHeight:'96px', lineHeight:1.5},
+    return { form:{ titleEl:this.H(node.title), lede:node.lede, nom:f.nom, mail:f.mail, tel:f.tel, modele:f.modele, desc:f.desc, err:f.err, urgBtns,
+        diag:this.resumeDiagnostic().map(t=>({t})), hasDiag:this.resumeDiagnostic().length>0 },
+      contact:this.CONTACT, inputStyle, textareaStyle:{...inputStyle, resize:'vertical', minHeight:'96px', lineHeight:1.5},
       onFnom:this.setF('nom'), onFmail:this.setF('mail'), onFtel:this.setF('tel'), onFmodele:this.setF('modele'), onFdesc:this.setF('desc'),
       onSendMail:this.sendMail, onSendSms:this.sendSms };
   }
@@ -2044,8 +2188,9 @@ class Component extends DCLogic {
           title:'Aide \u00e0 la connectivit\u00e9', sub:'Appairer un accessoire, l\u2019application ou le t\u00e9l\u00e9phone'});
         liste.push({to: c.racineDiag()==='sans_diag' ? 'sans_diag' : 'carte_sav', n:'2', title:'Auto-diagnostic',
           sub:'Le processeur ne marche pas comme d\u2019habitude'});
-        liste.push({to:'help', icon:'support', title:'Demander l\u2019aide d\u2019un technicien',
-          sub:'Envoyez votre besoin par mail ou SMS', accent:true});
+        // Avec un auto-diagnostic, le contact est proposé à la fin, sur la conclusion.
+        if(c.racineDiag()==='sans_diag') liste.push({to:'help', icon:'support', title:'Demander l\u2019aide d\u2019un technicien',
+          sub:'Par mail, SMS ou téléphone', accent:true});
         return liste;
       }},
 
@@ -2053,7 +2198,7 @@ class Component extends DCLogic {
       title:(st,c)=>'Le '+(c.appareil()?c.appareil().nom:'ce processeur')+' passe par le <em style="font-style:italic;color:var(--accent)">t\u00e9l\u00e9coil</em>',
       lede:'Ce processeur n\u2019a ni Bluetooth int\u00e9gr\u00e9 ni cl\u00e9 AudioStream : il passe par son t\u00e9l\u00e9coil int\u00e9gr\u00e9 \u2014 boucle magn\u00e9tique, syst\u00e8mes FM. L\u2019assistant n\u2019a pas encore de marche \u00e0 suivre \u00e9crite pour cela ; plut\u00f4t que d\u2019en inventer une, il vous met en relation.',
       options:[
-        {to:'help', icon:'support', title:'Demander l\u2019aide d\u2019un technicien', sub:'Envoyez votre besoin par mail ou SMS', accent:true},
+        {to:'help', icon:'support', title:'Demander l\u2019aide d\u2019un technicien', sub:'Par mail, SMS ou téléphone', accent:true},
         {to:'sans_diag', n:'2', title:'Auto-diagnostic', sub:'Si le processeur lui-m\u00eame pose probl\u00e8me'}
       ]},
 
@@ -2088,7 +2233,7 @@ class Component extends DCLogic {
           {to:'opt2',icon:'phone',title:'Application AudioKey',sub:'Réglages depuis votre smartphone'},
           {to:'opt3',icon:'chip',title:'Connexion du processeur',sub:'Sonnet 1·2 · Sonnet 3 · Rondo 3'},
           {to:'accessoires3d',icon:'chip',title:'Accessoires en 3D',sub:'Voir et tourner chaque accessoire'},
-          {to:'help',icon:'support',title:'Demander l’aide d’un technicien',sub:'Envoyez votre besoin par mail ou SMS',accent:true}
+          {to:'help',icon:'support',title:'Demander l’aide d’un technicien',sub:'Par mail, SMS ou téléphone',accent:true}
         ];
         const ok=a.connecte, L=[]; let n=0;
         if(ok.includes('audiolink')) L.push({img:'audiolink',to:'audiolink',n:String(++n),title:'AudioLink',sub:'Boîtier de streaming audio'});
@@ -2100,7 +2245,7 @@ class Component extends DCLogic {
           sub: st.appareil==='s3' ? 'Bluetooth intégré' : 'Via la clé AudioStream'});
         if(ok.includes('mixte')) L.push({to:'mixte',icon:'bluetooth',title:'Sonnet 3 + AudioStream',sub:'Un processeur différent de chaque côté'});
         L.push({to:'accessoires3d',icon:'chip',title:'Accessoires en 3D',sub:'Voir et tourner chaque accessoire'});
-        L.push({to:'help',icon:'support',title:'Demander l’aide d’un technicien',sub:'Envoyez votre besoin par mail ou SMS',accent:true});
+        L.push({to:'help',icon:'support',title:'Demander l’aide d’un technicien',sub:'Par mail, SMS ou téléphone',accent:true});
         return L;
       },
       help:{label:'Je ne sais pas quel matériel j’ai',items:[
@@ -2239,7 +2384,7 @@ class Component extends DCLogic {
       title:a.nom, lede:a.desc+(this.ACC_ELECTRONIQUE.includes(a.k) ? ' Garantie : '+this.GARANTIE_ACC_ANS+' ans, sauf casse.' : this.PROC_CATALOGUE[a.k]||''),
       options:[
         {href:this.BOUTIQUE, icon:'support', title:'Boutique MED-EL', sub:'Prix affiché après connexion à votre compte myMED-EL', accent:true},
-        {to:'help', icon:'support', title:'Demander l’aide d’un technicien', sub:'Envoyez votre besoin par mail ou SMS'}
+        {to:'help', icon:'support', title:'Demander l’aide d’un technicien', sub:'Par mail, SMS ou téléphone'}
       ]}])),
     p_legacy:{type:'menu',crumb:'Sonnet 1·2 · Rondo 3',trail:'AudioStream',eyebrow:'AudioStream',title:'Quel <em style="font-style:italic;color:var(--accent)">modèle</em> ?',lede:'La connexion se fait via l’accessoire AudioStream.',
       options:[
@@ -2358,15 +2503,15 @@ class Component extends DCLogic {
         {to:"q_as_2",title:"Oui, déjà appairé auparavant"},
         {to:"diag_as_pairing",title:"Non / je ne sais pas"}
       ]},
-    q_as_2:{type:'menu',crumb:"AudioStream",trail:"AudioStream",eyebrow:"AudioStream",title:"L'AudioStream est-il chargé et allumé ?",vue:"rondo3",
+    q_as_2:{type:'menu',crumb:"AudioStream",trail:"AudioStream",eyebrow:"AudioStream",title:"Le processeur est-il allumé, avec une batterie chargée ou des piles neuves ?",lede:"L'AudioStream n'a pas de batterie à recharger : il utilise l'énergie du processeur.",vue:"rondo3",
       options:[
         {to:"q_as_3",title:"Oui"},
-        {to:"diag_as_battery",title:"Non / batterie faible"}
+        {to:"diag_as_battery",title:"Non, ou batterie faible"}
       ]},
-    q_as_3:{type:'menu',crumb:"AudioStream",trail:"AudioStream",eyebrow:"AudioStream",title:"À quelle distance se trouve la source audio (TV, téléphone) de l'AudioStream ?",vue:"rondo3",
+    q_as_3:{type:'menu',crumb:"AudioStream",trail:"AudioStream",eyebrow:"AudioStream",title:"Votre téléphone est-il près de vous, avec le Bluetooth activé ?",vue:"rondo3",
       options:[
-        {to:"diag_as_distance",title:"Plus de 5 mètres ou avec obstacles"},
-        {to:"diag_as_reset",title:"Moins de 5 mètres, en vue directe"}
+        {to:"diag_as_distance",title:"Non, ou il est dans une autre pièce"},
+        {to:"diag_as_reset",title:"Oui, tout près et Bluetooth activé"}
       ]},
     q_ak_1:{type:'menu',crumb:"AudioKey 2",trail:"AudioKey 2",eyebrow:"AudioKey 2",title:"Le Bluetooth de votre smartphone est-il activé ?",vue:"rondo3",
       options:[
@@ -2456,17 +2601,17 @@ class Component extends DCLogic {
         {to:"diag_son_magnet_demag",title:"Oui"},
         {to:"diag_son_magnet_strength_check",title:"Non"}
       ]},
-    q_son_shutoff_1:{type:'menu',crumb:"Extinction prématurée",trail:"Extinction prématur…",eyebrow:"Extinction prématurée",title:"Avez-vous remplacé récemment les couvre-microphones (Mic Covers) ?",lede:"L'extinction après 3-5 min est presque toujours liée à des couvre-microphones encrassés ou humides.",zones:["mic_cover"],vue:"sonnet",
+    q_son_shutoff_1:{type:'menu',crumb:"Extinction prématurée",trail:"Extinction prématur…",eyebrow:"Extinction prématurée",title:"L'antenne est-elle bien en place, face à l'implant, quand le son se coupe ?",lede:"Sans liaison avec l'implant, l'antenne se coupe d'elle-même au bout de 5 minutes. C'est normal.",zones:["coil"],vue:"sonnet",
       options:[
-        {to:"diag_son_shutoff_mic_cover",title:"Non, plus de 2 mois"},
-        {to:"q_son_shutoff_2",title:"Oui, récemment changés"}
+        {to:"diag_son_shutoff_antenne",title:"Non, ou pas sûr"},
+        {to:"q_son_shutoff_2",title:"Oui, elle est bien en place"}
       ]},
-    q_son_shutoff_2:{type:'menu',crumb:"Extinction prématurée",trail:"Extinction prématur…",eyebrow:"Extinction prématurée",title:"Avez-vous séché le processeur dans un kit déshumidificateur sur une nuit ?",zones:["mic_cover"],vue:"sonnet",
+    q_son_shutoff_2:{type:'menu',crumb:"Extinction prématurée",trail:"Extinction prématur…",eyebrow:"Extinction prématurée",title:"Avez-vous déjà essayé avec des piles neuves (ou une batterie chargée), puis avec un autre câble d'antenne ?",zones:["battery"],vue:"sonnet",
       options:[
-        {to:"diag_son_shutoff_internal",title:"Oui, sans amélioration"},
-        {to:"diag_son_shutoff_dry",title:"Non, pas encore"}
+        {to:"diag_son_shutoff_alim",title:"Non, pas encore"},
+        {to:"diag_son_shutoff_internal",title:"Oui, sans amélioration"}
       ]},
-    q_son_crackle_age_1:{type:'menu',crumb:"Son grésille",trail:"Son grésille",eyebrow:"Son grésille",title:"Avez-vous d'abord changé les couvre-microphones et séché le processeur ?",lede:"Étape obligatoire avant tout envoi : 90 % des grésillements disparaissent avec ces gestes.",zones:["mic_cover"],vue:"sonnet",
+    q_son_crackle_age_1:{type:'menu',crumb:"Son grésille",trail:"Son grésille",eyebrow:"Son grésille",title:"Avez-vous d'abord changé les couvre-microphones et séché le processeur ?",lede:"À faire avant tout envoi : un couvre-microphones usé ou de l'humidité peuvent dégrader le son.",zones:["mic_cover"],vue:"sonnet",
       options:[
         {to:"q_son_crackle_age_2",title:"Oui, problème persiste après ces gestes"},
         {to:"diag_son_crackle_first_steps",title:"Non, pas encore"}
@@ -2527,7 +2672,7 @@ class Component extends DCLogic {
     diag_charge_coil:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"critical",title:"Bobine de charge probablement défectueuse",resume:"Si le chargeur fonctionne et que le repositionnement n'a rien donné, la bobine d'induction interne du Rondo 3 ou son électronique de charge est en cause. Réparation en atelier nécessaire.",zones:["charging_coil"],vue:"rondo3",actions:[
         "Contactez immédiatement votre centre d'implantation",
         "Demandez un processeur de prêt en attendant la réparation",
-        "MED-EL France : 01 41 06 81 06 (support technique)"
+        "Contactez aussi le SAV avec le bouton en bas de cet écran"
       ]},
     diag_magnet_debris:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"warning",title:"Débris dans le pas de vis de l'aimant",resume:"Un fragment de plastique est coincé dans le filetage. L'aimant ne peut plus être vissé correctement.",zones:["magnet_thread"],vue:"rondo3",actions:[
         "NE PAS forcer pour visser un aimant par-dessus — risque d'aggraver",
@@ -2555,7 +2700,7 @@ class Component extends DCLogic {
         "Photographiez le logement aimant et le pas de vis avant la consultation",
         "Notez si le problème est progressif ou subit"
       ]},
-    diag_crack_magnet:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"critical",title:"Fissure provenant de l'aimant — boîtier compromis",resume:"Une fissure rayonnant depuis l'aimant indique généralement un sur-serrage ou une fragilité du boîtier. L'étanchéité IP54 du Rondo 3 n'est plus garantie.",zones:["magnet", "casing_top"],vue:"rondo3",actions:[
+    diag_crack_magnet:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"critical",title:"Fissure provenant de l'aimant — boîtier compromis",resume:"Une fissure rayonnant depuis l'aimant indique généralement un sur-serrage ou une fragilité du boîtier. L'étanchéité du Rondo 3 (IP68 à l'état neuf) n'est plus garantie.",zones:["magnet", "casing_top"],vue:"rondo3",actions:[
         "ARRÊTEZ d'utiliser le processeur en environnement humide (sueur, douche, pluie)",
         "Contactez votre centre d'implantation en urgence",
         "Demandez un processeur de prêt immédiatement",
@@ -2574,9 +2719,9 @@ class Component extends DCLogic {
     diag_sound_off:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"warning",title:"Le processeur ne s'allume pas",resume:"Aucune LED au démarrage = processeur hors tension. Causes possibles : batterie déchargée, problème d'alimentation interne, ou panne électronique.",zones:["led", "charging_coil"],vue:"rondo3",actions:[
         "Mettez le Rondo 3 en charge au moins 2 heures",
         "Après charge complète, appuyez 2-3 secondes sur le bouton de mise en marche",
-        "Si toujours pas de LED : contactez votre centre ou MED-EL France au 01 41 06 81 06"
+        "Si toujours pas de LED : contactez votre centre, ou le SAV avec le bouton en bas de cet écran"
       ]},
-    diag_sound_mic_covers:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Couvre-microphones à changer",resume:"Les Microphone Covers encrassés ou obturés bloquent l'entrée acoustique. C'est la cause n°1 de perte de son progressive chez les utilisateurs Rondo 3.",zones:["microphones"],vue:"rondo3",actions:[
+    diag_sound_mic_covers:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Couvre-microphones à changer",resume:"Des couvre-microphones encrassés ou obturés gênent l'arrivée du son. Les changer est un geste simple à essayer en premier.",zones:["microphones"],vue:"rondo3",actions:[
         "Retirez les deux couvre-microphones (pastilles noires sur le dessus du boîtier)",
         "Installez des Mic Covers neufs — disponibles en pharmacies hospitalières et chez votre audioprothésiste",
         "À changer tous les 1 à 3 mois selon l'activité physique"
@@ -2611,25 +2756,25 @@ class Component extends DCLogic {
         "À défaut, essuyez délicatement avec un chiffon sec (ne jamais souffler dessus)",
         "Testez immédiatement après remplacement"
       ]},
-    diag_noise_electrode:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"critical",title:"Grésillements persistants — investigation approfondie",resume:"Des grésillements avec des Mic Covers propres et sèches peuvent indiquer un problème d'électrode, un court-circuit interne, ou un artefact de stimulation.",vue:"rondo3",actions:[
-        "Consultez votre centre d'implantation pour un test d'impédances et de télémétrie",
-        "N'attendez pas — une électrode défaillante peut progresser",
-        "Notez la fréquence et le contexte d'apparition des grésillements"
+    diag_noise_electrode:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"critical",title:"Grésillements persistants : à faire vérifier par votre centre",resume:"Les protections des microphones sont propres et sèches, et le bruit continue. Une application ne peut pas en trouver la cause : votre centre a les outils pour le faire.",vue:"rondo3",actions:[
+        "Contactez votre centre d'implantation sans attendre",
+        "Notez quand les grésillements apparaissent, et à quelle fréquence",
+        "Apportez le processeur et ses accessoires au rendez-vous"
       ]},
     diag_as_pairing:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Appairage AudioStream à effectuer",resume:"L'AudioStream doit être appairé au processeur avant première utilisation ou après réinitialisation.",zones:["antenna_zone"],vue:"rondo3",actions:[
         "Consultez le guide d'appairage AudioStream (livré avec l'appareil ou disponible sur medel.com)",
         "Étapes générales : tenir l'AudioStream proche du processeur allumé, suivre la procédure de pairing",
         "En cas de difficulté, votre audioprothésiste peut effectuer l'appairage lors d'une consultation"
       ]},
-    diag_as_battery:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"AudioStream à recharger",resume:"L'AudioStream ne peut pas fonctionner si sa batterie est déchargée.",vue:"rondo3",actions:[
-        "Branchez l'AudioStream sur son câble de charge (USB-C)",
-        "Attendez que le témoin indique une charge complète avant de tester à nouveau",
-        "L'autonomie AudioStream est d'environ 15h en usage normal"
+    diag_as_battery:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Recharger le processeur",resume:"L'AudioStream utilise l'énergie du processeur. L'écoute en continu vide la batterie plus vite.",vue:"rondo3",actions:[
+        "Rechargez la batterie du processeur ou mettez des piles neuves",
+        "Remettez l'AudioStream en place : le processeur se rallume",
+        "Refaites un essai près de votre téléphone"
       ]},
-    diag_as_distance:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Distance ou obstacles à réduire",resume:"L'AudioStream utilise une technologie FM/radio à courte portée. Obstacles et distance > 5m dégradent la liaison.",vue:"rondo3",actions:[
-        "Rapprochez l'AudioStream de la source audio (< 3m idéalement)",
-        "Placez l'AudioStream en vue directe de la source",
-        "Si la liaison reste mauvaise à courte distance, testez un appairage neuf"
+    diag_as_distance:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Rapprocher le téléphone",resume:"L'AudioStream reçoit le son du téléphone par Bluetooth basse consommation. L'éloignement et les murs affaiblissent la liaison.",vue:"rondo3",actions:[
+        "Vérifiez que le Bluetooth du téléphone est activé",
+        "Gardez le téléphone près de vous, dans la même pièce",
+        "Si le son ne revient pas, retirez l'AudioStream, puis remettez-le en place"
       ]},
     diag_as_reset:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"warning",title:"Réappairage ou réinitialisation nécessaire",resume:"Si l'appairage existe et les conditions sont bonnes mais l'audio ne passe pas, un reset de la liaison peut débloquer la situation.",zones:["antenna_zone"],vue:"rondo3",actions:[
         "Éteignez et rallumez l'AudioStream",
@@ -2706,7 +2851,7 @@ class Component extends DCLogic {
     diag_son_power_internal:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"critical",title:"Panne interne probable",resume:"Si les piles sont bonnes et les contacts propres mais le Sonnet reste éteint, une panne électronique interne est probable.",vue:"sonnet",actions:[
         "Contactez votre centre d'implantation — prise en charge SAV à prévoir",
         "Demandez un processeur de prêt pour ne pas rester sans entendre",
-        "MED-EL France : 01 41 06 81 06"
+        "Contactez aussi le SAV avec le bouton en bas de cet écran"
       ]},
     diag_son_magnet_strength:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Ajuster la force d'aimant",resume:"La force de l'aimant Sonnet (de 1 à 5) doit être adaptée à l'épaisseur des tissus, qui peut varier.",zones:["coil_magnet"],vue:"sonnet",actions:[
         "Consultez votre centre pour essayer un aimant de force supérieure",
@@ -2722,25 +2867,26 @@ class Component extends DCLogic {
         "Rendez-vous au centre pour test de force et inspection cutanée",
         "Photographiez l'aimant et notez si le problème est constant ou lié à certaines activités"
       ]},
-    diag_son_shutoff_mic_cover:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Changer les couvre-microphones",resume:"L'extinction après 5 minutes est un mécanisme de sécurité : le Sonnet détecte un blocage microphone et coupe l'alimentation.",zones:["mic_cover"],vue:"sonnet",actions:[
-        "Retirez et remplacez les couvre-microphones (ProWax ou MicWax selon modèle)",
-        "Testez immédiatement après remplacement",
-        "Si le problème persiste après remplacement : passez à l'étape déshumidification"
+    diag_son_shutoff_antenne:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Replacer l'antenne",resume:"Quand l'antenne ne trouve plus l'implant, elle s'éteint d'elle-même après 5 minutes. Ce n'est pas forcément une panne.",zones:["coil"],vue:"sonnet",actions:[
+        "Replacez l'antenne face à l'implant et ajustez doucement sa position",
+        "Éteignez le processeur, puis rallumez-le",
+        "Si le son se coupe encore alors que l'antenne tient bien, revenez ici et répondez « Oui, elle est bien en place »"
       ]},
-    diag_son_shutoff_dry:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Déshumidifier le Sonnet",resume:"L'humidité accumulée dans le canal microphone peut déclencher des courts-circuits temporaires et provoquer l'extinction automatique.",zones:["mic_cover"],vue:"sonnet",actions:[
-        "Placez le Sonnet dans un kit déshumidificateur (boîte à gel de silice) pendant une nuit entière",
-        "Retirez les piles ou la batterie pendant la déshumidification",
-        "Testez le lendemain — si l'extinction persiste, consultez votre centre"
+    diag_son_shutoff_alim:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Tester les piles, puis le câble d'antenne",resume:"Changez une seule pièce à la fois : si le son revient, vous saurez laquelle était en cause.",zones:["battery"],vue:"sonnet",actions:[
+        "Mettez des piles neuves ou une batterie bien chargée, puis testez",
+        "Vérifiez que rien ne bouche les ouvertures des microphones",
+        "Remplacez le câble d'antenne par un autre, si vous en avez un, puis testez",
+        "N'échangez jamais les processeurs gauche et droit : chacun est réglé pour une seule oreille"
       ]},
-    diag_son_shutoff_internal:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"warning",title:"Panne interne à explorer",resume:"Si l'extinction persiste malgré Mic Covers neufs et déshumidification, une panne électronique interne est possible.",vue:"sonnet",actions:[
-        "Consultez votre centre d'implantation pour inspection et test Maestro",
-        "Documentez la durée avant extinction et les conditions (activité, température)",
-        "Demandez un processeur de prêt si l'extinction est gênante au quotidien"
+    diag_son_shutoff_internal:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"warning",title:"À faire vérifier par votre centre",resume:"Si le son se coupe encore avec l'antenne en place, des piles neuves et un autre câble, le processeur doit être contrôlé.",vue:"sonnet",actions:[
+        "Contactez votre centre d'implantation pour une vérification",
+        "Notez au bout de combien de temps le son se coupe et la couleur du voyant à ce moment-là",
+        "Demandez un processeur de prêt si la coupure vous gêne au quotidien"
       ]},
-    diag_son_crackle_first_steps:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Commencer par les gestes de base",resume:"Avant tout envoi en SAV, deux gestes simples éliminent 90% des grésillements Sonnet.",zones:["mic_cover"],vue:"sonnet",actions:[
-        "1. Changez les couvre-microphones (MicWax / ProWax)",
-        "2. Placez le Sonnet dans un déshumidificateur une nuit entière (piles retirées)",
-        "3. Testez le lendemain — si le son grésille encore, revenez pour continuer le diagnostic"
+    diag_son_crackle_first_steps:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Commencer par les gestes de base",resume:"Avant tout envoi en SAV, commencez par ces deux gestes d'entretien.",zones:["mic_cover"],vue:"sonnet",actions:[
+        "Changez le couvre-microphones. MED-EL conseille de le faire tous les 3 mois, ou dès que le son se dégrade",
+        "Placez le Sonnet dans un déshumidificateur une nuit entière (piles retirées)",
+        "Testez le lendemain — si le son grésille encore, revenez pour continuer le diagnostic"
       ]},
     diag_son_crackle_repair:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"warning",title:"Envoi en réparation — garantie probable",resume:"Un processeur de moins de 5 ans avec grésillements persistants après gestes de base est généralement couvert par la garantie MED-EL.",zones:["body"],vue:"sonnet",actions:[
         "Contactez votre centre d'implantation pour initier le dossier SAV",
@@ -2755,7 +2901,7 @@ class Component extends DCLogic {
     diag_son_crackle_check_age:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Vérifier l'âge via le numéro de série",resume:"Le numéro de série permet à MED-EL de vérifier la date de fabrication et l'historique du processeur.",zones:["body"],vue:"sonnet",actions:[
         "Localisez le numéro de série (étiquette sous la batterie du Sonnet)",
         "Communiquez-le à votre centre ou directement à MED-EL France",
-        "MED-EL France : 01 41 06 81 06 — le service pourra vous indiquer la couverture applicable"
+        "Contactez le SAV avec le bouton en bas de cet écran : il pourra vous indiquer la couverture applicable"
       ]},
     diag_son_noise_wind:{type:'bilan',crumb:'Conclusion',trail:'Conclusion',severite:"info",title:"Bruit de vent — comportement normal",resume:"Un bruit de souffle uniquement dans le vent est normal sur tout microphone directif exposé. Ce n'est pas une panne.",zones:["mic_cover"],vue:"sonnet",actions:[
         "Utilisez le programme anti-vent si disponible",
@@ -2779,7 +2925,7 @@ class Component extends DCLogic {
       ]},
     // ---------- ARBRE-FIN ----------
 
-    help:{type:'form',crumb:'Demande d’aide',trail:'Aide',title:'Demander l’aide d’un <em style="font-style:italic;color:var(--accent)">technicien</em>',lede:'Remplissez ce formulaire : votre demande part directement par mail ou SMS à notre équipe. Rien n’est enregistré dans cette application.'}
+    help:{type:'form',crumb:'Demande d’aide',trail:'Aide',title:'Demander l’aide d’un <em style="font-style:italic;color:var(--accent)">technicien</em>',lede:'Remplissez ce formulaire : il prépare un mail ou un SMS pour le SAV de MED-EL France, que vous pourrez relire avant l’envoi. Rien n’est enregistré dans cette application.'}
     };
   })();
 }
