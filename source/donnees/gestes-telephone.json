@@ -8,7 +8,8 @@
     "reprend : reprend l'étape « parcours/geste » d'un autre parcours ; les champs écrits à côté la remplacent.",
     "Écrans d'AudioKey : les barres grises remplacent ce que nous n'avons pas pu vérifier.",
     "statut « terrain » : pratique indiquée par l'auteur (SAV MED-EL France) le 2026-12-30, différente de la consigne publiée par MED-EL.",
-    "AudioStream et Android : avec un seul processeur, Bluetooth direct ; avec deux, passage par AudioKey (terrain). MED-EL publie la configuration dans AudioKey dans les deux cas. Ne vaut que pour l'AudioStream des SONNET 1 et 2 : non demandé pour l'adaptateur du RONDO 3."
+    "AudioStream et Android : avec un seul processeur, Bluetooth direct ; avec deux, passage par AudioKey (terrain). MED-EL publie la configuration dans AudioKey dans les deux cas. Ne vaut que pour l'AudioStream des SONNET 1 et 2 : non demandé pour l'adaptateur du RONDO 3.",
+    "AudioLink XT et SONNET 3 : nécessaire pour la télévision, une aide auditive de l'autre côté, l'adaptateur FM et la boucle magnétique (pratique de l'auteur, SAV, 2026-12-30). MED-EL décrit ces usages sans écrire « nécessaire »."
   ],
   "valeurs": {
     "sonnet3-android": [
@@ -782,6 +783,91 @@
       {
         "reprend": "audiostream-android/ecouter",
         "p": "Lancez une <b>musique</b> ou passez un <b>appel</b> : le son arrive dans vos deux processeurs. Le volume se règle <b>sur le téléphone</b>."
+      }
+    ],
+    "sonnet3-tv": [
+      {
+        "geste": "tv-cable",
+        "action": "Brancher les deux fiches",
+        "h": "Relier la station à la télévision",
+        "p": "Branchez les fiches <b>rouge et blanche</b> de la station dans la <b>sortie audio</b> de la télévision, chacune sur sa couleur.",
+        "p2": "Pas de prises rouge et blanche ? Il faut un <b>adaptateur DAC vers RCA</b>, vendu dans le commerce.",
+        "sources": [
+          "xt-television"
+        ],
+        "statut": "deduit",
+        "note": "Câble RCA et adaptateur : confirmés. Couleurs des fiches : usage courant du RCA, non écrit par MED-EL."
+      },
+      {
+        "reprend": "sonnet3-android/eteindre",
+        "p2": "Ces étapes d’appairage, de 2 à 5, se font <b>une seule fois</b>. Déjà fait ? Passez à l’étape 6.",
+        "sources": [
+          "xt-appairage",
+          "sonnet3-marche-arret"
+        ]
+      },
+      {
+        "geste": "xt-allumer",
+        "action": "Appuyer 2 secondes sur la grande touche",
+        "h": "Allumer l’AudioLink XT",
+        "p": "Appuyez <b>2 secondes</b> sur la grande touche du haut. Seul le petit voyant d’état reste allumé.",
+        "sources": [
+          "xt-marche",
+          "xt-appairage"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "xt-appairer",
+        "action": "Tenir les deux touches ensemble",
+        "h": "Lancer l’appairage",
+        "p": "Appuyez <b>en même temps</b>, pendant 2 secondes, sur les touches <b>oreille</b> et <b>micro</b>. Les symboles de connexion clignotent.",
+        "p2": "Vous avez ensuite environ <b>60 secondes</b>.",
+        "sources": [
+          "xt-appairage"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "xt-sonnet",
+        "action": "Glisser le couvercle vers le haut",
+        "h": "Rallumer le SONNET 3",
+        "p": "Posez le SONNET 3 <b>tout près</b> de l’AudioLink XT et remontez son couvercle. Le symbole de votre côté <b>arrête de clignoter</b>.",
+        "p2": "Deux SONNET 3 ? Refaites les étapes 4 et 5 avec le second.",
+        "sources": [
+          "xt-appairage"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "Le symbole de votre côté a arrêté de clignoter ?",
+          "ok": "Bravo, ils sont reliés !",
+          "ko": "Coupez le Bluetooth du téléphone, éteignez le SONNET 3 et reprenez à l’étape 4."
+        }
+      },
+      {
+        "geste": "xt-station",
+        "action": "Poser l’AudioLink XT dans la station",
+        "h": "Poser l’AudioLink XT",
+        "p": "Ouvrez le <b>petit cache en caoutchouc</b> de l’AudioLink XT, puis posez-le <b>bien au fond</b> de la station.",
+        "sources": [
+          "xt-television"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "tv-allumer",
+        "action": "Allumer la télévision",
+        "h": "Allumer la télévision",
+        "p": "Allumez la télévision : le son arrive dans votre SONNET 3.",
+        "sources": [
+          "xt-television"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "Entendez-vous la télévision ?",
+          "ok": "Parfait, bonne émission !",
+          "ko": "Les symboles clignotent ? Rapprochez-vous de la station et vérifiez les câbles. Sinon, vérifiez que l’AudioLink XT est allumé et bien au fond de la station, puis montez son volume."
+        }
       }
     ]
   }

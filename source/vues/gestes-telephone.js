@@ -52,7 +52,8 @@
   // Applique un état au dessin : que des transform et des opacités.
   poserScene(R,nom,e,{doigt,prog,res,t,essai}){
     const v=k=>e[k]||0, op=(k,x)=>{ if(R[k]) R[k].setAttribute('opacity',Math.max(0,Math.min(1,x)).toFixed(3)); }, tr=(k,x)=>{ if(R[k]) R[k].setAttribute('transform',x); };
-    if(R.pageB||R.rondo||R.contenu) this.poserEcrans(R,nom,v,op,tr);
+    if(/^(xt|tv)-/.test(nom)) this.poserXT(R,nom,v,op,tr,t);
+    else if(R.pageB||R.rondo||R.contenu) this.poserEcrans(R,nom,v,op,tr);
     else if(R.proc){
       ['fil','proc'].forEach(k=>tr(k,'translate('+(nom==='eteindre'||nom==='oter'?140:122-36*v('loin'))+' -22)')); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')');
       op('tel',v('tel')); op('mesure',nom==='approcher'?res:nom==='allumer'?1:0); if(nom==='oter') op('couv',1-v('parti')); op('led',v('led')*(res>.05&&nom!=='eteindre'?.55+.45*Math.cos(t/170):1));
@@ -71,8 +72,10 @@
       if(R.tuileBt) R.tuileBt.setAttribute('fill',nom==='maintenir'&&(prog>0||doigt.appui>.5)?'#2D7FF9':'#4A4346');
       if(R.trouveFond) R.trouveFond.setAttribute('fill',(nom==='choisir'||nom==='connecter')&&prog>0?'#E6EEFB':'#fff');
     }
-    tr('main','translate('+doigt.x.toFixed(1)+' '+doigt.y.toFixed(1)+') scale('+(1-.07*doigt.appui).toFixed(3)+')'); op('main',doigt.vu);
-    tr('touche','translate('+doigt.x.toFixed(1)+' '+doigt.y.toFixed(1)+') scale('+(.6+.4*doigt.appui).toFixed(3)+')'); op('touche',doigt.appui);
+    const duo=R.g.duo&&!essai?R.g.duo:0;
+    if(R.g.duo){ const p='translate('+(doigt.x-duo).toFixed(1)+' '+doigt.y.toFixed(1)+') '; tr('main2',p+'scale(-'+(1-.07*doigt.appui).toFixed(3)+' '+(1-.07*doigt.appui).toFixed(3)+')'); op('main2',essai?0:doigt.vu); tr('touche2',p+'scale('+(.6+.4*doigt.appui).toFixed(3)+')'); op('touche2',essai?0:doigt.appui); }
+    tr('main','translate('+(doigt.x+duo).toFixed(1)+' '+doigt.y.toFixed(1)+') scale('+(1-.07*doigt.appui).toFixed(3)+')'); op('main',doigt.vu);
+    tr('touche','translate('+(doigt.x+duo).toFixed(1)+' '+doigt.y.toFixed(1)+') scale('+(.6+.4*doigt.appui).toFixed(3)+')'); op('touche',doigt.appui);
     // Appui long : l'anneau se remplit tant que le doigt reste posé.
     op('anneau',R.g.type==='maintenir'&&prog>0&&res<.5?1:0); R.arc.setAttribute('stroke-dashoffset',(220*(1-prog)).toFixed(1));
     op('trace',R.g.type==='glisser'?(res>0?1-res:1)*(essai?1:.35+.65*doigt.appui):0);
@@ -87,7 +90,7 @@
     const svg=(d)=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
     hote.innerHTML=(choix?'<div role="group" aria-label="Marque du téléphone" style="display:flex;gap:6px;margin-bottom:10px">'+[['samsung','Samsung'],['autre','Autre marque']].map(([k,n])=>'<button type="button" data-m="'+k+'" aria-pressed="'+(marque===k)+'" style="'+bt+'flex:1;border:2px solid '+(marque===k?'var(--ink)':'var(--line)')+';background:'+(marque===k?'var(--ink)':'var(--card-bg)')+';color:'+(marque===k?'#fff':'var(--ink)')+'">'+n+'</button>').join('')+'</div>':'')
       +'<div style="position:relative;border-radius:16px;overflow:hidden;background:#E9DFDB;border:1px solid var(--line)"><svg data-s viewBox="0 0 320 360" width="100%" role="img" style="display:block;font-family:Manrope,system-ui,sans-serif;user-select:none;-webkit-user-select:none"><defs><linearGradient id="gtFond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9354A"/><stop offset="1" stop-color="#6D2A4A"/></linearGradient><clipPath id="gtEcran"><rect x="48" y="22" width="224" height="410" rx="31"/></clipPath></defs>'
-      +(proc?this.dessinProcesseur(['oter','audiostream'].includes(geste),geste==='audiostream'):this.dessinEcrans(geste,appareil||'Sonnet 3')||this.dessinTelephone(appareil||'Sonnet 3',rondo,geste==='connecter'))
+      +(proc?this.dessinProcesseur(['oter','audiostream'].includes(geste),geste==='audiostream'):this.dessinXT(geste)||this.dessinEcrans(geste,appareil||'Sonnet 3')||this.dessinTelephone(appareil||'Sonnet 3',rondo,geste==='connecter'))
       +'<g data-g="trace"><g transform="translate('+a[0]+' '+a[1]+') rotate('+ang+')"><path d="M0 0H'+(long-4)+'" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".9"/><path d="M0 0H'+(long-8)+'M'+(long-16)+'-8 '+(long-6)+' 0 '+(long-16)+' 8" fill="none" stroke="#1A1718" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
       +'<rect data-g="cible" x="'+G.zone[0]+'" y="'+G.zone[1]+'" width="'+G.zone[2]+'" height="'+G.zone[3]+'" rx="20" fill="#FFD84A" fill-opacity=".22" stroke="#FFC400" stroke-width="4" opacity="0"/>'
       +'<g data-g="touche"><circle r="27" fill="#FFC400" opacity=".5"/><circle r="27" fill="none" stroke="#fff" stroke-width="3"/></g>'
@@ -95,6 +98,8 @@
       +'<g data-g="main"><path d="M-10 6C-10-5 10-5 10 6V44l22 5q14 4 12 19l-5 34q-3 16-19 16H2q-10 0-16-9l-22-31q-7-11 3-16 8-3 14 4l9 9z" fill="#fff" stroke="#1A1718" stroke-width="3.500" stroke-linejoin="round"/><path d="M10 48V64M22 51V66M33 55V69" stroke="#1A1718" stroke-width="2.500" stroke-linecap="round"/><path d="M-4 5q4-5 8 0" fill="none" stroke="#1A1718" stroke-width="1.800" stroke-linecap="round"/></g></svg></div>'
       +'<div data-r="mot" role="status" style="display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;font-size:16px;font-weight:800;text-align:center;color:var(--ink)"></div>'
       +'<div style="display:flex;gap:8px;margin-bottom:20px">'+['pause','rejouer','essai'].map(k=>'<button type="button" data-r="'+k+'" style="'+bt+'flex:1;flex-direction:column;gap:2px;padding:7px 4px;border:'+(k==='essai'?'2px solid var(--ink)':'1px solid var(--line)')+';background:'+(k==='essai'?'var(--card-bg)':'var(--page-bg)')+';color:var(--ink)"></button>').join('')+'</div>';
+    // Deux touches à tenir ensemble : un second doigt, en miroir du premier.
+    if(G.duo) ['touche','main'].forEach(k=>{ const n=hote.querySelector('[data-g="'+k+'"]'), c=n.cloneNode(true); c.dataset.g=k+'2'; n.before(c); });
     const R={g:G,marque}; hote.querySelectorAll('[data-g]').forEach(n=>{ R[n.dataset.g]=n; });
     const q=k=>hote.querySelector('[data-r="'+k+'"]'), scene=hote.querySelector('[data-s]'), mot=q('mot'), bPause=q('pause'), bRejouer=q('rejouer'), bEssai=q('essai');
     scene.setAttribute('aria-label','Démonstration : '+action);

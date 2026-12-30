@@ -1,0 +1,51 @@
+  // ---------- AudioLink XT, station d'accueil et télévision ----------
+  // Dessin maison. Centré sur 0 : x -50 à 50, y -100 à 100. Voyant d'état en haut à droite,
+  // symboles de connexion gauche et droite sur la touche principale.
+  dessinAudioLinkXT(){
+    const arcs=(s)=>'<path d="M'+(14*s)+'-74q'+(7*s)+' 8 0 16M'+(21*s)+'-79q'+(11*s)+' 13 0 26" fill="none" stroke-width="3.500" stroke-linecap="round"/>';
+    const touche=(d)=>'<path d="'+d+'" fill="#2B2628"/>';
+    return '<rect x="-50" y="-100" width="100" height="200" rx="24" fill="#fff" stroke="#A79FA1" stroke-width="2.500"/>'
+      +'<circle cx="34" cy="-92" r="2.600" fill="#A79FA1"/><circle data-g="etatXt" cx="34" cy="-92" r="4.500" fill="#1E9E5A"/>'
+      +touche('M-28-86H28Q40-86 40-74V-54Q40-44 28-43Q0-40-28-43Q-40-44-40-54V-74Q-40-86-28-86Z')
+      +'<g stroke="#8C8386"><circle cy="-66" r="3.500" fill="#8C8386" stroke="none"/>'+arcs(-1)+arcs(1)+'</g><g data-g="symG" stroke="#5AA2FF">'+arcs(-1)+'</g><g data-g="symD" stroke="#5AA2FF">'+arcs(1)+'</g>'
+      +touche('M-32-36Q-14-33-6-33Q-3-33-3-28V-4Q-3 0-8 0Q-24 1-32 5Q-40 7-40-2V-28Q-40-37-32-36Z')+touche('M32-36Q14-33 6-33Q3-33 3-28V-4Q3 0 8 0Q24 1 32 5Q40 7 40-2V-28Q40-37 32-36Z')
+      // Télécoil : une oreille et un T. Micro.
+      +'<path d="M-28-13Q-32-27-22-28Q-14-28-15-20Q-19-16-19-12Q-21-7-25-9M-13-12H-7M-10-12V-6" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'
+      +'<rect x="17" y="-29" width="8" height="14" rx="4" fill="#fff"/><path d="M13-19q0 9 8 9t8-9M21-10v4" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'
+      +touche('M-32 14Q0 7 32 14Q40 16 40 24V34Q40 42 30 43H-30Q-40 42-40 34V24Q-40 16-32 14Z')+'<path d="M-30 29H-20M20 29H30M25 24V34M-9 33H9V25Z" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  // Station d'accueil, centrée sur 0 : le socle dépasse devant l'AudioLink XT posé dedans.
+  stationXT(partie){ return partie==='fond'?'<path d="M-54-26L-42-40H54L44-26Z" fill="#D8D1D2" stroke="#A79FA1" stroke-width="2.500" stroke-linejoin="round"/><path d="M-34-30L-30-36H40L36-30Z" fill="#4A4346"/>'
+    :'<path d="M44-26L54-40V30L44 44Z" fill="#D8D1D2" stroke="#A79FA1" stroke-width="2.500" stroke-linejoin="round"/><rect x="-54" y="-26" width="98" height="70" rx="6" fill="#fff" stroke="#A79FA1" stroke-width="2.500"/>'; }
+
+  dessinXT(geste){
+    const T=(x,y,t,s,p)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" text-anchor="middle" font-weight="800" '+(p||'fill="#1A1718"')+'>'+t+'</text>';
+    const xt=(x,y,k)=>'<g data-g="xt" data-x="'+x+'" data-y="'+y+'"><g transform="scale('+k+')">'+this.dessinAudioLinkXT()+'</g></g>';
+    if(geste==='xt-allumer'||geste==='xt-appairer') return xt(160,170,1.45);
+    if(geste==='xt-sonnet') return this.dessinProcesseur(false,false).replace(/<g data-g="tel">[\s\S]*?<g data-g="mesure">[\s\S]*?<\/g><\/g>/,'<rect x="186" y="30" width="134" height="330" fill="#E9DFDB"/>')+xt(252,180,1.08);
+    if(geste==='xt-station') return '<g transform="translate(160 280) scale(1.250)">'+this.stationXT('fond')+'</g>'+xt(160,118,1).replace('<g transform="scale(1)">','<g transform="scale(1)"><path data-g="cacheXt" d="M-30 96q-14 4-14 18" fill="none" stroke="#A79FA1" stroke-width="7" stroke-linecap="round"/>')+'<g transform="translate(160 280) scale(1.250)">'+this.stationXT('face')+'</g>';
+    const fiche=(x,c)=>'<g transform="translate('+x+' 0)"><rect x="-4" y="-22" width="8" height="14" rx="2" fill="#B9B2B4" stroke="#6B6467" stroke-width="1.500"/><rect x="-10" y="-10" width="20" height="34" rx="6" fill="'+c+'" stroke="#6B6467" stroke-width="2"/></g>';
+    const prise=(x,c)=>'<circle cx="'+x+'" cy="112" r="13" fill="'+c+'" stroke="#fff" stroke-width="2.500"/><circle cx="'+x+'" cy="112" r="5" fill="#1A1718"/>';
+    if(geste==='tv-cable') return '<rect x="24" y="22" width="272" height="132" rx="12" fill="#2B2628"/><path d="M44 44H150M44 56H150M44 68H150" stroke="#4A4346" stroke-width="5" stroke-linecap="round"/><rect x="172" y="58" width="104" height="80" rx="9" fill="#4A4346"/>'+T(224,80,'SORTIE AUDIO',11.5,'fill="#fff"')+T(224,92,'AUDIO OUT',9,'fill="#D3CCCD"')+prise(204,'#F7F4F2')+prise(244,'#E2001A')
+      +T(94,112,'Arrière de la TV',14,'fill="#D3CCCD"')
+      +'<path data-g="filTv" fill="none" stroke="#A79FA1" stroke-width="5" stroke-linecap="round"/>'
+      +'<g transform="translate(82 300) scale(.95)">'+this.stationXT('fond')+this.stationXT('face')+'</g>'+T(78,316,'Station',14)
+      +'<g data-g="fiches">'+fiche(-20,'#F7F4F2')+fiche(20,'#E2001A')+'</g>';
+    if(geste==='tv-allumer') return '<path d="M120 178L104 204H216L200 178Z" fill="#4A4346"/><rect x="28" y="20" width="264" height="162" rx="12" fill="#1A1718"/><rect x="38" y="30" width="244" height="142" rx="5" fill="#3A3335"/>'
+      +'<g data-g="image"><rect x="38" y="30" width="244" height="142" rx="5" fill="#8EC5F0"/><circle cx="238" cy="62" r="15" fill="#FFD84A"/><path d="M38 150Q90 92 142 138T282 122V167Q282 172 277 172H43Q38 172 38 167Z" fill="#3E9B62"/><path d="M118 172Q150 128 214 128" fill="none" stroke="#F4E7C8" stroke-width="9"/></g>'
+      +'<g transform="translate(66 306) scale(.62)">'+this.stationXT('fond')+'<g transform="translate(0 -62)">'+this.dessinAudioLinkXT().replace(/ data-g="etatXt"/,'')+'</g>'+this.stationXT('face')+'</g>'
+      +'<rect x="140" y="222" width="54" height="130" rx="16" fill="#2B2628"/><circle cx="167" cy="248" r="13" fill="#E2001A"/><path d="M163 243a7 7 0 1 0 8 0M167 240v7" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'+[0,1,2].map(l=>[152,167,182].map(x=>'<circle cx="'+x+'" cy="'+(278+l*18)+'" r="5" fill="#6B6467"/>').join('')).join('')
+      +'<g data-g="son"><circle data-g="onde0" cx="262" cy="290" fill="none" stroke="#E2001A" stroke-width="4"/><circle data-g="onde1" cx="262" cy="290" fill="none" stroke="#E2001A" stroke-width="4"/><circle cx="262" cy="290" r="40" fill="#E9DFDB" stroke="#E2001A" stroke-width="3"/><g transform="translate(276 219) scale(.34)">'+this.dessinSonnet3().replace(/ data-g="\w+"/g,'')+'</g></g>';
+    return '';
+  }
+
+  poserXT(R,nom,v,op,tr,t){
+    // Les deux symboles clignotent pendant l'appairage ; celui du côté trouvé reste allumé.
+    const clin=v('cligne')*(t%520<300?1:0);
+    op('etatXt',v('etat')); op('symG',Math.max(clin,v('trouve'))); op('symD',clin);
+    if(R.xt) tr('xt','translate('+R.xt.dataset.x+' '+(+R.xt.dataset.y+104*v('pose'))+')');
+    if(nom==='xt-sonnet'){ ['fil','proc'].forEach(k=>tr(k,'translate(122 -22)')); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')'); op('led',v('led')); op('attente',0); }
+    if(R.fiches){ const y=232-82*v('branche'); tr('fiches','translate(224 '+y+')'); R.filTv.setAttribute('d','M136 310C190 318 188 '+(y+66)+' 204 '+(y+24)+'M136 316C214 330 236 '+(y+76)+' 244 '+(y+24)); }
+    op('cacheXt',1-v('pose')); op('image',v('tv'));
+    if(R.onde0){ op('son',v('tv')); [0,1].forEach(i=>{ const u=(t/1500+i/2)%1; R['onde'+i].setAttribute('r',(40+20*u).toFixed(1)); op('onde'+i,1-u); }); }
+  }
