@@ -47,7 +47,7 @@
   // Pièces touchables d'un modèle : clé = nom du nœud glb (voir outils/sonnet_pieces.py).
   // `vendu` : l'article se trouve sur la boutique MED-EL. Les prix n'y sont visibles
   // qu'une fois connecté : ils ne sont donc pas recopiés ici.
-  BOUTIQUE = 'https://shop.fr.medel.com/';
+  BOUTIQUE = DONNEES.pieces.boutique;
   PIECES3D = { sonnet: {
     r01_antenne:{n:1, nom:'Antenne', role:'Se pose sur la tête, au-dessus de l’implant, et tient par un aimant. Elle transmet à l’implant, à travers la peau, le son traité par le processeur.', vendu:true},
     r02_voyant_antenne:{n:2, nom:'Voyant de l’antenne', role:'Petit voyant de l’antenne, à l’endroit où le câble s’y branche. Sa signification est détaillée dans le manuel du processeur.'},

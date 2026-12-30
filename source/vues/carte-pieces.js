@@ -49,6 +49,7 @@
             ...hors.map(n=>E('button',{key:'h'+n,onClick:()=>this.setState({carteZone:n}),style:{fontFamily:'inherit',fontSize:'13px',fontWeight:700,padding:'7px 11px',borderRadius:'99px',cursor:'pointer',
               border:'1.5px solid '+(choix===n?'var(--accent)':'var(--line)'),background:choix===n?'var(--accent)':'var(--card-bg)',color:choix===n?'#fff':'var(--ink)'}}, rond(n)+' '+(noms[n]||'')))) : null; })()),
       E('div',{style:{background:'var(--card-bg)',border:'1px solid var(--line)',borderRadius:'var(--radius)',padding:'16px',marginBottom:'14px',minHeight:'70px',animation:'melRise .35s ease'}, key:'f'+(choix||0)}, fiche),
+      choix ? this.piecesEl(this.piecesRepere(choix)) : null,
       E('div',{style:{display:'flex',flexDirection:'column',gap:'9px'}},
         opts['q_ak_1'] ? bouton('q_ak_1','Le problème vient du téléphone','L’application AudioKey ne trouve pas le processeur') : null,
         bouton(this.racineDiag(),'Je ne sais pas où c’est','Voir tous les problèmes connus', true)));

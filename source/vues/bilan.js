@@ -13,6 +13,7 @@
       const z=(node.zones||[]).map(x=>x.replace(/_/g,' ')).join(', ');
       pro = 'Criticit\u00e9 <b>'+(node.severite||'info')+'</b>' + (z ? ' \u00b7 Zone concern\u00e9e : <b>'+z+'</b>' : '');
     }
+    const pieces=this.piecesConclusion(this.curKey());
     return { bilan:{ badgeLabel:v.l,
         badgeStyle:{ display:'inline-flex', alignItems:'center', gap:'7px', fontSize:'12px',
           fontWeight:800, letterSpacing:'.08em', textTransform:'uppercase',
@@ -21,6 +22,7 @@
         hasActions:actions.length>0, actions, pro:!!pro, proEl:pro?this.H(pro):null,
         hasGarantie:!!this.garantieEl(this.curKey()), garantieEl:this.garantieEl(this.curKey()) },
       hasVoyant:!!(node.voyant && (this.appareil()||{}).voyant), voyantEl:node.voyant?this.voyantEl():null,
+      hasPieces:pieces.length>0, piecesEl:this.piecesEl(pieces),
       contactEl:this.contactEl() };
   }
 

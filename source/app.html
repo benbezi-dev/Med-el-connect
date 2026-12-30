@@ -466,6 +466,7 @@
             </div>
           </sc-if>
 
+          <sc-if value="{{ hasPieces }}" hint-placeholder-val="{{ false }}"><div>{{ piecesEl }}</div></sc-if>
           <sc-if value="{{ hasVoyant }}" hint-placeholder-val="{{ false }}"><div style="margin-top:14px">{{ voyantEl }}</div></sc-if>
           <sc-if value="{{ bilan.pro }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;gap:11px;align-items:flex-start;background:var(--accent-soft);border:1px solid #F4C9CE;border-radius:14px;padding:14px 15px;margin-bottom:16px;font-size:14px;line-height:1.5;color:var(--ink)">
@@ -679,6 +680,7 @@ class Component extends DCLogic {
   //@inclure vues/ecrans.js
   //@inclure vues/garantie.js
   //@inclure vues/voyant.js
+  //@inclure vues/pieces.js
   //@inclure vues/bilan.js
   //@inclure vues/menus.js
   //@inclure vues/contact-bloc.js

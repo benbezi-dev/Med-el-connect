@@ -25,8 +25,18 @@ for (const k of Object.keys(arbre)) if (!vus.has(k) && !RACINES.includes(k)) fau
 for (const [a, c] of Object.entries(v('cartes'))) for (const l of Object.values(c.pannes)) for (const k of l) if (!arbre[k.replace('*', '')]) faute('carte ' + a + ' : ' + k);
 const g = v('garantie');
 for (const k of [...g.panne, ...g.casse, ...Object.keys(g.accessoires)]) if (!arbre[k]) faute('garantie : ' + k);
+// Pièces : écrans, modèles et repères existants
+const pc = v('pieces');
+for (const [k, p] of Object.entries(pc.pieces)) {
+  for (const c of p.conclusions) if (!arbre[c]) faute('pièce ' + k + ' : écran absent ' + c);
+  for (const m of p.modeles) if (!v('appareils')[m]) faute('pièce ' + k + ' : modèle inconnu ' + m);
+}
+for (const [m, r] of Object.entries(pc.reperes)) for (const [n, l] of Object.entries(r)) {
+  if (!v('appareils')[m].reperes.some((x) => x.n === +n)) faute('pièces ' + m + ' : repère absent ' + n);
+  for (const k of l) if (!pc.pieces[k]?.modeles.includes(m)) faute('pièces ' + m + ' : ' + k);
+}
 // Sources : chaque clé citée existe
-const sources = v('sources'), cites = [['contact', json('contact').sources], ...Object.entries(v('appareils')).map(([k, a]) => [k, a.sources])];
+const sources = v('sources'), cites = [['contact', json('contact').sources], ['pieces', json('pieces').sources], ...Object.entries(v('appareils')).map(([k, a]) => [k, a.sources])];
 const diag = v('sources-diagnostic');
 const STATUTS = ['confirme', 'deduit', 'sans-source', 'a-corriger', 'menu'], HORS = ['start', 'device_patient', 'device_pro'];
 for (const k of Object.keys(arbre)) if (!HORS.includes(k) && !diag[k]) faute('écran sans statut de source : ' + k);
