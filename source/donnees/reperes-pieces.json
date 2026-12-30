@@ -1,0 +1,12 @@
+{
+  "description": "Repères des pièces détachées, par clé d’image (pas encore affichés).",
+  "valeurs": {
+    "boitier-pile": [
+      {"n": 1, "nom": "Interrupteur marche/arrêt et verrou du compartiment"},
+      {"n": 2, "nom": "Adaptateur du boîtier"},
+      {"n": 3, "nom": "Câble du boîtier"},
+      {"n": 4, "nom": "Prise FM 3 broches"},
+      {"n": 5, "nom": "Compartiment pour accu DaCapo ou pile AAA"}
+    ]
+  }
+}

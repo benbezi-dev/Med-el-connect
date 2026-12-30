@@ -1,17 +1,15 @@
-"""source/arbre-diagnostic.json -> bloc DATA au format de l'assistant.
+"""source/donnees/arbre-diagnostic.json -> bloc DATA au format de l'assistant.
 
 L'arbre vient du prototype « Processor Viewer » (Replit). Il est repris tel
 quel : aucune question ni aucun conseil n'est réécrit ici, seule la forme
-change. Sortie sur la sortie standard, à coller entre les marqueurs
-ARBRE-DEBUT / ARBRE-FIN de source/app.html.
+change. Appelé par outils/construire.py, qui l'insère dans source/vues/parcours.js.
 """
 
 import json
-import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-SOURCE = RACINE / "source" / "arbre-diagnostic.json"
+SOURCE = RACINE / "source" / "donnees" / "arbre-diagnostic.json"
 
 # Les noms d'icônes de l'arbre d'origine (Lucide) vers celles de l'assistant.
 ICONES = {
@@ -85,7 +83,7 @@ def convertir_bilan(cle, n):
     return f"    {cle}:{{" + ",".join(champs) + "},"
 
 
-def main():
+def convertir():
     arbre = json.loads(SOURCE.read_text(encoding="utf-8"))
     lignes = []
     for cle, n in arbre.items():
@@ -95,8 +93,4 @@ def main():
             lignes.append(convertir_choix(cle, n))
         else:
             lignes.append(convertir_bilan(cle, n))
-    sys.stdout.write("\n".join(lignes) + "\n")
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+    return "\n".join(lignes) + "\n"

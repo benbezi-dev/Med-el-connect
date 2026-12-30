@@ -1,0 +1,126 @@
+{
+  "description": "Écran « Où est le problème ? ». `points` : position des bulles sur la photo, en %. `pannes` : repère vers questions de départ (« * » : professionnels seulement).",
+  "valeurs": {
+    "sonnet12": {
+      "points": {
+        "4": [66, 68],
+        "6": [60, 24],
+        "9": [18, 17],
+        "12": [13, 28]
+      },
+      "pannes": {
+        "1": [
+          "q_son_magnet_1",
+          "q_son_noise_1"
+        ],
+        "3": [
+          "q_son_crackle_age_1",
+          "q_son_noise_1"
+        ],
+        "4": [
+          "q_son_power_1",
+          "q_son_shutoff_1",
+          "q_as_1"
+        ],
+        "5": [
+          "diag_son_mic_cover_loose"
+        ],
+        "6": [
+          "*q_son_maestro_1",
+          "q_son_power_1"
+        ],
+        "7": [
+          "q_son_noise_1",
+          "q_son_crackle_age_1"
+        ],
+        "8": [
+          "q_son_power_1",
+          "q_son_shutoff_1"
+        ],
+        "13": [
+          "q_son_power_1"
+        ]
+      }
+    },
+    "s3": {
+      "points": {
+        "1": [73.5, 73.7],
+        "2": [52, 73],
+        "3": [12.5, 75],
+        "5": [33, 66],
+        "7": [48, 9],
+        "9": [54, 24],
+        "10": [65, 40],
+        "12": [36, 28],
+        "13": [41, 81]
+      },
+      "pannes": {
+        "1": [
+          "q_son_magnet_1",
+          "q_son_noise_1"
+        ],
+        "3": [
+          "q_son_crackle_age_1",
+          "q_son_noise_1"
+        ],
+        "4": [
+          "q_son_power_1"
+        ],
+        "5": [
+          "q_son_power_1",
+          "q_son_shutoff_1"
+        ],
+        "7": [
+          "q_son_noise_1",
+          "q_son_crackle_age_1"
+        ],
+        "8": [
+          "diag_son_mic_cover_loose"
+        ],
+        "9": [
+          "q_son_power_1",
+          "q_son_shutoff_1"
+        ],
+        "12": [
+          "*q_son_maestro_1",
+          "q_son_power_1"
+        ]
+      }
+    },
+    "r3": {
+      "points": {
+        "2": [60, 30],
+        "3": [40, 55],
+        "4": [88, 58]
+      },
+      "pannes": {
+        "1": [
+          "q_sound_1"
+        ],
+        "2": [
+          "q_sound_1"
+        ],
+        "3": [
+          "q_noise_1"
+        ],
+        "4": [
+          "q_crack_other_1"
+        ],
+        "5": [
+          "q_crack_other_1"
+        ],
+        "6": [
+          "q_as_1"
+        ],
+        "7": [
+          "q_magnet_1",
+          "diag_crack_magnet"
+        ],
+        "8": [
+          "q_charge_1",
+          "*q_maestro_1"
+        ]
+      }
+    }
+  }
+}

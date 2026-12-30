@@ -1,0 +1,75 @@
+{
+  "description": "Pages d’où viennent les données. Une donnée cite ses sources par leur clé.",
+  "valeurs": {
+    "site-fr": {
+      "titre": "MED-EL France, pied de page",
+      "url": "https://www.medel.com/fr-fr",
+      "releve": "2026-12-30"
+    },
+    "manuel-sonnet": {
+      "titre": "Manuel SONNET (FDA)",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf/P000025S084c.pdf",
+      "releve": "2026-12-30"
+    },
+    "comparatif": {
+      "titre": "Comparatif des processeurs",
+      "url": "https://www.medel.com/hearing-solutions/cochlear-implants/audio-processor-comparison",
+      "releve": "2026-12-30"
+    },
+    "sonnet3": {
+      "titre": "SONNET 3",
+      "url": "https://www.medel.com/hearing-solutions/cochlear-implants/sonnet3",
+      "releve": "2026-12-30"
+    },
+    "sonnet3-depannage": {
+      "titre": "Dépannage SONNET 3",
+      "url": "https://www.medel.com/en-us/support/product-support/audio-processors/sonnet3/troubleshooting",
+      "releve": "2026-12-30"
+    },
+    "sonnet2-couvre-micro": {
+      "titre": "Changer le couvre-microphones du SONNET 2",
+      "url": "https://www.medel.com/support/product-support/audio-processors/sonnet2/handling-and-basics/sonnet2_handling_changingmicrophonecover",
+      "releve": "2026-12-30"
+    },
+    "sonnet-faq": {
+      "titre": "Questions fréquentes SONNET",
+      "url": "https://www.medel.com/en-us/support/product-support/audio-processors/sonnet/frequently-asked-questions",
+      "releve": "2026-12-30"
+    },
+    "connectivite": {
+      "titre": "Accessoires de connectivité",
+      "url": "https://www.medel.com/hearing-solutions/accessories/connectivity",
+      "releve": "2026-12-30"
+    },
+    "audiolink-xt": {
+      "titre": "AudioLink XT",
+      "url": "https://www.medel.com/en-us/hearing-solutions/accessories/connectivity/audiolink-xt",
+      "releve": "2026-12-30"
+    },
+    "audiostream": {
+      "titre": "AudioStream",
+      "url": "https://www.medel.com/hearing-solutions/accessories/connectivity/audiostream",
+      "releve": "2026-12-30"
+    },
+    "audiostream-montage": {
+      "titre": "Mettre en place AudioStream",
+      "url": "https://www.medel.com/support/product-support/accessories/audiostream/audiostream_assembling",
+      "releve": "2026-12-30"
+    },
+    "audiostream-faq": {
+      "titre": "Questions fréquentes AudioStream",
+      "url": "https://www.medel.com/en-us/support/product-support/accessories/audiostream/frequently-asked-questions",
+      "releve": "2026-12-30"
+    },
+    "adaptateur-audiostream": {
+      "titre": "Adaptateur AudioStream",
+      "url": "https://www.medel.com/hearing-solutions/accessories/connectivity/audiostream-adapter",
+      "releve": "2026-12-30"
+    },
+    "rondo3-charge": {
+      "titre": "Charger le RONDO 3",
+      "url": "https://medel.com/support/product-support/audio-processors/rondo3/handling-and-basics/rondo3_handling_charging",
+      "releve": "2026-12-30"
+    }
+  }
+}

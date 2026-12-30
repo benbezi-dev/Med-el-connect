@@ -1,0 +1,77 @@
+{
+  "description": "Sources des écrans de l’arbre. Un écran absent de cette liste n’a pas encore été rapproché d’une source MED-EL.",
+  "valeurs": {
+    "q_son_shutoff_1": {
+      "statut": "confirme",
+      "sources": [
+        "manuel-sonnet"
+      ]
+    },
+    "diag_son_shutoff_antenne": {
+      "statut": "confirme",
+      "sources": [
+        "manuel-sonnet"
+      ]
+    },
+    "q_son_shutoff_2": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet3-depannage"
+      ],
+      "note": "Ordre de dépannage du SONNET 3, étendu aux SONNET et SONNET 2."
+    },
+    "diag_son_shutoff_alim": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet3-depannage"
+      ],
+      "note": "Ordre de dépannage du SONNET 3, étendu aux SONNET et SONNET 2."
+    },
+    "diag_son_crackle_first_steps": {
+      "statut": "deduit",
+      "sources": [
+        "sonnet2-couvre-micro",
+        "sonnet-faq"
+      ],
+      "note": "Le changement tous les 3 mois et le séchage sont confirmés ; leur effet sur les grésillements est déduit."
+    },
+    "diag_crack_magnet": {
+      "statut": "deduit",
+      "sources": [
+        "comparatif"
+      ],
+      "note": "IP68 confirmé ; perte d’étanchéité d’un boîtier fissuré déduite."
+    },
+    "q_as_2": {
+      "statut": "deduit",
+      "sources": [
+        "audiostream-montage",
+        "audiostream-faq"
+      ],
+      "note": "Alimentation par le processeur déduite du montage et de la FAQ."
+    },
+    "diag_as_battery": {
+      "statut": "deduit",
+      "sources": [
+        "audiostream-montage",
+        "audiostream-faq"
+      ],
+      "note": "Alimentation par le processeur déduite du montage et de la FAQ."
+    },
+    "q_as_3": {
+      "statut": "deduit",
+      "sources": [
+        "audiostream"
+      ],
+      "note": "Bluetooth confirmé ; effet de la distance déduit."
+    },
+    "diag_as_distance": {
+      "statut": "deduit",
+      "sources": [
+        "audiostream",
+        "audiostream-faq"
+      ],
+      "note": "Bluetooth confirmé ; effet de la distance déduit."
+    }
+  }
+}
