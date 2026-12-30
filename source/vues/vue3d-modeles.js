@@ -73,7 +73,7 @@
   objet3d(node){
     const n=node||this.node();
     if(n && n.objet3d && this.OBJETS3D[n.objet3d]) return {cle:n.objet3d, ...this.OBJETS3D[n.objet3d]};
-    const a=this.appareil(); return a ? {cle:this.state.appareil, nom:a.nom, img:a.img, reperes:a.reperes} : null;
+    const a=this.appareil(); return a ? {cle:this.state.appareil, nom:a.nom, img:a.img, reperes:a.reperes, legendePhoto:a.legendePhoto} : null;
   }
   // Les écrans de diagnostic surlignent une pièce : seule la vue maison sait le faire.
   urlGlb(node){ const n=node||this.node(), o=this.objet3d(n);

@@ -46,8 +46,8 @@ for (const [k, s] of Object.entries(diag)) { if (['confirme', 'deduit', 'a-corri
 for (const k of Object.keys(v('gestes-telephone'))) etapesGestes(v('gestes-telephone'), k).forEach((e, i) => { const n = k + ' étape ' + (i + 1);
   cites.push([n, e.sources]); if (e.geste !== 'nombre' && !GESTES[e.geste]) faute(n + ' : geste inconnu ' + e.geste); if (e.statut !== 'confirme' && !e.note) faute(n + ' : déduction sans explication'); });
 for (const [k, l] of cites) if (!l?.length || l.some((s) => !sources[s])) faute('source inconnue ou manquante : ' + k);
-// Images et modèles
-const images = new Set(readdirSync(R + 'source/images').map((f) => f.replace(/\.\w+$/, '')));
+// Images et modèles (« sonnet2-dessin » : tracé par source/vues/images.js)
+const images = new Set(['sonnet2-dessin', ...readdirSync(R + 'source/images').map((f) => f.replace(/\.\w+$/, ''))]);
 for (const [k, a] of Object.entries(v('appareils'))) for (const c of ['img', 'vign', 'imgFlux']) if (a[c] && !images.has(a[c])) faute(k + ' : image absente ' + a[c]);
 for (const a of v('accessoires')) if (!existsSync(R + 'modeles/' + a.k + '.glb')) faute('modèle 3D absent : ' + a.k);
 // Dépôt public : pas d'adresse nominative

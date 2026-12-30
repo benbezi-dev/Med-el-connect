@@ -42,7 +42,7 @@
       E('h1',{style:{fontFamily:'var(--title-font)',fontWeight:'var(--h1-weight)',fontSize:'calc(var(--h1) - 6px)',lineHeight:1.05,margin:'0 0 10px'}},'Où est le ',E('em',{style:{fontStyle:'italic',color:'var(--accent)'}},'problème'),' ?'),
       E('p',{style:{color:'var(--ink-soft)',fontSize:'15.5px',margin:'0 0 16px',lineHeight:1.5}},'Montrez-nous la pièce : on vous guide ensuite pas à pas.'),
       E('div',{style:{position:'relative',background:'#fff',border:'1px solid var(--line)',borderRadius:'var(--radius)',boxShadow:'var(--shadow)',padding:'10px',marginBottom:'14px'}},
-        E('div',{style:{position:'relative'}}, E('img',{src:this.image(a.img), alt:'Photo du '+a.nom, style:{width:'100%',display:'block'}}), ...bulles),
+        E('div',{style:{position:'relative'}}, E('img',{src:this.image(a.img), alt:a.nom, style:{width:'100%',display:'block'}}), ...bulles),
         // Pièces absentes de la photo (dessous, intérieur, accessoires) : touchables ici.
         (()=>{ const hors=Object.keys(carte.pannes).map(Number).filter(n=>!points[n] && pannesDe(n).length);
           return hors.length ? E('div',{style:{display:'flex',flexWrap:'wrap',gap:'7px',marginTop:'10px'}},
