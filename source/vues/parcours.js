@@ -127,6 +127,7 @@
         const ok=a.connecte, L=[]; let n=0;
         if(ok.includes('audiolink')) L.push({img:'audiolink',to:'audiolink',n:String(++n),title:'AudioLink',sub:'Boîtier de streaming audio'});
         if(ok.includes('audiolinkxt')) L.push({img:'audiolinkxt',to:'audiolinkxt',n:String(++n),title:'AudioLink XT',sub:'Boîtier de streaming'+(st.appareil==='s3'?'':' · avec AudioStream')});
+        if(st.appareil==='s3') L.push({img:'audiolinkxt',to:'tele_s3',n:String(++n),title:'Écouter la télévision',sub:'Avec l’AudioLink XT et sa station'});
         if(ok.includes('finetuner')) L.push({img:'finetuner',to:'finetuner',n:String(++n),title:'FineTuner Echo',sub:'Télécommande'});
         if(ok.includes('audiokey')) L.push({to:'opt2',icon:'phone',title:'Application AudioKey',sub:'Réglages depuis votre smartphone'});
         if(ok.includes('proc')) L.push({to: a.fam==='Sonnet' ? (st.appareil==='s3'?'sonnet3':'sonnet12') : 'rondo3',
@@ -208,6 +209,11 @@
           pro:'AudioKey → '+K('Options de connectivité')+' → AudioLink XT → '+K('Configurer')+' ; mode configuration : volume + et bouton principal 2 s. Réglages : bip, arrêt du streaming après X minutes de silence.'}
       ]; },
       done:{h:'Connexion réussie',p:'Votre AudioLink XT est appairé à votre processeur.'}},
+    tele_s3:{type:'steps',crumb:'Télévision',objet3d:'audiolinkxt',trail:'Télévision',title:'Sonnet 3 · Télévision',
+      notice:(st)=>avecNotePro(st,'Il faut l’<b>AudioLink XT</b> et sa <b>station d’accueil</b>.'),
+      steps:(st)=>gestes('sonnet3-tv',st,{ 'xt-allumer':{video:V('WuKWgdfxL6s','Voir la vidéo : allumer l’AudioLink XT')}, 'xt-appairer':{video:V('HZbbUCjaXb8','Voir la vidéo : appairer l’AudioLink XT')},
+        'tv-allumer':{video:V('S_cHutMOkOc','Voir la vidéo : regarder la télévision')} }),
+      done:{h:'La télévision est reliée',p:'La prochaine fois, posez l’AudioLink XT allumé dans sa station et allumez la télévision.'}},
     finetuner:{type:'steps',crumb:'FineTuner Echo',objet3d:'finetuner',trail:'FineTuner',title:'FineTuner Echo',
       steps:[
         {scene:'remote',h:'Réinitialiser la télécommande',p:'Maintenez ensemble <b>Volume +</b>, <b>Volume −</b> et la <b>demi-lune</b> de la colonne gauche. Une lumière verte doit s’allumer puis s’éteindre seule.'},

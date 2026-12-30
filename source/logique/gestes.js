@@ -1,8 +1,9 @@
 /**
  * Un geste à montrer. Coordonnées dans la scène dessinée (320 × 360).
  * @typedef {{type:'glisser'|'maintenir'|'toucher', de:number[], vers?:number[], zone:number[],
- *   avant:Record<string,number>, apres:Record<string,number>, suit?:string}} Geste
+ *   avant:Record<string,number>, apres:Record<string,number>, suit?:string, duo?:number}} Geste
  * de, vers : départ et arrivée du doigt. zone : x, y, largeur, hauteur à toucher.
+ * duo : appuyer avec deux doigts, à cette distance de part et d'autre de de.
  * avant, apres : état du dessin. suit : la valeur qui accompagne le doigt pendant le geste.
  */
 
@@ -28,6 +29,13 @@ export const GESTES = {
   audiostream: { type: 'glisser', de: [122, 325], vers: [122, 225], zone: [60, 235, 124, 125], avant: { couv: 2.6, tel: 1 }, apres: { tel: 1, led: 1 }, suit: 'couv' },
   cache: { type: 'glisser', de: [172, 226], vers: [146, 262], zone: [100, 175, 120, 100], avant: {}, apres: { cap: 1 }, suit: 'cap' },
   adaptateur: { type: 'glisser', de: [100, 325], vers: [100, 262], zone: [45, 245, 110, 115], avant: { cap: 1, bas: 1, tel: 1 }, apres: { cap: 1, tel: 1, branche: 1 }, suit: 'bas' },
+  // Télévision et AudioLink XT : dessinés dans source/vues/gestes-audiolink.js.
+  'tv-cable': { type: 'glisser', de: [224, 250], vers: [224, 168], zone: [160, 196, 128, 110], avant: {}, apres: { branche: 1 }, suit: 'branche' },
+  'xt-allumer': { type: 'maintenir', de: [160, 76], zone: [102, 44, 116, 66], avant: {}, apres: { etat: 1 } },
+  'xt-appairer': { type: 'maintenir', de: [160, 148], zone: [98, 114, 124, 68], duo: 31, avant: { etat: 1 }, apres: { etat: 1, cligne: 1 } },
+  'xt-sonnet': { type: 'glisser', de: [122, 300], vers: [122, 262], zone: [67, 200, 110, 160], avant: { couv: 1, etat: 1, cligne: 1 }, apres: { etat: 1, trouve: 1, led: 1 }, suit: 'couv' },
+  'xt-station': { type: 'glisser', de: [160, 128], vers: [160, 232], zone: [105, 16, 110, 230], avant: { etat: 1 }, apres: { etat: 1, pose: 1 }, suit: 'pose' },
+  'tv-allumer': { type: 'toucher', de: [167, 248], zone: [138, 220, 58, 56], avant: {}, apres: { tv: 1 } },
   // Écrans enchaînés : dessinés dans source/vues/gestes-ecrans.js.
   'ios-reglages': page(234, 275, 58, 68),
   'ios-defiler': { type: 'glisser', de: [160, 310], vers: [160, 160], zone: [48, 100, 224, 260], avant: {}, apres: { defile: 1 }, suit: 'defile' },

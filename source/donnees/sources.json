@@ -280,6 +280,26 @@
       "titre": "Pratique du SAV MED-EL France",
       "url": "",
       "releve": "2026-12-30"
+    },
+    "xt-television": {
+      "titre": "Regarder la télévision avec l’AudioLink XT",
+      "url": "https://www.medel.com/support/product-support/accessories/audiolink-xt/audiolink-xt_watchingtv",
+      "releve": "2026-12-30"
+    },
+    "xt-appairage": {
+      "titre": "Appairer l’AudioLink XT",
+      "url": "https://www.medel.com/support/product-support/accessories/audiolink-xt/audiolink-xt_pairingwithaudioprocessor",
+      "releve": "2026-12-30"
+    },
+    "xt-marche": {
+      "titre": "Allumer et éteindre l’AudioLink XT",
+      "url": "https://www.medel.com/support/product-support/accessories/audiolink-xt/audiolink-xt_switchonoff",
+      "releve": "2026-12-30"
+    },
+    "xt-depannage": {
+      "titre": "Dépannage de l’AudioLink XT",
+      "url": "https://www.medel.com/support/product-support/accessories/audiolink-xt/audiolink-xt_troubleshooting",
+      "releve": "2026-12-30"
     }
   }
 }
