@@ -463,20 +463,21 @@
   "type": "choice",
   "eyebrow": "AudioStream",
   "device": "rondo3",
-  "question": "L'AudioStream est-il appairé au processeur (procédure d'appairage faite) ?",
+  "question": "L'adaptateur AudioStream a-t-il déjà été connecté à ce téléphone ?",
   "highlights": [
    "antenna_zone"
   ],
   "options": [
    {
-    "label": "Oui, déjà appairé auparavant",
+    "label": "Oui, il a déjà fonctionné",
     "next": "q_as_2"
    },
    {
-    "label": "Non / je ne sais pas",
+    "label": "Non, ou je ne sais pas",
     "next": "diag_as_pairing"
    }
-  ]
+  ],
+  "sub": "Sur le Rondo 3, l'AudioStream se branche avec un petit adaptateur. C'est le téléphone qui se connecte à lui."
  },
  "q_as_2": {
   "id": "q_as_2",
@@ -516,43 +517,45 @@
  "q_ak_1": {
   "id": "q_ak_1",
   "type": "choice",
-  "eyebrow": "AudioKey 2",
+  "eyebrow": "AudioKey 3",
   "device": "rondo3",
-  "question": "Le Bluetooth de votre smartphone est-il activé ?",
+  "question": "Le Bluetooth et la localisation du téléphone sont-ils activés ?",
   "options": [
    {
-    "label": "Oui",
+    "label": "Oui, les deux",
     "next": "q_ak_2"
    },
    {
-    "label": "Non / pas sûr",
+    "label": "Non, ou je ne sais pas",
     "next": "diag_ak_bluetooth"
    }
-  ]
+  ],
+  "sub": "AudioKey 3 a besoin des deux pour trouver le processeur."
  },
  "q_ak_2": {
   "id": "q_ak_2",
   "type": "choice",
-  "eyebrow": "AudioKey 2",
+  "eyebrow": "AudioKey 3",
   "device": "rondo3",
-  "question": "L'application AudioKey 2 est-elle à jour ?",
+  "question": "Avez-vous la dernière version d'AudioKey 3 ?",
   "options": [
    {
-    "label": "Oui, dernière version",
+    "label": "Oui, AudioKey 3 à jour",
     "next": "q_ak_3"
    },
    {
-    "label": "Non / je ne sais pas",
+    "label": "Non, ou je ne sais pas",
     "next": "diag_ak_update"
    }
-  ]
+  ],
+  "sub": "Regardez bien le chiffre 3 : AudioKey 2 est une autre application, plus ancienne."
  },
  "q_ak_3": {
   "id": "q_ak_3",
   "type": "choice",
-  "eyebrow": "AudioKey 2",
+  "eyebrow": "AudioKey 3",
   "device": "rondo3",
-  "question": "Avez-vous redémarré le processeur ET le téléphone ?",
+  "question": "Avez-vous redémarré le Rondo 3 et le téléphone ?",
   "options": [
    {
     "label": "Oui, les deux",
@@ -1418,15 +1421,15 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Appairage AudioStream à effectuer",
-  "summary": "L'AudioStream doit être appairé au processeur avant première utilisation ou après réinitialisation.",
+  "title": "Connecter l'adaptateur au téléphone",
+  "summary": "L'adaptateur AudioStream doit être connecté une première fois à votre téléphone.",
   "highlights": [
    "antenna_zone"
   ],
   "actions": [
-   "Consultez le guide d'appairage AudioStream (livré avec l'appareil ou disponible sur medel.com)",
-   "Étapes générales : tenir l'AudioStream proche du processeur allumé, suivre la procédure de pairing",
-   "En cas de difficulté, votre audioprothésiste peut effectuer l'appairage lors d'une consultation"
+   "Branchez l'adaptateur sur le Rondo 3 allumé : il reste visible 3 minutes",
+   "Ouvrez l'aide à la connectivité du Rondo 3 et suivez le guide animé, geste par geste",
+   "Trop long ? Débranchez l'adaptateur, rebranchez-le et recommencez"
   ]
  },
  "diag_as_battery": {
@@ -1460,16 +1463,16 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "rondo3",
-  "title": "Réappairage ou réinitialisation nécessaire",
-  "summary": "Si l'appairage existe et les conditions sont bonnes mais l'audio ne passe pas, un reset de la liaison peut débloquer la situation.",
+  "title": "Relancer la connexion",
+  "summary": "Tout semble en place, mais le son ne passe pas. L'adaptateur est peut-être connecté à un autre téléphone.",
   "highlights": [
    "antenna_zone"
   ],
   "actions": [
-   "Éteignez et rallumez l'AudioStream",
-   "Éteignez et rallumez le processeur",
-   "Relancez la procédure d'appairage complète",
-   "Si le problème persiste, contactez votre centre pour vérification firmware"
+   "Débranchez l'adaptateur du Rondo 3, rebranchez-le et gardez-le tout près du téléphone",
+   "Coupez le Bluetooth des autres téléphones et tablettes autour de vous",
+   "L'adaptateur est connecté mais toujours sans son ? Dans AudioKey 3 : Options de connectivité, AudioStream, Réinitialiser, puis choisissez le côté",
+   "Après une réinitialisation, refaites la connexion avec le guide animé"
   ]
  },
  "diag_ak_bluetooth": {
@@ -1477,12 +1480,12 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Activer le Bluetooth du smartphone",
-  "summary": "L'application AudioKey 2 requiert le Bluetooth pour détecter et contrôler le processeur.",
+  "title": "Activer le Bluetooth et la localisation",
+  "summary": "AudioKey 3 a besoin du Bluetooth et de la localisation pour trouver le processeur.",
   "actions": [
-   "Activez le Bluetooth dans les réglages de votre téléphone",
-   "Vérifiez que les autorisations Bluetooth sont accordées à AudioKey 2",
-   "Rouvrez AudioKey 2 après activation"
+   "Activez le Bluetooth dans les réglages du téléphone",
+   "Activez la localisation et autorisez-la pour AudioKey 3",
+   "Rouvrez AudioKey 3, avec le Rondo 3 allumé et tout près"
   ]
  },
  "diag_ak_update": {
@@ -1490,12 +1493,12 @@
   "type": "diagnosis",
   "severity": "info",
   "device": "rondo3",
-  "title": "Mettre à jour AudioKey 2",
-  "summary": "Une version obsolète de l'app peut perdre la compatibilité avec les nouvelles mises à jour firmware du processeur.",
+  "title": "Installer ou mettre à jour AudioKey 3",
+  "summary": "MED-EL demande d'utiliser la version la plus récente de l'application.",
   "actions": [
-   "Ouvrez l'App Store (iOS) ou Google Play (Android)",
-   "Recherchez AudioKey 2 et installez la mise à jour disponible",
-   "Redémarrez l'app et le processeur après mise à jour"
+   "Ouvrez l'App Store (iPhone) ou Google Play (Android)",
+   "Cherchez AudioKey 3, puis touchez Installer ou Mettre à jour",
+   "Ouvrez l'application et connectez-vous avec votre compte myMED-EL"
   ]
  },
  "diag_ak_restart": {
@@ -1504,11 +1507,12 @@
   "severity": "info",
   "device": "rondo3",
   "title": "Redémarrer les deux appareils",
-  "summary": "Les bugs de connexion Bluetooth se résolvent souvent avec un redémarrage complet du téléphone ET du processeur.",
+  "summary": "Redémarrer le téléphone et le processeur peut suffire à rétablir la connexion.",
   "actions": [
-   "Éteignez le processeur (maintenir le bouton jusqu'à LED rouge)",
-   "Éteignez et rallumez votre téléphone",
-   "Rallumez le processeur, attendez 30 secondes, ouvrez AudioKey 2"
+   "Appuyez au centre du Rondo 3 jusqu'à ce qu'il s'éteigne",
+   "Éteignez puis rallumez votre téléphone",
+   "Rallumez le Rondo 3 : appuyez environ 2 secondes au centre",
+   "Ouvrez AudioKey 3, avec le Rondo 3 tout près"
   ]
  },
  "diag_ak_repair": {
@@ -1516,12 +1520,12 @@
   "type": "diagnosis",
   "severity": "warning",
   "device": "rondo3",
-  "title": "Réappairage Bluetooth nécessaire",
-  "summary": "Si le redémarrage n'a pas résolu le problème, le Bluetooth doit être réappairé depuis zéro.",
+  "title": "Refaire la connexion dans AudioKey 3",
+  "summary": "Le Rondo 3 se connecte directement à AudioKey 3, sans boîtier. Il faut parfois l'ajouter de nouveau.",
   "actions": [
-   "Dans les réglages Bluetooth du téléphone, supprimez le processeur de la liste",
-   "Dans AudioKey 2, supprimez aussi le couplage existant",
-   "Refaites la procédure d'appairage complète depuis l'app"
+   "Dans AudioKey 3, ouvrez le Profil d'utilisateur et touchez Ajouter un audio processeur",
+   "Choisissez la connexion Directe, puis suivez les instructions",
+   "Toujours introuvable ? Votre régleur doit parfois autoriser AudioKey 3 sur le processeur : contactez votre centre"
   ]
  },
  "diag_maestro_max": {

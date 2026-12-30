@@ -1291,7 +1291,7 @@
           "terrain-sav"
         ],
         "statut": "terrain",
-        "note": "MED-EL écrit seulement « près de l'AudioLink XT ». Poser l'antenne dessus : pratique de l'auteur, SAV. Place exacte déduite de celle donnée pour le RONDO 3."
+        "note": "MED-EL écrit seulement « près de l'AudioLink XT ». Poser l'antenne dessus : pratique de l'auteur, SAV. Place confirmée le 2026-12-30."
       },
       {
         "geste": "mixte-allumer-s3",
@@ -1364,7 +1364,7 @@
           "terrain-sav"
         ],
         "statut": "deduit",
-        "note": "Bouton au centre : confirmé pour allumer (2 s). Durée pour éteindre non trouvée."
+        "note": "Bouton au centre : MED-EL pour allumer (2 s), l'auteur (SAV) pour éteindre. Durée pour éteindre non trouvée."
       },
       {
         "reprend": "sonnet3-tv/xt-allumer"
@@ -1389,7 +1389,7 @@
           "terrain-sav"
         ],
         "statut": "terrain",
-        "note": "MED-EL écrit seulement « près de l'AudioLink XT ». Poser l'antenne dessus : pratique de l'auteur, SAV. Place exacte déduite de celle donnée pour le RONDO 3."
+        "note": "MED-EL écrit seulement « près de l'AudioLink XT ». Poser l'antenne dessus : pratique de l'auteur, SAV. Place confirmée le 2026-12-30."
       },
       {
         "geste": "mixte-allumer-s3",
