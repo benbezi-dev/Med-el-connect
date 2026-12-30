@@ -1,7 +1,7 @@
   // ---------- bloc de contact (fin de l'auto-diagnostic) ----------
-  // Trois canaux au choix, une oreille à toucher, un message rempli en direct.
-  // Rien n'est envoyé d'ici : on ouvre l'application mail, SMS ou téléphone.
-  CANAUX = [['mail','Mail'],['sms','SMS'],['appel','Appel']];
+  // Quatre canaux au choix, une oreille à toucher, un message rempli en direct.
+  // Rien n'est envoyé d'ici : on ouvre l'application mail, SMS, WhatsApp ou téléphone.
+  CANAUX = [['mail','Mail'],['sms','SMS'],['visio','Visio'],['appel','Appel']];
   majContact(p){ try{ navigator.vibrate&&navigator.vibrate(12); }catch(_){}
     this.setState(s=>({contact:{canal:'mail',oreilles:[],...(s.contact||{}),fait:'',...p,sur:this.curKey()}})); }
   toucherOreille(c){ const o=(this.state.contact||{}).oreilles||[];
@@ -12,12 +12,15 @@
   messageContact(){
     const a=this.appareil(), o=this.texteOreilles(), diag=this.resumeDiagnostic();
     return ['Bonjour,','','Mon '+(a?a.nom:'processeur')+' est en panne'+(o?' (oreille'+(o==='les deux'?'s : ':' ')+o+')':'')+'.',
+      ...((this.state.contact||{}).canal==='visio'?['','Pouvons-nous faire une visio pour que je vous montre la panne ?']:[]),
       '','Auto-diagnostic :',...diag,'','Mon nom : '].join('\n');
   }
   ouvrirContact(canal){
     const C=this.CONTACT, a=this.appareil(), t=encodeURIComponent(this.messageContact());
     this.majContact({fait:canal});
     if(canal==='mail') window.location.href='mailto:'+C.email+'?subject='+encodeURIComponent('Demande d’aide — '+(a?a.nom:'MED-EL'))+'&body='+t;
+    // Un lien WhatsApp ouvre une discussion : il ne peut pas lancer l'appel vidéo lui-même.
+    else if(canal==='visio') window.location.href='https://wa.me/'+C.mobile.replace(/\D/g,'')+'?text='+t;
     else window.location.href='sms:'+C.mobile+(/iphone|ipad|mac/i.test(navigator.userAgent)?'&':'?')+'body='+t;
   }
   copierContact=()=>{ const ok=()=>this.majContact({fait:'copie'}), ko=()=>this.majContact({fait:'copie-ko'});
@@ -26,10 +29,11 @@
   iconeCanal(c,actif){
     const E=React.createElement, t={fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'};
     const an=x=>actif?{animation:x,transformBox:'fill-box',transformOrigin:'center'}:{};
-    return E('svg',{viewBox:'0 0 40 40',width:44,height:44,'aria-hidden':true,...t},
+    return E('svg',{viewBox:'0 0 40 40',width:38,height:38,style:{flex:'none'},'aria-hidden':true,...t},
       c==='mail' ? [E('rect',{key:1,x:5,y:11,width:30,height:21,rx:4}), E('path',{key:2,d:'m6 14 14 10 14-10',style:an('melRabat .7s ease')})]
       : c==='sms' ? [E('path',{key:1,d:'M34 19a13 11 0 0 1-19 9.800L7 31l2.5-6A13 11 0 1 1 34 19z'}),
           ...[15,21,27].map((x,i)=>E('circle',{key:'p'+i,cx:x,cy:19,r:1.6,fill:'currentColor',stroke:'none',style:an('melPoint .6s '+i*.14+'s ease 2')}))]
+      : c==='visio' ? [E('rect',{key:1,x:4,y:11,width:22,height:18,rx:5}), E('path',{key:2,d:'m26 18 9-5v14l-9-5z',style:an('melPoint .6s ease 2')})]
       : E('g',{style:an('melSonne .8s ease')}, E('path',{d:'M33 27.500v3.700a3 3 0 0 1-3.3 3A25 25 0 0 1 6 10.3 3 3 0 0 1 9 7h3.800a3 3 0 0 1 3 2.500c.2 1.4.6 2.7 1 3.900a3 3 0 0 1-.7 3.100l-1.5 1.500a20 20 0 0 0 7.5 7.500l1.5-1.500a3 3 0 0 1 3.1-.7c1.2.4 2.5.8 3.9 1a3 3 0 0 1 2.4 3.200z'})));
   }
 
@@ -67,18 +71,17 @@
     const boutonOreille=(c,l)=>{ const on=k.oreilles.includes(c); return E('button',{key:c,type:'button','aria-pressed':on,onClick:()=>this.toucherOreille(c),
       style:{flex:1,minHeight:'52px',fontFamily:'inherit',fontSize:'16.5px',fontWeight:800,borderRadius:'14px',cursor:'pointer',border:'2px solid '+(on?'var(--accent)':'var(--ink)'),background:on?'var(--accent)':'#fff',color:on?'#fff':'var(--ink)'}},(on?'✓ ':'')+l); };
     const sav=Logique.etatStandard(C.plages);
-    const faits={mail:'Votre application mail s’ouvre. Relisez le message, puis touchez Envoyer.',sms:'Votre application SMS s’ouvre. Relisez le message, puis touchez Envoyer.',
+    const faits={mail:'Votre application mail s’ouvre. Relisez le message, puis touchez Envoyer.',visio:'WhatsApp s’ouvre. Envoyez le message, puis attendez notre réponse dans la discussion.',sms:'Votre application SMS s’ouvre. Relisez le message, puis touchez Envoyer.',
       copie:'Message copié. Collez-le où vous voulez.','copie-ko':'La copie n’a pas marché sur cet appareil.'};
-    const numero=(num,aff,nom,fort)=>E('a',{key:num,href:'tel:'+num,style:{...gros,display:'flex',alignItems:'center',justifyContent:'space-between',gap:'10px',padding:'12px 14px',textDecoration:'none',
-      ...(fort?{}:{background:'var(--ink)',boxShadow:'0 5px 0 #000'})}},E('span',{style:{fontSize:'15px',fontWeight:700}},nom),E('span',{style:{fontSize:'19px',whiteSpace:'nowrap'}},aff));
+    const numero=(num,aff,nom)=>E('a',{key:num,href:'tel:'+num,style:{...gros,display:'flex',alignItems:'center',justifyContent:'space-between',gap:'10px',padding:'12px 14px',textDecoration:'none'}},E('span',{style:{fontSize:'15px',fontWeight:700}},nom),E('span',{style:{fontSize:'19px',whiteSpace:'nowrap'}},aff));
     return E('section',{'aria-label':'Contacter le SAV',style:{background:'var(--card-bg)',borderRadius:'24px',overflow:'hidden',border:'1px solid var(--line)',boxShadow:'var(--shadow)',margin:'10px 0 6px'}},
       E('div',{style:{padding:'22px 18px 18px'}},
         E('h2',{style:{fontFamily:'var(--title-font)',fontWeight:'var(--h1-weight)',fontSize:'32px',lineHeight:1.05,margin:'0 0 7px'}},'Toujours en panne ?'),
         E('p',{style:{margin:'0 0 16px',fontSize:'16px',lineHeight:1.5,color:'var(--ink-soft)'}},'On prend le relais. Comment préférez-vous nous joindre ?'),
-        E('div',{role:'group','aria-label':'Moyen de contact',style:{display:'flex',gap:'9px'}}, this.CANAUX.map(([c,l])=>{ const on=k.canal===c;
-          return E('button',{key:c,type:'button','aria-pressed':on,onClick:()=>this.majContact({canal:c}),style:{flex:1,minWidth:0,display:'flex',flexDirection:'column',alignItems:'center',gap:'4px',padding:'13px 4px 11px',
+        E('div',{role:'group','aria-label':'Moyen de contact',style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'10px'}}, this.CANAUX.map(([c,l])=>{ const on=k.canal===c;
+          return E('button',{key:c,type:'button','aria-pressed':on,onClick:()=>this.majContact({canal:c}),style:{minWidth:0,minHeight:'70px',display:'flex',alignItems:'center',justifyContent:'flex-start',gap:'9px',padding:'10px 12px',textAlign:'left',
             fontFamily:'inherit',fontSize:'17px',fontWeight:800,borderRadius:'18px',cursor:'pointer',transition:'transform .18s, background .18s',transform:on?'translateY(-3px)':'none',
-            border:'2px solid '+(on?'var(--accent)':'var(--line)'),background:on?'var(--accent)':'var(--card-bg)',color:on?'#fff':'var(--ink)'}},this.iconeCanal(c,on),l); }))),
+            border:'2px solid '+(on?'var(--accent)':'var(--line)'),background:on?'var(--accent)':'var(--card-bg)',color:on?'#fff':'var(--ink)'}},this.iconeCanal(c,on),E('span',{style:{lineHeight:1.15}},l,c==='visio'?E('span',{style:{display:'block',fontSize:'13px',fontWeight:700}},'WhatsApp'):null)); }))),
       E('div',{style:{background:'var(--accent-soft)',padding:'16px 18px 18px'}},
         E('p',{style:{margin:'0 0 4px',textAlign:'center',fontSize:'17px',fontWeight:800}},'Quelle oreille est en panne ?'),
         E('p',{style:{margin:'0 0 8px',textAlign:'center',fontSize:'14px',color:'var(--ink-soft)'}},'Touchez-la sur le dessin, vu de dos.'),
@@ -90,9 +93,12 @@
         E('div',{key:k.canal,style:{marginTop:'14px',display:'flex',flexDirection:'column',gap:'14px',animation:'melPose .3s ease'}},
           k.canal==='appel' ? [
             E('div',{key:'h',style:{display:'flex',alignItems:'center',gap:'10px',fontSize:'15.5px',fontWeight:700}},E('span',{style:{width:'13px',height:'13px',borderRadius:'50%',flex:'none',background:sav.ouvert?'var(--ok)':'#C77800'}}),'Standard : '+sav.texte),
-            numero(C.tel,C.telAffiche,'Standard',true), numero(C.mobile,C.mobileAffiche,'Mobile',false),
-            E('p',{key:'n',style:{margin:0,fontSize:'14px',lineHeight:1.5,color:'var(--ink-soft)'}},'Horaires habituels du standard : '+C.horaires+'. Le téléphone n’est pas pratique ? Choisissez Mail ou SMS.')]
-          : [E('button',{key:'b',type:'button',style:gros,onClick:()=>this.ouvrirContact(k.canal)},k.canal==='mail'?'Ouvrir mon mail':'Ouvrir mon SMS'),
+            numero(C.tel,C.telAffiche,'Standard'),
+            E('p',{key:'n',style:{margin:0,fontSize:'14px',lineHeight:1.5,color:'var(--ink-soft)'}},'Horaires habituels du standard : '+C.horaires+'. Le téléphone n’est pas pratique ? Choisissez Mail, SMS ou Visio.')]
+          : [k.canal==='visio' ? E('ol',{key:'v',style:{margin:0,padding:0,listStyle:'none',display:'flex',flexDirection:'column',gap:'9px'}},
+              ['Envoyez le message déjà écrit.','Convenez d’un moment avec nous dans la discussion.','Pour l’appel vidéo, touchez la caméra en haut de WhatsApp.'].map((x,i)=>
+                E('li',{key:i,style:{display:'flex',gap:'11px',alignItems:'center',fontSize:'15.5px',lineHeight:1.4}},E('span',{style:{flex:'none',width:'30px',height:'30px',borderRadius:'50%',background:'var(--ink)',color:'#fff',fontWeight:800,display:'flex',alignItems:'center',justifyContent:'center'}},i+1),x))) : null,
+            E('button',{key:'b',type:'button',style:gros,onClick:()=>this.ouvrirContact(k.canal)},{mail:'Ouvrir mon mail',sms:'Ouvrir mon SMS',visio:'Ouvrir WhatsApp'}[k.canal]),
             E('p',{key:'d',style:{margin:0,textAlign:'center',fontSize:'14.5px',color:'var(--ink-soft)',overflowWrap:'anywhere'}},'Pour '+(k.canal==='mail'?C.email:C.mobileAffiche)+'. Rien ne part sans vous.')]),
         E('div',{role:'status'}, k.sur===this.curKey()&&faits[k.fait] ? E('p',{key:k.fait,style:{margin:'12px 0 0',padding:'12px 14px',borderRadius:'13px',background:'var(--ok-soft)',color:'#0B6135',fontSize:'15px',fontWeight:700,lineHeight:1.45,animation:'melPose .35s ease'}},faits[k.fait]) : null),
         k.canal==='appel' ? null : E('div',{style:{display:'flex',flexWrap:'wrap',justifyContent:'center',columnGap:'14px',marginTop:'6px'}},

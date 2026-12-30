@@ -19,6 +19,7 @@
       crumb: node.crumb || 'Assistant de connectivité',
       showBack, onBack:this.back, showHome: key!=='home', onHome:this.home,
       showTrail, trail,
+      aReprise: this.modeReprise()!==null, repriseEl: this.repriseEl(),
       headRight: node.platform ? s.platform : '',
       isMenu:node.type==='menu', isCarte:node.type==='carte', isSteps:node.type==='steps', isForm:node.type==='form', isBilan:node.type==='bilan',
       isDone:false,

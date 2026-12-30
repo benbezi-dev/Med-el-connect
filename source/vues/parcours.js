@@ -333,6 +333,6 @@
     // Arbre d'auto-diagnostic : source/donnees/arbre-diagnostic.json, converti à la construction.
     //@arbre
 
-    help:{type:'form',crumb:'Demande d’aide',trail:'Aide',title:'Demander l’aide d’un <em style="font-style:italic;color:var(--accent)">technicien</em>',lede:'Remplissez ce formulaire : il prépare un mail ou un SMS pour le SAV de MED-EL France, que vous pourrez relire avant l’envoi. Rien n’est enregistré dans cette application.'}
+    help:{type:'form',crumb:'Demande d’aide',trail:'Aide',title:'Demander l’aide d’un <em style="font-style:italic;color:var(--accent)">technicien</em>',lede:'Remplissez ce formulaire : il prépare un mail ou un SMS pour le SAV de MED-EL France, que vous pourrez relire avant l’envoi. Vos coordonnées ne sont pas enregistrées.'}
     };
   })();

@@ -1,6 +1,6 @@
   menuVM(node){
     const t=this.theme();
-    const cardBase = { position:'relative', background:'var(--card-bg)', border:'1px solid var(--line)',
+    const cardBase = { position:'relative', fontFamily:'inherit', color:'var(--ink)', background:'var(--card-bg)', border:'1px solid var(--line)',
       borderRadius:'var(--radius)', padding:'20px', cursor:'pointer', display:'flex', alignItems:'center',
       gap:'16px', width:'100%', boxShadow:'var(--shadow)', transition:'transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s', overflow:'hidden' };
     const options = node.options.map(o=>{

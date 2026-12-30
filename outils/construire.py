@@ -85,6 +85,10 @@ def assembler(images):
 def main():
     images = recenser_images()
     template = assembler(images)
+    if "--verifier" in sys.argv:
+        if bundle.lire_template(bundle.lire_index()) != template:
+            raise SystemExit("index.html ne correspond plus à source/ : relancer outils/construire.py")
+        return
     index = json.loads(bundle.MANIFESTE.read_text(encoding="utf-8"))
 
     manifeste = {}

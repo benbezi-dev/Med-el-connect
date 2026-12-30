@@ -9,11 +9,12 @@
     // jamais et chaque mise à jour lève une erreur.
     const navPrec = prevState ? prevState.nav : this._navPrec;
     this._navPrec = this.state.nav;
-    if(navPrec !== this.state.nav) this.animateMain();
+    if(navPrec !== this.state.nav){ window.scrollTo(0,0); this.animateMain(); }
     prevState = prevState || this.state;
     const doneNow=this.isDoneNow();
     if(doneNow && !this._wasDone) this.fireConfetti();
     this._wasDone=doneNow;
+    this.enregistrerProgression();
   }
   animateMain(){
     const el=this._main; if(!el) return;
