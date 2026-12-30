@@ -790,13 +790,13 @@
         "geste": "tv-cable",
         "action": "Brancher les deux fiches",
         "h": "Relier la station à la télévision",
-        "p": "Branchez les fiches <b>rouge et blanche</b> de la station dans la <b>sortie audio</b> de la télévision, chacune sur sa couleur.",
-        "p2": "Pas de prises rouge et blanche ? Il faut un <b>adaptateur DAC vers RCA</b>, vendu dans le commerce.",
+        "p": "Branchez les <b>deux fiches rondes</b> de la station dans la <b>sortie audio</b> de la télévision.",
+        "p2": "Pas de prises rondes à l’arrière ? Il faut un <b>adaptateur DAC vers RCA</b>, vendu dans le commerce.",
         "sources": [
           "xt-television"
         ],
         "statut": "deduit",
-        "note": "Câble RCA et adaptateur : confirmés. Couleurs des fiches : usage courant du RCA, non écrit par MED-EL."
+        "note": "Câble RCA et adaptateur : confirmés. Couleurs des fiches : non écrites par MED-EL, donc ni dites ni dessinées. Forme ronde : usage courant du RCA."
       },
       {
         "reprend": "sonnet3-android/eteindre",
