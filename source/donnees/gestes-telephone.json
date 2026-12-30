@@ -1436,6 +1436,256 @@
         "reprend": "sonnet3-mixte-sonnet2/mixte-micro-s2",
         "geste": "mixte-micro-r3"
       }
+    ],
+    "audiokey-android": [
+      {
+        "reprend": "sonnet3-android/balayer"
+      },
+      {
+        "reprend": "sonnet3-android/maintenir"
+      },
+      {
+        "reprend": "sonnet3-android/activer"
+      },
+      {
+        "geste": "android-localisation",
+        "action": "Toucher l’interrupteur",
+        "h": "Allumer la localisation",
+        "p": "Dans les <b>Réglages</b> du téléphone, ouvrez <b>Localisation</b> et allumez l’<b>interrupteur</b>. S’il l’est déjà, ne touchez à rien.",
+        "p2": "AudioKey vous demande votre position ? Acceptez : sans elle, l’application ne fonctionne pas.",
+        "sources": [
+          "adaptateur-faq"
+        ],
+        "statut": "deduit",
+        "note": "Localisation à autoriser : confirmé. Chemin dans Android déduit."
+      },
+      {
+        "reprend": "audiostream-iphone/ak-ouvrir",
+        "h": "Ouvrir AudioKey 3",
+        "p": "Votre processeur est <b>allumé</b> et <b>tout près</b> du téléphone. Installez la dernière version d’<b>AudioKey 3</b>, puis ouvrez-la.",
+        "p2": "L’application demande votre compte <b>myMED-EL</b> et une connexion à Internet.",
+        "sources": [
+          "audiokey3",
+          "adaptateur-faq"
+        ]
+      },
+      {
+        "geste": "ak-ajouter",
+        "action": "Toucher Ajouter un audio processeur",
+        "h": "Ajouter le processeur",
+        "p": "Dans le <b>Profil d’utilisateur</b>, touchez le bouton rouge <b>Ajouter un audio processeur</b>.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "deduit",
+        "note": "Écran et boutons repris de captures d’AudioKey déjà présentes dans le dépôt. La page MED-EL confirme seulement qu’il faut associer le processeur."
+      },
+      {
+        "geste": "ak-directe",
+        "action": "Toucher Directe",
+        "h": "Choisir la connexion directe",
+        "p": "Touchez <b>Directe</b> : le téléphone se connecte au processeur <b>sans boîtier</b>.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ak-valider",
+        "action": "Toucher Suivant",
+        "h": "Suivre les instructions",
+        "p": "Touchez <b>Suivant</b>, puis suivez les instructions à l’écran. Gardez le processeur <b>tout près</b> du téléphone.",
+        "p2": "L’application ne trouve pas le processeur ? Votre régleur doit parfois autoriser AudioKey 3 : contactez votre centre.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "deduit",
+        "note": "Bouton visible sur la capture. Écrans suivants non trouvés chez MED-EL : non montrés."
+      }
+    ],
+    "audiokey-android-boitier": [
+      {
+        "reprend": "sonnet3-android/balayer"
+      },
+      {
+        "reprend": "sonnet3-android/maintenir"
+      },
+      {
+        "reprend": "sonnet3-android/activer"
+      },
+      {
+        "geste": "android-localisation",
+        "action": "Toucher l’interrupteur",
+        "h": "Allumer la localisation",
+        "p": "Dans les <b>Réglages</b> du téléphone, ouvrez <b>Localisation</b> et allumez l’<b>interrupteur</b>. S’il l’est déjà, ne touchez à rien.",
+        "p2": "AudioKey vous demande votre position ? Acceptez : sans elle, l’application ne fonctionne pas.",
+        "sources": [
+          "adaptateur-faq"
+        ],
+        "statut": "deduit",
+        "note": "Localisation à autoriser : confirmé. Chemin dans Android déduit."
+      },
+      {
+        "reprend": "audiostream-iphone/ak-ouvrir",
+        "h": "Ouvrir AudioKey 3",
+        "p": "Votre processeur est <b>allumé</b> et <b>tout près</b> du téléphone. Installez la dernière version d’<b>AudioKey 3</b>, puis ouvrez-la.",
+        "p2": "L’application demande votre compte <b>myMED-EL</b> et une connexion à Internet.",
+        "sources": [
+          "audiokey3",
+          "adaptateur-faq"
+        ]
+      },
+      {
+        "geste": "ak-ajouter",
+        "action": "Toucher Ajouter un audio processeur",
+        "h": "Ajouter le processeur",
+        "p": "Dans le <b>Profil d’utilisateur</b>, touchez le bouton rouge <b>Ajouter un audio processeur</b>.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "deduit",
+        "note": "Écran et boutons repris de captures d’AudioKey déjà présentes dans le dépôt. La page MED-EL confirme seulement qu’il faut associer le processeur."
+      },
+      {
+        "geste": "ak-boitier",
+        "action": "Toucher AudioLink",
+        "h": "Choisir l’AudioLink",
+        "p": "Touchez <b>AudioLink</b>. Ce processeur ne se connecte pas seul à l’application : il lui faut le <b>boîtier AudioLink</b>, allumé et relié au téléphone.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ak-valider",
+        "action": "Toucher Suivant",
+        "h": "Suivre les instructions",
+        "p": "Touchez <b>Suivant</b>, puis suivez les instructions à l’écran. Gardez le processeur <b>tout près</b> du téléphone.",
+        "p2": "L’application ne trouve pas le processeur ? Votre régleur doit parfois autoriser AudioKey 3 : contactez votre centre.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "deduit",
+        "note": "Bouton visible sur la capture. Écrans suivants non trouvés chez MED-EL : non montrés."
+      }
+    ],
+    "audiokey-iphone": [
+      {
+        "reprend": "sonnet3-iphone/ios-reglages"
+      },
+      {
+        "geste": "ios-position",
+        "action": "Toucher Toujours",
+        "h": "Autoriser la position",
+        "p": "Touchez <b>Applications</b>, <b>AudioKey</b>, puis <b>Position</b>. Choisissez <b>Toujours</b>.",
+        "sources": [
+          "adaptateur-faq"
+        ],
+        "statut": "deduit",
+        "note": "Localisation à autoriser : confirmé. « Toujours » vient du texte déjà présent dans l’assistant."
+      },
+      {
+        "reprend": "audiostream-iphone/ak-ouvrir",
+        "h": "Ouvrir AudioKey 3",
+        "p": "Votre processeur est <b>allumé</b> et <b>tout près</b> du téléphone. Installez la dernière version d’<b>AudioKey 3</b>, puis ouvrez-la.",
+        "p2": "L’application demande votre compte <b>myMED-EL</b> et une connexion à Internet.",
+        "sources": [
+          "audiokey3",
+          "adaptateur-faq"
+        ]
+      },
+      {
+        "geste": "ak-ajouter",
+        "action": "Toucher Ajouter un audio processeur",
+        "h": "Ajouter le processeur",
+        "p": "Dans le <b>Profil d’utilisateur</b>, touchez le bouton rouge <b>Ajouter un audio processeur</b>.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "deduit",
+        "note": "Écran et boutons repris de captures d’AudioKey déjà présentes dans le dépôt. La page MED-EL confirme seulement qu’il faut associer le processeur."
+      },
+      {
+        "geste": "ak-directe",
+        "action": "Toucher Directe",
+        "h": "Choisir la connexion directe",
+        "p": "Touchez <b>Directe</b> : le téléphone se connecte au processeur <b>sans boîtier</b>.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ak-valider",
+        "action": "Toucher Suivant",
+        "h": "Suivre les instructions",
+        "p": "Touchez <b>Suivant</b>, puis suivez les instructions à l’écran. Gardez le processeur <b>tout près</b> du téléphone.",
+        "p2": "L’application ne trouve pas le processeur ? Votre régleur doit parfois autoriser AudioKey 3 : contactez votre centre.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "deduit",
+        "note": "Bouton visible sur la capture. Écrans suivants non trouvés chez MED-EL : non montrés."
+      }
+    ],
+    "audiokey-iphone-boitier": [
+      {
+        "reprend": "sonnet3-iphone/ios-reglages"
+      },
+      {
+        "geste": "ios-position",
+        "action": "Toucher Toujours",
+        "h": "Autoriser la position",
+        "p": "Touchez <b>Applications</b>, <b>AudioKey</b>, puis <b>Position</b>. Choisissez <b>Toujours</b>.",
+        "sources": [
+          "adaptateur-faq"
+        ],
+        "statut": "deduit",
+        "note": "Localisation à autoriser : confirmé. « Toujours » vient du texte déjà présent dans l’assistant."
+      },
+      {
+        "reprend": "audiostream-iphone/ak-ouvrir",
+        "h": "Ouvrir AudioKey 3",
+        "p": "Votre processeur est <b>allumé</b> et <b>tout près</b> du téléphone. Installez la dernière version d’<b>AudioKey 3</b>, puis ouvrez-la.",
+        "p2": "L’application demande votre compte <b>myMED-EL</b> et une connexion à Internet.",
+        "sources": [
+          "audiokey3",
+          "adaptateur-faq"
+        ]
+      },
+      {
+        "geste": "ak-ajouter",
+        "action": "Toucher Ajouter un audio processeur",
+        "h": "Ajouter le processeur",
+        "p": "Dans le <b>Profil d’utilisateur</b>, touchez le bouton rouge <b>Ajouter un audio processeur</b>.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "deduit",
+        "note": "Écran et boutons repris de captures d’AudioKey déjà présentes dans le dépôt. La page MED-EL confirme seulement qu’il faut associer le processeur."
+      },
+      {
+        "geste": "ak-boitier",
+        "action": "Toucher AudioLink",
+        "h": "Choisir l’AudioLink",
+        "p": "Touchez <b>AudioLink</b>. Ce processeur ne se connecte pas seul à l’application : il lui faut le <b>boîtier AudioLink</b>, allumé et relié au téléphone.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ak-valider",
+        "action": "Toucher Suivant",
+        "h": "Suivre les instructions",
+        "p": "Touchez <b>Suivant</b>, puis suivez les instructions à l’écran. Gardez le processeur <b>tout près</b> du téléphone.",
+        "p2": "L’application ne trouve pas le processeur ? Votre régleur doit parfois autoriser AudioKey 3 : contactez votre centre.",
+        "sources": [
+          "audiokey3"
+        ],
+        "statut": "deduit",
+        "note": "Bouton visible sur la capture. Écrans suivants non trouvés chez MED-EL : non montrés."
+      }
     ]
   }
 }
