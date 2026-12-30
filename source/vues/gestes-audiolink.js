@@ -35,6 +35,7 @@
     const poste=(x,y)=>'<g transform="translate('+x+' '+y+')">'+this.chargeur('fond')+'</g>'+aide(x,y-(geste==='aide-eteindre'?172:156),1)+'<g transform="translate('+x+' '+y+')">'+this.chargeur('face')+'</g>';
     if(geste==='aide-eteindre') return poste(160,290).replace('scale(1)','scale(1.150)');
     if(geste==='aide-allumer') return poste(88,300)+xt(240,170,1.15);
+    if(geste==='aide-tel') return '<rect x="188" y="30" width="180" height="300" rx="30" fill="#1A1718"/><rect x="197" y="39" width="162" height="282" rx="22" fill="url(#gtFond)"/>'+T(262,104,'10:52',34,'fill="#fff"')+poste(88,300);
     if(geste==='aide-sonnet') return this.dessinXT('xt-sonnet')+'<g transform="translate(254 326) scale(.46)">'+this.dessinAide()+'</g>';
     if(geste==='xt-micro'){ const rond=(x,d)=>'<g data-g="son'+x+'">'+[0,1].map(i=>'<circle data-g="rond'+i+x+'" cx="'+x+'" cy="294" fill="none" stroke="#E2001A" stroke-width="4"/>').join('')+'</g><circle cx="'+x+'" cy="294" r="40" fill="#fff" stroke="#A79FA1" stroke-width="3"/>'+d;
       return xt(170,118,1.1)+'<circle cx="46" cy="92" r="24" fill="#8C6A56"/><path d="M12 160Q12 122 46 122T80 160Z" fill="#6B6467"/><g data-g="voix" fill="none" stroke="#E2001A" stroke-width="5" stroke-linecap="round"><path d="M80 82q7 10 0 20M92 74q12 18 0 36"/></g>'

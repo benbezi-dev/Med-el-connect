@@ -320,6 +320,11 @@
       "titre": "Utiliser l’AudioLink XT comme micro à distance",
       "url": "https://www.medel.com/support/product-support/accessories/audiolink-xt/audiolink-xt_remotemicrophone",
       "releve": "2026-12-30"
+    },
+    "bimodal-medel": {
+      "titre": "MED-EL : écouter avec un implant et une aide auditive",
+      "url": "https://blog.medel.com/technology/bimodal-streaming-enjoy-sound-with-your-cochlear-implant-and-hearing-aid/",
+      "releve": "2026-12-30"
     }
   }
 }
