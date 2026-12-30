@@ -1,15 +1,15 @@
 {
   "description": "Les processeurs. `connecte` : parcours de connexion ouverts. `reperes` : numéros du schéma officiel de l’appareil.",
   "aVerifier": [
-    "s1 : photo du SONNET 2 affichée en attendant celle du SONNET 1.",
+    "s1 : dessin du SONNET 2 affiché en attendant celui du SONNET 1.",
     "s3 : MED-EL décrit un appairage du FineTuner Echo récent avec le SONNET 3 ; il n’est pas encore proposé ici.",
     "r2 : incompatibilité avec AudioLink, reprise du contenu d’origine."
   ],
   "valeurs": {
     "s1": {
-      "img": "s2",
-      "vign": "s2",
-      "legendePhoto": "Photo du SONNET 2, en attendant une photo du SONNET 1.",
+      "img": "sonnet2-dessin",
+      "vign": "sonnet2-dessin",
+      "legendePhoto": "Dessin du Sonnet 2, en attendant celui du Sonnet 1.",
       "imgFlux": "audiostream",
       "nom": "Sonnet 1",
       "fam": "Sonnet",
@@ -44,10 +44,12 @@
       ]
     },
     "s2": {
-      "img": "s2",
-      "vign": "s2",
+      "img": "sonnet2-dessin",
+      "vign": "sonnet2-dessin",
       "imgFlux": "audiostream",
+      "legendePhoto": "Sonnet 2 avec son antenne, dessiné d’après l’appareil.",
       "nom": "Sonnet 2",
+      "voyant": "Sur le dessus, entre les deux microphones",
       "fam": "Sonnet",
       "sous": "Contour d’oreille, antenne séparée",
       "tech": "Pas de Bluetooth intégré. Streaming via AudioLink ou clé AudioStream. Même logique d’appairage que le Sonnet 1.",
@@ -85,6 +87,7 @@
       "vign": "s3",
       "imgFlux": "audiostream",
       "nom": "Sonnet 3",
+      "voyant": "À l’intérieur de la corne transparente, là où elle rejoint le processeur",
       "fam": "Sonnet",
       "sous": "Contour d’oreille, Bluetooth intégré",
       "tech": "Bluetooth intégré : appairage direct au téléphone, sans accessoire. AudioLink classique incompatible, AudioLink XT requis.",

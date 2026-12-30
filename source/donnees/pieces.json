@@ -1,0 +1,126 @@
+{
+  "description": "Pièces à remplacer : noms donnés par le SAV. `si` : seul cas où l’achat est proposé. `conclusions` : écrans de fin de diagnostic. `reperes` : bulles de « Où est le problème ? ».",
+  "note": "Noms et modèles : SAV, 2026-12-30. Batterie Pro sur SONNET 2 : conditions (adaptateur, cache du SONNET 3) à confirmer par le SAV, donc non proposée. Couvre-boîtier : SONNET 3 seulement.",
+  "sources": [
+    "blog-batterie-pro"
+  ],
+  "valeurs": {
+    "boutique": "https://shop.fr.medel.com/",
+    "pieces": {
+      "batterie-pro": {
+        "nom": "Batterie Pro",
+        "modeles": [
+          "s3"
+        ],
+        "role": "La batterie rechargeable du processeur.",
+        "si": "Elle ne se charge plus, même sur une autre prise, ou le processeur remarche avec des piles neuves.",
+        "conclusions": [
+          "diag_son_rech_charge",
+          "diag_son_shutoff_alim"
+        ]
+      },
+      "adaptateur-pile": {
+        "nom": "Adaptateur de pile",
+        "modeles": [
+          "s2",
+          "s3"
+        ],
+        "role": "Le socle noir qui reçoit les deux piles zinc-air 675.",
+        "si": "Un contact est abîmé ou un logement est cassé, même après nettoyage.",
+        "conclusions": [
+          "diag_son_power_contacts",
+          "diag_son_crackle_first_steps"
+        ]
+      },
+      "adaptateur-batterie": {
+        "nom": "Adaptateur de batterie",
+        "modeles": [
+          "s2",
+          "s3"
+        ],
+        "role": "La petite pièce qui relie une batterie rechargeable au processeur.",
+        "si": "Ses contacts sont abîmés, ou il ne tient plus en place.",
+        "conclusions": [
+          "diag_son_power_contacts"
+        ]
+      },
+      "antenne-dl": {
+        "nom": "Antenne DL",
+        "modeles": [
+          "s2",
+          "s3"
+        ],
+        "role": "Le disque posé sur la tête, face à l’implant.",
+        "si": "Elle est cassée ou perdue.",
+        "avis": "La force de l’aimant est choisie par votre centre. Demandez-lui avant d’acheter une antenne.",
+        "conclusions": []
+      },
+      "cache-antenne": {
+        "nom": "Cache de l’antenne DL",
+        "modeles": [
+          "s2",
+          "s3"
+        ],
+        "role": "Le couvercle clipsé sur l’antenne.",
+        "si": "Il est fendu, perdu, ou il ne se clipse plus.",
+        "conclusions": []
+      },
+      "couvre-boitier": {
+        "nom": "Couvre-boîtier d’alimentation",
+        "modeles": [
+          "s3"
+        ],
+        "role": "Le manchon qui recouvre les piles ou la batterie.",
+        "si": "Il est fendu, ou il ne se verrouille plus.",
+        "conclusions": []
+      },
+      "cable-antenne": {
+        "nom": "Câble d’antenne",
+        "modeles": [
+          "s2",
+          "s3"
+        ],
+        "role": "Il relie le processeur à l’antenne.",
+        "si": "Le son revient avec un autre câble, ou le câble est abîmé.",
+        "conclusions": [
+          "diag_son_shutoff_alim",
+          "diag_son_power_internal",
+          "diag_son_crackle_first_steps"
+        ]
+      }
+    },
+    "reperes": {
+      "s2": {
+        "1": [
+          "antenne-dl",
+          "cache-antenne"
+        ],
+        "3": [
+          "cable-antenne"
+        ],
+        "4": [
+          "adaptateur-pile",
+          "adaptateur-batterie"
+        ]
+      },
+      "s3": {
+        "1": [
+          "antenne-dl",
+          "cache-antenne"
+        ],
+        "3": [
+          "cable-antenne"
+        ],
+        "5": [
+          "couvre-boitier",
+          "adaptateur-pile",
+          "batterie-pro",
+          "adaptateur-batterie"
+        ],
+        "13": [
+          "couvre-boitier"
+        ]
+      }
+    }
+  }
+}
