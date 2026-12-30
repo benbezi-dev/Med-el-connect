@@ -54,7 +54,7 @@
   // Applique un état au dessin : que des transform et des opacités.
   poserScene(R,nom,e,{doigt,prog,res,t,essai}){
     const v=k=>e[k]||0, op=(k,x)=>{ if(R[k]) R[k].setAttribute('opacity',Math.max(0,Math.min(1,x)).toFixed(3)); }, tr=(k,x)=>{ if(R[k]) R[k].setAttribute('transform',x); };
-    if(/^(xt|tv|aide)-/.test(nom)) this.poserXT(R,nom,v,op,tr,t);
+    if(/^(xt|tv|aide|fm|boucle)-/.test(nom)) this.poserXT(R,nom,v,op,tr,t);
     else if(R.pageB||R.rondo||R.contenu) this.poserEcrans(R,nom,v,op,tr);
     else if(R.proc){
       ['fil','proc'].forEach(k=>tr(k,'translate('+(nom==='eteindre'||nom==='oter'?140:122-36*v('loin'))+' -22)')); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')');

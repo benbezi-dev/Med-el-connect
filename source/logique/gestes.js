@@ -42,6 +42,12 @@ export const GESTES = {
   'aide-tel': { type: 'glisser', de: [88, 246], vers: [88, 136], zone: [20, 170, 136, 160], avant: { range: 1 }, apres: {}, suit: 'range' },
   'aide-sonnet': { type: 'glisser', de: [122, 300], vers: [122, 262], zone: [67, 200, 110, 160], avant: { couv: 1, etat: 1, cligne: 1, aide: 1 }, apres: { etat: 1, trouve: 1, aide: 1, led: 1 }, suit: 'couv' },
   'xt-micro': { type: 'toucher', de: [193, 100], zone: [170, 76, 48, 50], avant: { etat: 1 }, apres: { etat: 1, micro: 1 } },
+  // Récepteur FM et boucle magnétique.
+  'fm-recepteur': { type: 'glisser', de: [160, 290], vers: [160, 206], zone: [95, 220, 130, 135], avant: {}, apres: { monte: 1 }, suit: 'monte' },
+  'fm-brancher': { type: 'glisser', de: [160, 320], vers: [160, 260], zone: [95, 250, 130, 110], avant: { etat: 1 }, apres: { etat: 1, monte: 1 }, suit: 'monte' },
+  'fm-ecouter': { type: 'toucher', de: [178, 122], zone: [146, 90, 66, 66], avant: { etat: 1 }, apres: { etat: 1, ecoute: 1 } },
+  'boucle-placer': { type: 'glisser', de: [160, 312], vers: [160, 166], zone: [85, 240, 150, 118], avant: { etat: 1 }, apres: { etat: 1, monte: 1 }, suit: 'monte' },
+  'boucle-toucher': { type: 'toucher', de: [99, 140], zone: [68, 110, 56, 62], avant: { etat: 1 }, apres: { etat: 1, tele: 1, ecoute: 1 } },
   // Écrans enchaînés : dessinés dans source/vues/gestes-ecrans.js.
   'ios-reglages': page(234, 275, 58, 68),
   'ios-defiler': { type: 'glisser', de: [160, 310], vers: [160, 160], zone: [48, 100, 224, 260], avant: {}, apres: { defile: 1 }, suit: 'defile' },
