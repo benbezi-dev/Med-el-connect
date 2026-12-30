@@ -53,8 +53,9 @@
 
   // Applique un état au dessin : que des transform et des opacités.
   poserScene(R,nom,e,{doigt,prog,res,t,essai}){
+    if(nom==='oter-as') nom='oter';
     const v=k=>e[k]||0, op=(k,x)=>{ if(R[k]) R[k].setAttribute('opacity',Math.max(0,Math.min(1,x)).toFixed(3)); }, tr=(k,x)=>{ if(R[k]) R[k].setAttribute('transform',x); };
-    if(/^(xt|tv|aide|fm|boucle)-/.test(nom)) this.poserXT(R,nom,v,op,tr,t);
+    if(/^(xt|tv|aide|fm|boucle|mixte)-/.test(nom)) this.poserXT(R,nom,v,op,tr,t);
     else if(R.pageB||R.rondo||R.contenu) this.poserEcrans(R,nom,v,op,tr);
     else if(R.proc){
       ['fil','proc'].forEach(k=>tr(k,'translate('+(nom==='eteindre'||nom==='oter'?140:122-36*v('loin'))+' -22)')); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')');
@@ -86,13 +87,13 @@
   monterGeste(hote,{geste,action,marque,choix,surMarque,appareil,rondo}){
     const g=Logique.GESTES[geste]; if(!g) return;
     const G=marque==='samsung'&&geste==='rechercher' ? {...g,de:[228,74],zone:[180,44,96,60]} : g;
-    const proc=['eteindre','approcher','allumer','oter','audiostream'].includes(geste), calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const proc=['eteindre','approcher','allumer','oter','oter-as','audiostream'].includes(geste), calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
     const [a,b]=[G.de,G.vers||G.de], long=Math.hypot(b[0]-a[0],b[1]-a[1]), ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
     const bt='font-family:inherit;font-size:15px;font-weight:700;min-height:48px;border-radius:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;';
     const svg=(d)=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
     hote.innerHTML=(choix?'<div role="group" aria-label="Marque du téléphone" style="display:flex;gap:6px;margin-bottom:10px">'+[['samsung','Samsung'],['autre','Autre marque']].map(([k,n])=>'<button type="button" data-m="'+k+'" aria-pressed="'+(marque===k)+'" style="'+bt+'flex:1;border:2px solid '+(marque===k?'var(--ink)':'var(--line)')+';background:'+(marque===k?'var(--ink)':'var(--card-bg)')+';color:'+(marque===k?'#fff':'var(--ink)')+'">'+n+'</button>').join('')+'</div>':'')
       +'<div style="position:relative;border-radius:16px;overflow:hidden;background:#E9DFDB;border:1px solid var(--line)"><svg data-s viewBox="0 0 320 360" width="100%" role="img" style="display:block;font-family:Manrope,system-ui,sans-serif;user-select:none;-webkit-user-select:none"><defs><linearGradient id="gtFond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9354A"/><stop offset="1" stop-color="#6D2A4A"/></linearGradient><clipPath id="gtEcran"><rect x="48" y="22" width="224" height="410" rx="31"/></clipPath></defs>'
-      +(proc?this.dessinProcesseur(['oter','audiostream'].includes(geste),geste==='audiostream'):this.dessinXT(geste)||this.dessinEcrans(geste,appareil||'Sonnet 3')||this.dessinTelephone(appareil||'Sonnet 3',rondo,geste==='connecter'))
+      +(proc?this.dessinProcesseur(['oter','oter-as','audiostream'].includes(geste),geste!=='oter'):this.dessinXT(geste)||this.dessinEcrans(geste,appareil||'Sonnet 3')||this.dessinTelephone(appareil||'Sonnet 3',rondo,geste==='connecter'))
       +'<g data-g="trace"><g transform="translate('+a[0]+' '+a[1]+') rotate('+ang+')"><path d="M0 0H'+(long-4)+'" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".9"/><path d="M0 0H'+(long-8)+'M'+(long-16)+'-8 '+(long-6)+' 0 '+(long-16)+' 8" fill="none" stroke="#1A1718" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
       +'<rect data-g="cible" x="'+G.zone[0]+'" y="'+G.zone[1]+'" width="'+G.zone[2]+'" height="'+G.zone[3]+'" rx="20" fill="#FFD84A" fill-opacity=".22" stroke="#FFC400" stroke-width="4" opacity="0"/>'
       +'<g data-g="touche"><circle r="27" fill="#FFC400" opacity=".5"/><circle r="27" fill="none" stroke="#fff" stroke-width="3"/></g>'

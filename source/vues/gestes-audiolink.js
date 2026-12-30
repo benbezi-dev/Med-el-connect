@@ -12,7 +12,9 @@
       // Télécoil : une oreille et un T. Micro.
       +'<path data-g="toucheTele" opacity="0" d="M-32-36Q-14-33-6-33Q-3-33-3-28V-4Q-3 0-8 0Q-24 1-32 5Q-40 7-40-2V-28Q-40-37-32-36Z" fill="#1F6FE0"/><path d="M-28-13Q-32-27-22-28Q-14-28-15-20Q-19-16-19-12Q-21-7-25-9M-13-12H-7M-10-12V-6" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'
       +'<path data-g="toucheMicro" opacity="0" d="M32-36Q14-33 6-33Q3-33 3-28V-4Q3 0 8 0Q24 1 32 5Q40 7 40-2V-28Q40-37 32-36Z" fill="#1F6FE0"/><rect x="17" y="-29" width="8" height="14" rx="4" fill="#fff"/><path d="M13-19q0 9 8 9t8-9M21-10v4" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'
-      +touche('M-32 14Q0 7 32 14Q40 16 40 24V34Q40 42 30 43H-30Q-40 42-40 34V24Q-40 16-32 14Z')+'<path d="M-30 29H-20M20 29H30M25 24V34M-9 33H9V25Z" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>';
+      +touche('M-32 14Q0 7 32 14Q40 16 40 24V34Q40 42 30 43H-30Q-40 42-40 34V24Q-40 16-32 14Z')+'<path d="M-30 29H-20M20 29H30M25 24V34M-9 33H9V25Z" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>'
+      // Le nom sur l'appareil, pour ne pas le confondre avec l'AudioLink classique.
+      +'<text y="67" font-size="13" font-weight="700" text-anchor="middle" fill="#5A5356">AudioLink</text><text y="88" font-size="21" font-weight="800" text-anchor="middle" fill="#1A1718">XT</text>';
   }
   // Station d'accueil, centrée sur 0 : le socle dépasse devant l'AudioLink XT posé dedans.
   stationXT(partie){ return partie==='fond'?'<path d="M-54-26L-42-40H54L44-26Z" fill="#D8D1D2" stroke="#A79FA1" stroke-width="2.500" stroke-linejoin="round"/><path d="M-34-30L-30-36H40L36-30Z" fill="#4A4346"/>'
@@ -41,6 +43,13 @@
     const poste=(x,y)=>'<g transform="translate('+x+' '+y+')">'+this.chargeur('fond')+'</g>'+aide(x,y-(geste==='aide-eteindre'?172:156),1)+'<g transform="translate('+x+' '+y+')">'+this.chargeur('face')+'</g>';
     const ecoute=(x,y)=>'<g data-g="son"><circle data-g="onde0" cx="'+x+'" cy="'+y+'" fill="none" stroke="#E2001A" stroke-width="4"/><circle data-g="onde1" cx="'+x+'" cy="'+y+'" fill="none" stroke="#E2001A" stroke-width="4"/></g><circle cx="'+x+'" cy="'+y+'" r="40" fill="#D8CBC6" stroke="#A79FA1" stroke-width="3"/><g transform="translate('+(x+14)+' '+(y-71)+') scale(.34)">'+this.dessinSonnet3().replace(/ data-g="\w+"/g,'')+'</g>';
     const cacheOuvert='<path d="M-30 96q-14 4-14 18" fill="none" stroke="#A79FA1" stroke-width="7" stroke-linecap="round"/>';
+    // RONDO 3 avec son adaptateur AudioStream, centré sur le processeur : y -72 à 150.
+    const rondoAS='<rect x="-8" y="60" width="16" height="20" rx="3" fill="#CFC8C9"/><rect x="-29" y="74" width="58" height="76" rx="19" fill="#fff" stroke="#A79FA1" stroke-width="2.500"/><path transform="translate(0 112) scale(1.500)" d="'+this.BT+'" fill="none" stroke="#1F5FC4" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>'+this.dessinRondo3();
+    if(/^mixte-(poser|allumer)-s/.test(geste)) return xt(72,170,1.15)+'<path data-g="filM" fill="none" stroke="#A79FA1" stroke-width="6" stroke-linecap="round"/><path data-g="filM2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g transform="translate(285 40) scale(.75)">'+(/s3$/.test(geste)?this.dessinSonnet3():this.dessinSonnet2({manchon:'audiostream'}))+'</g>'
+      +'<g data-g="monte" data-x="160" data-y="308" data-dx="-88" data-dy="-113"><circle r="36" fill="#fff" stroke="#A79FA1" stroke-width="2.500"/><path d="M-13-33V3A13 13 0 0 0 13 3V-33" fill="#F4F0EE" stroke="#D3CCCD" stroke-width="2"/></g>';
+    if(geste==='mixte-rondo-off') return '<g transform="translate(160 140) scale(1.150)">'+rondoAS+'</g><g data-g="eteint"><rect x="222" y="122" width="82" height="36" rx="18" fill="#1A1718"/>'+T(263,146,'Éteint',16,'fill="#fff"')+'</g>';
+    if(/^mixte-(poser|allumer)-r3/.test(geste)) return xt(110,164,1.35)+'<g data-g="monte" data-x="256" data-y="190" data-dx="-146" data-dy="0"><g transform="scale(.56)">'+rondoAS+'</g></g>';
+    if(/^mixte-micro/.test(geste)) return this.dessinXT('xt-micro').replace('<g transform="translate(236 295) scale(.56)">'+this.dessinAide()+'</g>',/r3$/.test(geste)?'<g transform="translate(230 282) scale(.32)">'+rondoAS+'</g>':'<g transform="translate(243 226) scale(.31)">'+this.dessinSonnet2({manchon:'audiostream'}).replace(/ data-g="\w+"/g,'')+'</g>');
     if(geste==='fm-recepteur') return '<g transform="translate(160 120) scale(1.400)">'+this.adaptateurFM()+'</g><g data-g="monte" data-x="160" data-y="290" data-dy="-103"><g transform="scale(1.400)">'+this.recepteurFM()+'</g></g>'+T(160,42,'Adaptateur FM',16);
     if(geste==='fm-brancher') return '<g data-g="monte" data-x="160" data-y="306" data-dy="-61">'+this.adaptateurFM()+'<g transform="translate(0 48)">'+this.recepteurFM()+'</g></g><g transform="translate(160 117)">'+cacheOuvert+'</g>'+xt(160,117,1);
     if(geste==='fm-ecouter') return '<circle cx="72" cy="62" r="30" fill="#8C6A56"/><path d="M28 150Q28 100 72 100T116 150Z" fill="#6B6467"/><rect x="156" y="66" width="44" height="80" rx="12" fill="#2B2628"/><path d="M168 80h20M168 87h20" stroke="#8C8386" stroke-width="3" stroke-linecap="round"/><circle cx="178" cy="122" r="13" fill="#E2001A"/><path d="M174 117a7 7 0 1 0 8 0M178 114v7" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'+T(178,56,'Micro FM',14)
@@ -78,12 +87,16 @@
     // Les deux symboles clignotent pendant l'appairage ; celui du côté trouvé reste allumé.
     const clin=v('cligne')*(t%520<300?1:0);
     op('etatXt',v('etat')); const lent=v('ecoute')*(.5+.5*Math.sin(t/420)); op('symG',Math.max(clin,lent,v('trouve'))); op('symD',Math.max(clin,lent,v('aide'))); op('toucheTele',v('tele'));
-    if(R.monte){ const m=R.monte.dataset; tr('monte','translate('+m.x+' '+(+m.y+m.dy*v('monte')).toFixed(1)+')'); } op('toucheMicro',v('micro')); op('voix',Math.max(v('micro'),v('ecoute')));
+    if(R.monte){ const m=R.monte.dataset; tr('monte','translate('+(+m.x+(m.dx||0)*v('monte')).toFixed(1)+' '+(+m.y+m.dy*v('monte')).toFixed(1)+')'); } op('toucheMicro',v('micro')); op('voix',Math.max(v('micro'),v('ecoute')));
     if(R.aide) tr('aide','translate('+R.aide.dataset.x+' '+(+R.aide.dataset.y+(nom==='aide-eteindre'?100:110)*v('range'))+')');
     [90,230].forEach(x=>{ if(!R['son'+x]) return; op('son'+x,v('micro')); [0,1].forEach(i=>{ const u=(t/1500+i/2)%1; R['rond'+i+x].setAttribute('r',(40+20*u).toFixed(1)); op('rond'+i+x,1-u); }); });
     if(R.xt) tr('xt','translate('+R.xt.dataset.x+' '+(+R.xt.dataset.y+104*v('pose'))+')');
     if(nom==='xt-sonnet'||nom==='aide-sonnet'){ ['fil','proc'].forEach(k=>tr(k,'translate(122 -22)')); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')'); op('led',v('led')); op('attente',0); }
     if(R.fiches){ const y=232-82*v('branche'); tr('fiches','translate(224 '+y+')'); R.filTv.setAttribute('d','M136 310C190 318 188 '+(y+66)+' 204 '+(y+24)+'M136 316C214 330 236 '+(y+76)+' 244 '+(y+24)); }
+    op('eteint',v('eteint'));
+    if(R.filM){ // Le câble souple va du processeur à l'antenne.
+      tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')'); op('led',v('led'));
+      const x=160-88*v('monte'), y=308-113*v('monte'), d='M307 150C345 210 330 '+(338+8*v('monte')).toFixed(1)+' 250 345S'+(x+52).toFixed(1)+' '+(y+44).toFixed(1)+' '+(x+30).toFixed(1)+' '+(y+20).toFixed(1); R.filM.setAttribute('d',d); R.filM2.setAttribute('d',d); }
     op('cacheXt',1-v('pose')); op('image',v('tv'));
     if(R.onde0){ op('son',Math.max(v('tv'),v('ecoute'))); [0,1].forEach(i=>{ const u=(t/1500+i/2)%1; R['onde'+i].setAttribute('r',(40+20*u).toFixed(1)); op('onde'+i,1-u); }); }
   }
