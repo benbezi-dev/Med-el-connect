@@ -16,8 +16,10 @@
     return this.socleSonnet(piles)+this.etiquetteSonnet('#1A1718','#A39B9E')
       +'<path d="M-93 128C-105 142-110 158-107 178Q-105 194-101 204A5.500 5.500 0 0 0-90 202Q-93 188-93 177C-93 166-88 158-78 152Z" fill="#fff" fill-opacity=".78" stroke="#A79FA1" stroke-width="2" stroke-linejoin="round"/><path d="M-98 150Q-102 164-99 184" fill="none" stroke="#C9C2C3" stroke-width="2.500" stroke-linecap="round"/>'
       +'<path d="M29 192V182C29 157 19 133-5 119C-24 110-42 105-58 105C-75 106-87 116-96 129L-79 153C-73 148-66 147-59 148C-42 150-30 160-29 182V192Q-27 164 0 163T29 192Z" fill="#1F1B1D"/>'
-      +'<path d="M17 145C8 131-8 121-26 116C-46 110-64 109-76 118" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".28"/><path d="M-89 125L-73 150" stroke="#5F585B" stroke-width="1.600"/><circle cx="-8" cy="142" r="4.500" fill="#4A4346"/>'
-      +this.temoinSonnet(-8,142,'#fff')
+      +'<path d="M17 145C8 131-8 121-26 116C-46 110-64 109-76 118" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".28"/><path d="M-89 125L-73 150" stroke="#5F585B" stroke-width="1.600"/>'
+      // Sur la tranche du dessus, vus de profil : un microphone, le voyant, l'autre microphone (place montrée par l'auteur, SAV).
+      +'<path d="M-80 114L-72 108.500M-20 111.500L-11 115.500" stroke="#8C8386" stroke-width="4" stroke-dasharray="2 1.600"/>'
+      +'<g transform="translate(-37 106.500) rotate(11)"><rect x="-8" y="-3" width="16" height="6" rx="3" fill="#6B6467" stroke="#1F1B1D" stroke-width="1.200"/><g data-g="led"><path d="M-16-7L-22-15M0-10V-21M16-7L22-15" stroke="#1E9E5A" stroke-width="3.500" stroke-linecap="round"/><rect x="-8" y="-3.500" width="16" height="7" rx="3.500" fill="#2FD37C" stroke="#fff" stroke-width="1.400"/></g></g>'
       +(manchon?'<g data-g="couv"><rect x="-31" y="163" width="62" height="151" rx="28" '+(manchon==='audiostream'
         ?'fill="#fff" stroke="#A79FA1" stroke-width="2.500"/><path transform="translate(0 238) scale(1.500)" d="'+this.BT+'" fill="none" stroke="#1F5FC4" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>'
         :'fill="#262123" stroke="#6B6467" stroke-width="2"/><path d="M-22 196V188Q-21 175-9 172" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>')+'</g>':'');
@@ -25,7 +27,7 @@
 
   // Le verrou du manchon : pièce en relief en bas du bord intérieur (confirmé par l'auteur, SAV).
   // Bouton tactile : MED-EL le cite sans texte sur sa place, il n'est donc pas dessiné.
-  // Place du témoin lumineux : supposée, comme dans l'ancien dessin.
+  // Place du voyant du SONNET 3 : supposée, comme dans l'ancien dessin.
   dessinSonnet3({manchon='plein',piles=true}={}){
     return this.socleSonnet(piles)+this.etiquetteSonnet('#F7F4F2','#8C8386')
       +'<path d="M-94 123C-108 138-116 156-120 178L-124 199A9 9 0 1 0-109 203L-104 180C-101 166-95 157-85 152Z" fill="#fff" fill-opacity=".62" stroke="#A79FA1" stroke-width="2" stroke-linejoin="round"/><path d="M-99 140Q-109 156-113 180" fill="none" stroke="#BDB5B7" stroke-width="2.500" stroke-linecap="round"/>'
