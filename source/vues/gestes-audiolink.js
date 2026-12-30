@@ -10,7 +10,7 @@
       +'<g stroke="#8C8386"><circle cy="-66" r="3.500" fill="#8C8386" stroke="none"/>'+arcs(-1)+arcs(1)+'</g><g data-g="symG" stroke="#5AA2FF">'+arcs(-1)+'</g><g data-g="symD" stroke="#5AA2FF">'+arcs(1)+'</g>'
       +touche('M-32-36Q-14-33-6-33Q-3-33-3-28V-4Q-3 0-8 0Q-24 1-32 5Q-40 7-40-2V-28Q-40-37-32-36Z')+touche('M32-36Q14-33 6-33Q3-33 3-28V-4Q3 0 8 0Q24 1 32 5Q40 7 40-2V-28Q40-37 32-36Z')
       // Télécoil : une oreille et un T. Micro.
-      +'<path d="M-28-13Q-32-27-22-28Q-14-28-15-20Q-19-16-19-12Q-21-7-25-9M-13-12H-7M-10-12V-6" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'
+      +'<path data-g="toucheTele" opacity="0" d="M-32-36Q-14-33-6-33Q-3-33-3-28V-4Q-3 0-8 0Q-24 1-32 5Q-40 7-40-2V-28Q-40-37-32-36Z" fill="#1F6FE0"/><path d="M-28-13Q-32-27-22-28Q-14-28-15-20Q-19-16-19-12Q-21-7-25-9M-13-12H-7M-10-12V-6" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'
       +'<path data-g="toucheMicro" opacity="0" d="M32-36Q14-33 6-33Q3-33 3-28V-4Q3 0 8 0Q24 1 32 5Q40 7 40-2V-28Q40-37 32-36Z" fill="#1F6FE0"/><rect x="17" y="-29" width="8" height="14" rx="4" fill="#fff"/><path d="M13-19q0 9 8 9t8-9M21-10v4" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'
       +touche('M-32 14Q0 7 32 14Q40 16 40 24V34Q40 42 30 43H-30Q-40 42-40 34V24Q-40 16-32 14Z')+'<path d="M-30 29H-20M20 29H30M25 24V34M-9 33H9V25Z" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>';
   }
@@ -28,16 +28,32 @@
   chargeur(partie){ return partie==='fond'?'<path d="M-66-22L-54-38H54L66-22Z" fill="#4A4346" stroke="#2B2628" stroke-width="2" stroke-linejoin="round"/>'
     :'<rect x="-66" y="-22" width="132" height="62" rx="12" fill="#2B2628"/><text y="16" font-size="15" text-anchor="middle" font-weight="800" fill="#fff">Chargeur</text>'; }
 
+  // Adaptateur FM (prise USB en haut) et récepteur FM (fiches en haut), centrés sur 0. Formes simplifiées.
+  adaptateurFM(){ return '<rect x="-9" y="-42" width="18" height="18" rx="2" fill="#CFC8C9" stroke="#6B6467" stroke-width="2"/><rect x="-40" y="-28" width="80" height="56" rx="12" fill="#fff" stroke="#A79FA1" stroke-width="2.500"/><path d="M-14 28h28" stroke="#2B2628" stroke-width="5"/><text y="6" font-size="15" text-anchor="middle" font-weight="800" fill="#1A1718">FM</text>'; }
+  recepteurFM(){ return '<path d="M-9-20v-9M0-20v-9M9-20v-9" stroke="#8C8386" stroke-width="4" stroke-linecap="round"/><rect x="-22" y="-20" width="44" height="40" rx="9" fill="#4F5D69" stroke="#2B2628" stroke-width="2"/><path d="M-9 4q9-12 18 0M-4 9q4-5 8 0" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>'; }
+  // Symbole de la boucle magnétique : une oreille et un T.
+  panneauBoucle(){ return '<rect x="-34" y="-34" width="68" height="68" rx="12" fill="#1F5FC4" stroke="#fff" stroke-width="3"/><path d="M-19 2Q-26-24-6-25Q10-24 7-9Q-1-2-1 6Q-5 17-13 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M8 10H26M17 10V26" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'; }
+
   dessinXT(geste){
     const T=(x,y,t,s,p)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" text-anchor="middle" font-weight="800" '+(p||'fill="#1A1718"')+'>'+t+'</text>';
     const xt=(x,y,k)=>'<g data-g="xt" data-x="'+x+'" data-y="'+y+'"><g transform="scale('+k+')">'+this.dessinAudioLinkXT()+'</g></g>';
     const aide=(x,y,k)=>'<g data-g="aide" data-x="'+x+'" data-y="'+y+'"><g transform="scale('+k+')">'+this.dessinAide()+'</g></g>';
     const poste=(x,y)=>'<g transform="translate('+x+' '+y+')">'+this.chargeur('fond')+'</g>'+aide(x,y-(geste==='aide-eteindre'?172:156),1)+'<g transform="translate('+x+' '+y+')">'+this.chargeur('face')+'</g>';
+    const ecoute=(x,y)=>'<g data-g="son"><circle data-g="onde0" cx="'+x+'" cy="'+y+'" fill="none" stroke="#E2001A" stroke-width="4"/><circle data-g="onde1" cx="'+x+'" cy="'+y+'" fill="none" stroke="#E2001A" stroke-width="4"/></g><circle cx="'+x+'" cy="'+y+'" r="40" fill="#D8CBC6" stroke="#A79FA1" stroke-width="3"/><g transform="translate('+(x+14)+' '+(y-71)+') scale(.34)">'+this.dessinSonnet3().replace(/ data-g="\w+"/g,'')+'</g>';
+    const cacheOuvert='<path d="M-30 96q-14 4-14 18" fill="none" stroke="#A79FA1" stroke-width="7" stroke-linecap="round"/>';
+    if(geste==='fm-recepteur') return '<g transform="translate(160 120) scale(1.400)">'+this.adaptateurFM()+'</g><g data-g="monte" data-x="160" data-y="290" data-dy="-103"><g transform="scale(1.400)">'+this.recepteurFM()+'</g></g>'+T(160,42,'Adaptateur FM',16);
+    if(geste==='fm-brancher') return '<g data-g="monte" data-x="160" data-y="306" data-dy="-61">'+this.adaptateurFM()+'<g transform="translate(0 48)">'+this.recepteurFM()+'</g></g><g transform="translate(160 117)">'+cacheOuvert+'</g>'+xt(160,117,1);
+    if(geste==='fm-ecouter') return '<circle cx="72" cy="62" r="30" fill="#8C6A56"/><path d="M28 150Q28 100 72 100T116 150Z" fill="#6B6467"/><rect x="156" y="66" width="44" height="80" rx="12" fill="#2B2628"/><path d="M168 80h20M168 87h20" stroke="#8C8386" stroke-width="3" stroke-linecap="round"/><circle cx="178" cy="122" r="13" fill="#E2001A"/><path d="M174 117a7 7 0 1 0 8 0M178 114v7" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"/>'+T(178,56,'Micro FM',14)
+      +'<g data-g="voix" fill="none" stroke="#E2001A" stroke-width="5" stroke-linecap="round"><path d="M112 58q7 10 0 20M124 50q12 18 0 36"/><path d="M212 92q7 10 0 20M224 84q12 18 0 36"/></g>'
+      +'<g transform="translate(84 236) scale(.62)">'+'<g transform="translate(0 128)">'+this.adaptateurFM()+'<g transform="translate(0 48)">'+this.recepteurFM()+'</g></g></g>'+xt(84,236,.62)+ecoute(236,262);
+    if(geste==='boucle-placer') return '<rect x="30" y="22" width="260" height="214" rx="26" fill="#DCE7F8" stroke="#1F5FC4" stroke-width="5" stroke-dasharray="14 9"/><g transform="translate(78 72) scale(.9)">'+this.panneauBoucle()+'</g>'+T(205,80,'Zone équipée',17,'fill="#1F5FC4"')
+      +'<g data-g="monte" data-x="160" data-y="312" data-dy="-146"><circle cx="-26" cy="-16" r="17" fill="#8C6A56"/><path d="M-54 38Q-54 6-26 6T2 38Z" fill="#6B6467"/><g transform="translate(28 6) scale(.36)">'+this.dessinAudioLinkXT()+'</g></g>';
+    if(geste==='boucle-toucher') return xt(125,160,1.25)+'<g transform="translate(256 84)">'+this.panneauBoucle()+'</g>'+ecoute(256,268);
     if(geste==='aide-eteindre') return poste(160,290).replace('scale(1)','scale(1.150)');
     if(geste==='aide-allumer') return poste(88,300)+xt(240,170,1.15);
     if(geste==='aide-tel') return '<rect x="188" y="30" width="180" height="300" rx="30" fill="#1A1718"/><rect x="197" y="39" width="162" height="282" rx="22" fill="url(#gtFond)"/>'+T(262,104,'10:52',34,'fill="#fff"')+poste(88,300);
     if(geste==='aide-sonnet') return this.dessinXT('xt-sonnet')+'<g transform="translate(254 326) scale(.46)">'+this.dessinAide()+'</g>';
-    if(geste==='xt-micro'){ const rond=(x,d)=>'<g data-g="son'+x+'">'+[0,1].map(i=>'<circle data-g="rond'+i+x+'" cx="'+x+'" cy="294" fill="none" stroke="#E2001A" stroke-width="4"/>').join('')+'</g><circle cx="'+x+'" cy="294" r="40" fill="#fff" stroke="#A79FA1" stroke-width="3"/>'+d;
+    if(geste==='xt-micro'){ const rond=(x,d)=>'<g data-g="son'+x+'">'+[0,1].map(i=>'<circle data-g="rond'+i+x+'" cx="'+x+'" cy="294" fill="none" stroke="#E2001A" stroke-width="4"/>').join('')+'</g><circle cx="'+x+'" cy="294" r="40" fill="#D8CBC6" stroke="#A79FA1" stroke-width="3"/>'+d;
       return xt(170,118,1.1)+'<circle cx="46" cy="92" r="24" fill="#8C6A56"/><path d="M12 160Q12 122 46 122T80 160Z" fill="#6B6467"/><g data-g="voix" fill="none" stroke="#E2001A" stroke-width="5" stroke-linecap="round"><path d="M80 82q7 10 0 20M92 74q12 18 0 36"/></g>'
         +rond(90,'<g transform="translate(104 223) scale(.34)">'+this.dessinSonnet3().replace(/ data-g="\w+"/g,'')+'</g>')+rond(230,'<g transform="translate(236 295) scale(.56)">'+this.dessinAide()+'</g>'); }
     if(geste==='xt-allumer'||geste==='xt-appairer') return xt(160,170,1.45);
@@ -61,12 +77,13 @@
   poserXT(R,nom,v,op,tr,t){
     // Les deux symboles clignotent pendant l'appairage ; celui du côté trouvé reste allumé.
     const clin=v('cligne')*(t%520<300?1:0);
-    op('etatXt',v('etat')); op('symG',Math.max(clin,v('trouve'))); op('symD',Math.max(clin,v('aide'))); op('toucheMicro',v('micro')); op('voix',v('micro'));
+    op('etatXt',v('etat')); const lent=v('ecoute')*(.5+.5*Math.sin(t/420)); op('symG',Math.max(clin,lent,v('trouve'))); op('symD',Math.max(clin,lent,v('aide'))); op('toucheTele',v('tele'));
+    if(R.monte){ const m=R.monte.dataset; tr('monte','translate('+m.x+' '+(+m.y+m.dy*v('monte')).toFixed(1)+')'); } op('toucheMicro',v('micro')); op('voix',Math.max(v('micro'),v('ecoute')));
     if(R.aide) tr('aide','translate('+R.aide.dataset.x+' '+(+R.aide.dataset.y+(nom==='aide-eteindre'?100:110)*v('range'))+')');
     [90,230].forEach(x=>{ if(!R['son'+x]) return; op('son'+x,v('micro')); [0,1].forEach(i=>{ const u=(t/1500+i/2)%1; R['rond'+i+x].setAttribute('r',(40+20*u).toFixed(1)); op('rond'+i+x,1-u); }); });
     if(R.xt) tr('xt','translate('+R.xt.dataset.x+' '+(+R.xt.dataset.y+104*v('pose'))+')');
     if(nom==='xt-sonnet'||nom==='aide-sonnet'){ ['fil','proc'].forEach(k=>tr(k,'translate(122 -22)')); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')'); op('led',v('led')); op('attente',0); }
     if(R.fiches){ const y=232-82*v('branche'); tr('fiches','translate(224 '+y+')'); R.filTv.setAttribute('d','M136 310C190 318 188 '+(y+66)+' 204 '+(y+24)+'M136 316C214 330 236 '+(y+76)+' 244 '+(y+24)); }
     op('cacheXt',1-v('pose')); op('image',v('tv'));
-    if(R.onde0){ op('son',v('tv')); [0,1].forEach(i=>{ const u=(t/1500+i/2)%1; R['onde'+i].setAttribute('r',(40+20*u).toFixed(1)); op('onde'+i,1-u); }); }
+    if(R.onde0){ op('son',Math.max(v('tv'),v('ecoute'))); [0,1].forEach(i=>{ const u=(t/1500+i/2)%1; R['onde'+i].setAttribute('r',(40+20*u).toFixed(1)); op('onde'+i,1-u); }); }
   }

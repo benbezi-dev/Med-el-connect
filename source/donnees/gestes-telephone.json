@@ -1154,6 +1154,97 @@
           "ko": "Aide Starkey ? Dans AudioKey : <b>Options de connectivité</b>, <b>Starkey + SONNET 3</b>, <b>Suivant</b>. Tous les téléphones ne savent pas envoyer le son aux deux appareils : contactez-nous."
         }
       }
+    ],
+    "sonnet3-fm": [
+      {
+        "reprend": "sonnet3-tv/xt-allumer",
+        "p2": "Première fois ? Appairez-le d’abord avec le SONNET 3 : guide « Écouter la télévision », étapes 2 à 5.",
+        "sources": [
+          "xt-marche",
+          "xt-manuel"
+        ]
+      },
+      {
+        "geste": "fm-recepteur",
+        "action": "Fixer le récepteur sur l’adaptateur",
+        "h": "Assembler le récepteur FM",
+        "p": "Fixez votre <b>récepteur FM</b> sur l’<b>adaptateur FM</b>.",
+        "sources": [
+          "xt-fm",
+          "xt-manuel"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "fm-brancher",
+        "action": "Brancher l’adaptateur FM",
+        "h": "Brancher l’adaptateur",
+        "p": "Ouvrez le <b>petit cache en caoutchouc</b> de l’AudioLink XT, puis branchez l’adaptateur dans la <b>prise USB</b>.",
+        "p2": "L’AudioLink XT alimente lui-même le récepteur.",
+        "sources": [
+          "xt-fm",
+          "xt-manuel"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "fm-ecouter",
+        "action": "Allumer le micro de l’orateur",
+        "h": "Écouter",
+        "p": "Allumez le <b>micro FM</b> de la personne qui parle. Les symboles de connexion <b>clignotent lentement</b> : le son arrive.",
+        "p2": "Pour arrêter, débranchez l’adaptateur.",
+        "sources": [
+          "xt-fm",
+          "xt-manuel"
+        ],
+        "statut": "deduit",
+        "note": "Clignotement lent et arrêt confirmés. Allumer le micro de l'orateur est déduit.",
+        "q": {
+          "t": "Entendez-vous la personne ?",
+          "ok": "Parfait, bonne écoute !",
+          "ko": "Vérifiez que le micro FM est allumé et réglé avec votre récepteur, et que l’adaptateur est bien enfoncé. Puis montez le volume de l’AudioLink XT."
+        }
+      }
+    ],
+    "sonnet3-boucle": [
+      {
+        "reprend": "sonnet3-tv/xt-allumer",
+        "p2": "Première fois ? Appairez-le d’abord avec le SONNET 3 : guide « Écouter la télévision », étapes 2 à 5.",
+        "sources": [
+          "xt-marche",
+          "xt-manuel"
+        ]
+      },
+      {
+        "geste": "boucle-placer",
+        "action": "Entrer dans la zone équipée",
+        "h": "Se placer dans la zone",
+        "p": "Cherchez le <b>symbole de l’oreille avec un T</b>, puis placez-vous dans la <b>zone équipée</b> avec l’AudioLink XT.",
+        "p2": "Vous ne trouvez pas la zone ? Demandez à l’accueil.",
+        "sources": [
+          "xt-manuel",
+          "boucle-ministere"
+        ],
+        "statut": "deduit",
+        "note": "Le manuel dit que le son dépend de la distance et de la position. Chercher le symbole et demander à l'accueil est déduit."
+      },
+      {
+        "geste": "boucle-toucher",
+        "action": "Toucher la touche oreille",
+        "h": "Capter la boucle",
+        "p": "Touchez la touche <b>oreille</b> : elle s’allume. Les symboles de connexion <b>clignotent lentement</b> : le son arrive.",
+        "p2": "Touchez-la de nouveau pour arrêter.",
+        "sources": [
+          "xt-telecoil",
+          "xt-manuel"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "Entendez-vous bien ?",
+          "ok": "Parfait, bonne écoute !",
+          "ko": "Tournez l’AudioLink XT ou changez de place : le son dépend de la distance et de la position. Vous pouvez aussi monter son volume."
+        }
+      }
     ]
   }
 }

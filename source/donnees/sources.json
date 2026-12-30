@@ -325,6 +325,26 @@
       "titre": "MED-EL : écouter avec un implant et une aide auditive",
       "url": "https://blog.medel.com/technology/bimodal-streaming-enjoy-sound-with-your-cochlear-implant-and-hearing-aid/",
       "releve": "2026-12-30"
+    },
+    "xt-fm": {
+      "titre": "Utiliser un récepteur FM avec l’AudioLink XT",
+      "url": "https://www.medel.com/support/product-support/accessories/audiolink-xt/audiolink-xt_fmreceiver",
+      "releve": "2026-12-30"
+    },
+    "xt-telecoil": {
+      "titre": "Utiliser l’AudioLink XT comme télécoil",
+      "url": "https://www.medel.com/support/product-support/accessories/audiolink-xt/audiolink-xt_remotetelecoil",
+      "releve": "2026-12-30"
+    },
+    "xt-manuel": {
+      "titre": "Manuel de l’AudioLink XT (PDF, anglais)",
+      "url": "https://fccid.io/m/5e938dd003473461388ee237c1788a74c05bb09593443d76609768757d956898.pdf",
+      "releve": "2026-12-30"
+    },
+    "boucle-ministere": {
+      "titre": "Ministère de l’Écologie : la boucle à induction magnétique (PDF)",
+      "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/DMA%202025%20La%20boucle%20%C3%A0%20induction%20magn%C3%A9tique%20MAJ%202025-2-1.pdf",
+      "releve": "2026-12-30"
     }
   }
 }
