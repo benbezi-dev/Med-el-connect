@@ -6,14 +6,14 @@
     'ios-auditifs':['iosAccess','iosAuditifs'], 'ios-chercher':['iosAuditifs','iosTrouve'], 'ios-choisir':['iosTrouve','iosDemande','fondu'],
     'ios-connecter':['iosTrouve','iosConnecte','fondu'], 'ios-jumeler':['iosDemande','iosConnecte','fondu'],
     'ak-ouvrir':['accueil','akAccueil'], 'ak-menu':['akAccueil','akMenu','fondu'], 'ak-options':['akMenu','akOptions'], 'ak-audiostream':['akOptions','akStream'],
-    'ak-configurer':['akStream','akCote'], 'ak-cote':['akCote','akCoteOk','fondu'], 'ak-deux':['akCote','akDeuxOk','fondu'], 'ak-nom':['akNom','akDemande','fondu'], 'ak-jumeler':['akDemande','akOk','fondu'],
+    'ak-configurer':['akStream','akCote'], 'ak-cote':['akCote','akCoteOk','fondu'], 'ak-deux':['akCote','akDeuxOk','fondu'], 'ak-aides':['akAides','akInfos'], 'ak-suivant':['akInfos','akConsignes'], 'ak-relier':['akConsignes','akReussi','fondu'], 'ak-nom':['akNom','akDemande','fondu'], 'ak-jumeler':['akDemande','akOk','fondu'],
   };
 
   dessinEcrans(geste,nom){
     if(geste==='cache'||geste==='adaptateur') return this.dessinRondo();
     let suite=this.ENCHAINEMENTS[geste]; if(!suite) return '';
     // Après AudioKey, l'iPhone connaît déjà l'AudioStream ; pour un SONNET 3, il faut lancer la recherche.
-    if(geste==='ios-auditifs'&&nom!=='Sonnet 3') suite=['iosAccess','iosTrouve'];
+    if(geste==='ios-auditifs'&&nom==='AudioStream') suite=['iosAccess','iosTrouve'];
     const T=(x,y,t,s,p)=>'<text x="'+x+'" y="'+y+'" font-size="'+(s||15)+'" '+(p||'font-weight="600" fill="#1A1718"')+'>'+t+'</text>';
     const m='text-anchor="middle"', noir='font-weight="700" fill="#1A1718"', bleu='#1F5FC4';
     const fond=(c)=>'<rect x="48" y="22" width="224" height="380" fill="'+c+'"/>', chev=(x,y)=>'<path d="m'+x+' '+(y-6)+' 6 6-6 6" fill="none" stroke="#8C8386" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -45,6 +45,10 @@
       akOptions:()=>ak(tiret+T(96,83,'Options de connectivité',14.5,noir),['AudioLink','AudioLink XT','AudioStream','SONNET 3'].map((t,i)=>rang(92+i*50,t,{p:noir})).join('')),
       akStream:()=>ak(haut('AudioStream'),['Configurer','Mise à jour','Réinitialiser'].map((t,i)=>rang(106+i*50,t,{p:noir})).join('')),
       akCote:()=>cotes(null), akCoteOk:()=>cotes(1), akDeuxOk:()=>cotes(2),
+      akAides:()=>ak(tiret+T(96,83,'Options de connectivité',14.5,noir),rang(100,'AudioStream',{p:noir})+rang(150,'SONNET 3',{p:noir})+T(160,220,'Aides auditives',14,m+' '+noir)+rang(238,'Starkey + SONNET 3',{p:noir,h:48})+rang(294,'Starkey + AudioStream',{p:noir})),
+      akInfos:()=>ak(haut('Configurer'),T(160,122,'Informations importantes',14.5,m+' '+noir)+barres(130).replace(/height="46"/g,'height="44"')+bouton(302,'Suivant')),
+      akConsignes:()=>ak(haut('Configurer'),'<g transform="translate(118 196) scale(.72)">'+this.dessinAide()+'</g><g transform="translate(222 90) scale(.5)">'+this.dessinSonnet3().replace(/ data-g="\w+"/g,'')+'</g>'+bouton(298,'Configurer')),
+      akReussi:()=>ak(haut('Configurer'),'<circle cx="160" cy="170" r="42" fill="#1E9E5A"/><path d="m141 171 13 13 26-28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+T(160,244,'Réglage réussi',17,m+' '+noir)+bouton(276,'OK')),
       akNom:()=>ak(haut('Votre nom'),'<rect x="60" y="120" width="200" height="52" rx="13" fill="#fff" stroke="'+bleu+'" stroke-width="2.500"/>'+T(76,153,'MAMIE',20,noir)+T(246,152,'5/7',14,'text-anchor="end" fill="#5A5356"')+bouton(212,'Sauvegarder')),
       akDemande:()=>ak(haut('Configurer'),barres(112))+demande(nom),
       akOk:()=>ak(haut('Configurer'),'<circle cx="160" cy="170" r="42" fill="#1E9E5A"/><path d="m141 171 13 13 26-28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+T(160,244,nom+' jumelé',17,m+' '+noir)+bouton(276,'OK')),

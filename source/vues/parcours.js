@@ -9,7 +9,7 @@
     // Sonnet 3, Bluetooth intégré — vidéos P-QCeVF8DRE (iOS), xgRZCRpKlKY (Android).
     // Une action par écran, gestes animés. Textes et sources : source/donnees/gestes-telephone.json.
     const gestes=(cle,st,plus)=>Logique.etapesGestes(DONNEES['gestes-telephone'],cle).map(e=>({...e,...((e.variantes||{})[st.marque]||{}),geste:'',tel:e.geste,parMarque:!!e.variantes,
-      rondo:cle.startsWith('adaptateur'), appareil:cle.startsWith('sonnet3')?'Sonnet 3':'AudioStream', ...(plus[e.geste]||{})}));
+      rondo:cle.startsWith('adaptateur'), appareil:cle.startsWith('sonnet3-aide-')?'Aide auditive':cle.startsWith('sonnet3')?'Sonnet 3':'AudioStream', ...(plus[e.geste]||{})}));
     // Le guide et les gestes sont souvent sur le même téléphone.
     const memeTel=(a,b)=>({ic:'phone',t:'Ce guide est sur le même téléphone ?',s:'Regardez d’abord les étapes '+a+' à '+b+', puis faites-les d’affilée. Votre place ici est gardée.'});
     const jumeau=(id,quoi)=>br('Une aide auditive de l’autre côté ?','Android 12 ou plus et aide auditive compatible ASHA : '+quoi+' <a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Vidéo</a>');
@@ -128,7 +128,7 @@
         if(ok.includes('audiolink')) L.push({img:'audiolink',to:'audiolink',n:String(++n),title:'AudioLink',sub:'Boîtier de streaming audio'});
         if(ok.includes('audiolinkxt')) L.push({img:'audiolinkxt',to:'audiolinkxt',n:String(++n),title:'AudioLink XT',sub:'Boîtier de streaming'+(st.appareil==='s3'?'':' · avec AudioStream')});
         if(st.appareil==='s3') L.push({img:'audiolinkxt',to:'tele_s3',n:String(++n),title:'Écouter la télévision',sub:'Avec l’AudioLink XT et sa station'});
-        if(st.appareil==='s3') L.push({img:'audiolinkxt',to:'aide_s3',n:String(++n),title:'Relier une aide auditive',sub:'De l’autre côté, avec l’AudioLink XT'});
+        if(st.appareil==='s3') L.push({img:'audiolinkxt',to:'aide_s3',n:String(++n),title:'Relier une aide auditive',sub:'De l’autre côté, avec l’AudioLink XT'},{to:'aide_tel_s3',icon:'phone',n:String(++n),title:'Aide auditive et téléphone',sub:'Écouter le téléphone des deux côtés'});
         if(ok.includes('finetuner')) L.push({img:'finetuner',to:'finetuner',n:String(++n),title:'FineTuner Echo',sub:'Télécommande'});
         if(ok.includes('audiokey')) L.push({to:'opt2',icon:'phone',title:'Application AudioKey',sub:'Réglages depuis votre smartphone'});
         if(ok.includes('proc')) L.push({to: a.fam==='Sonnet' ? (st.appareil==='s3'?'sonnet3':'sonnet12') : 'rondo3',
@@ -219,6 +219,11 @@
       notice:(st)=>avecNotePro(st,'Il faut l’<b>AudioLink XT</b> et une aide auditive <b>compatible ASHA</b>, Starkey par exemple. Un doute ? Demandez à votre audioprothésiste.'),
       steps:(st)=>gestes('sonnet3-aide',st,{ 'xt-allumer':{video:V('WuKWgdfxL6s','Voir la vidéo : allumer l’AudioLink XT')}, 'xt-appairer':{video:V('S8XaskywIcI','Voir la vidéo : SONNET 3 et aide auditive')}, 'xt-micro':{video:V('ABR6r3XMCQM','Voir la vidéo : micro à distance')} }),
       done:{h:'Vos deux côtés sont reliés',p:'Pour la télévision, reprenez le guide « Écouter la télévision » : l’appairage est déjà fait.'}},
+    aide_tel_s3:{type:'steps',crumb:'Aide auditive et téléphone',trail:'Aide auditive et téléphone',title:'Sonnet 3, aide auditive et téléphone',platform:true,
+      notice:(st)=>avecNotePro(st,'Un <b>SONNET 3</b> d’un côté, une <b>aide auditive compatible</b> de l’autre, Starkey par exemple.'),
+      stepsAndroid:(st)=>gestes('sonnet3-aide-android',st,{ balayer:{tip:memeTel(2,8)} }),
+      stepsApple:(st)=>gestes('sonnet3-aide-iphone',st,{ 'ios-reglages':{tip:memeTel(2,15)} }),
+      done:{h:'Le téléphone est relié des deux côtés',p:'Le son du téléphone arrive dans le SONNET 3 et dans l’aide auditive.'}},
     finetuner:{type:'steps',crumb:'FineTuner Echo',objet3d:'finetuner',trail:'FineTuner',title:'FineTuner Echo',
       steps:[
         {scene:'remote',h:'Réinitialiser la télécommande',p:'Maintenez ensemble <b>Volume +</b>, <b>Volume −</b> et la <b>demi-lune</b> de la colonne gauche. Une lumière verte doit s’allumer puis s’éteindre seule.'},

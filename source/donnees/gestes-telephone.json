@@ -947,6 +947,213 @@
           "ko": "Vérifiez que l’aide auditive et le SONNET 3 sont allumés, puis montez le volume de l’AudioLink XT. Toujours rien ? Voyez votre audioprothésiste ou contactez-nous."
         }
       }
+    ],
+    "sonnet3-aide-iphone": [
+      {
+        "reprend": "sonnet3-aide/aide-eteindre",
+        "p2": "Application <b>My Starkey</b> installée ? Désinstallez-la le temps de ces réglages.",
+        "sources": [
+          "starkey-xt",
+          "bimodal-medel",
+          "starkey-marche"
+        ]
+      },
+      {
+        "reprend": "sonnet3-iphone/ios-reglages"
+      },
+      {
+        "reprend": "sonnet3-iphone/ios-defiler"
+      },
+      {
+        "reprend": "sonnet3-iphone/ios-accessibilite"
+      },
+      {
+        "reprend": "sonnet3-iphone/ios-auditifs",
+        "p2": "Votre SONNET 3 est déjà dans la liste ? Touchez-le, puis <b>Oublier cet appareil</b>. AudioKey le reliera ensuite.",
+        "sources": [
+          "apple-auditif",
+          "bimodal-medel"
+        ]
+      },
+      {
+        "geste": "aide-tel",
+        "action": "Sortir l’aide auditive du chargeur",
+        "h": "Rallumer l’aide auditive",
+        "p": "Sortez l’aide auditive du chargeur et posez-la <b>tout près</b> de l’iPhone. Le téléphone peut maintenant la trouver.",
+        "p2": "Avec une pile : refermez bien le tiroir.",
+        "sources": [
+          "starkey-xt",
+          "starkey-marche",
+          "starkey-pile"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "reprend": "sonnet3-iphone/ios-chercher"
+      },
+      {
+        "reprend": "sonnet3-iphone/ios-choisir",
+        "action": "Toucher votre aide auditive",
+        "h": "Choisir votre aide auditive",
+        "p": "Le <b>nom de votre aide auditive</b> apparaît dans la liste. Touchez-le.",
+        "sources": [
+          "starkey-xt",
+          "apple-auditif"
+        ],
+        "q": {
+          "t": "Vous voyez votre aide auditive dans la liste ?",
+          "ok": "Parfait, touchez-la.",
+          "ko": "Remettez-la dans son chargeur, ressortez-la et gardez-la près de l’iPhone."
+        }
+      },
+      {
+        "reprend": "sonnet3-iphone/ios-jumeler",
+        "p2": "Ne jumelez pas le SONNET 3 ici : cela se fait dans AudioKey.",
+        "sources": [
+          "starkey-xt",
+          "apple-auditif"
+        ],
+        "statut": "confirme",
+        "note": "",
+        "q": {
+          "t": "L’iPhone affiche votre aide auditive connectée ?",
+          "ok": "Bravo ! Reste le SONNET 3.",
+          "ko": "Rapprochez l’aide auditive de l’iPhone et reprenez à l’étape 6."
+        }
+      },
+      {
+        "reprend": "audiostream-iphone/ak-ouvrir",
+        "p2": "Allumez le <b>SONNET 3</b> et posez-le à côté de l’iPhone.",
+        "sources": [
+          "starkey-xt"
+        ]
+      },
+      {
+        "reprend": "audiostream-iphone/ak-menu"
+      },
+      {
+        "reprend": "audiostream-iphone/ak-options"
+      },
+      {
+        "geste": "ak-aides",
+        "action": "Toucher Starkey + SONNET 3",
+        "h": "Choisir Starkey + SONNET 3",
+        "p": "Descendez jusqu’à <b>Aides auditives</b>, puis touchez <b>Starkey + SONNET 3</b>.",
+        "sources": [
+          "starkey-xt"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ak-suivant",
+        "action": "Toucher Suivant",
+        "h": "Lire, puis continuer",
+        "p": "Lisez les <b>informations importantes</b>, puis touchez <b>Suivant</b>.",
+        "sources": [
+          "starkey-xt"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "geste": "ak-relier",
+        "action": "Toucher Configurer",
+        "h": "Lancer le réglage",
+        "p": "Suivez les consignes affichées pour les deux appareils, puis touchez <b>Configurer</b>. Le réglage prend en général moins d’une minute.",
+        "sources": [
+          "starkey-xt"
+        ],
+        "statut": "confirme",
+        "q": {
+          "t": "AudioKey indique que c’est réussi ?",
+          "ok": "Bravo ! Touchez OK.",
+          "ko": "Vérifiez que les deux appareils sont allumés et tout près de l’iPhone, puis recommencez."
+        }
+      },
+      {
+        "reprend": "sonnet3-android/ecouter",
+        "p": "Lancez une <b>musique</b> : le son arrive <b>des deux côtés</b>.",
+        "sources": [
+          "bimodal-medel"
+        ]
+      }
+    ],
+    "sonnet3-aide-android": [
+      {
+        "reprend": "sonnet3-aide/aide-eteindre",
+        "p2": "Votre SONNET 3 doit <b>déjà être connecté</b> au téléphone. Sinon, suivez d’abord le guide « Connecter le Sonnet 3 au téléphone ».",
+        "sources": [
+          "bimodal-medel",
+          "starkey-marche"
+        ]
+      },
+      {
+        "reprend": "sonnet3-android/balayer"
+      },
+      {
+        "reprend": "sonnet3-android/maintenir"
+      },
+      {
+        "reprend": "sonnet3-android/activer"
+      },
+      {
+        "geste": "aide-tel",
+        "action": "Sortir l’aide auditive du chargeur",
+        "h": "Rallumer l’aide auditive",
+        "p": "Sortez l’aide auditive du chargeur et posez-la <b>tout près</b> du téléphone. Le téléphone peut maintenant la trouver.",
+        "p2": "Avec une pile : refermez bien le tiroir.",
+        "sources": [
+          "bimodal-medel",
+          "starkey-marche",
+          "starkey-pile"
+        ],
+        "statut": "confirme"
+      },
+      {
+        "reprend": "sonnet3-android/rechercher",
+        "h": "Chercher l’aide auditive",
+        "variantes": {
+          "samsung": {
+            "action": "Toucher Analyser",
+            "p": "Regardez sous <b>Appareils disponibles</b>. Si votre aide auditive n’y est pas, touchez <b>Analyser</b>, en haut à droite."
+          }
+        }
+      },
+      {
+        "reprend": "sonnet3-android/choisir",
+        "action": "Toucher votre aide auditive",
+        "h": "Choisir votre aide auditive",
+        "p": "Le <b>nom de votre aide auditive</b> apparaît dans la liste. Touchez-le.",
+        "sources": [
+          "bimodal-medel",
+          "google-auditif"
+        ],
+        "q": {
+          "t": "Vous voyez votre aide auditive dans la liste ?",
+          "ok": "Parfait, touchez-la.",
+          "ko": "Remettez-la dans son chargeur, ressortez-la et gardez-la près du téléphone. Puis relancez la recherche."
+        }
+      },
+      {
+        "reprend": "sonnet3-android/valider",
+        "p2": "",
+        "q": {
+          "t": "Le téléphone affiche votre aide auditive connectée ?",
+          "ok": "Bravo, c’est connecté !",
+          "ko": "Rapprochez l’aide auditive du téléphone et reprenez à l’étape 5."
+        }
+      },
+      {
+        "reprend": "sonnet3-android/ecouter",
+        "p": "Lancez une <b>musique</b> : le son arrive <b>des deux côtés</b>. Il faut Android 12 ou plus.",
+        "sources": [
+          "bimodal-medel"
+        ],
+        "q": {
+          "t": "Entendez-vous des deux côtés ?",
+          "ok": "Parfait, tout est prêt !",
+          "ko": "Aide Starkey ? Dans AudioKey : <b>Options de connectivité</b>, <b>Starkey + SONNET 3</b>, <b>Suivant</b>. Tous les téléphones ne savent pas envoyer le son aux deux appareils : contactez-nous."
+        }
+      }
     ]
   }
 }

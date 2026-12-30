@@ -39,6 +39,7 @@ export const GESTES = {
   // Aide auditive de l'autre côté.
   'aide-eteindre': { type: 'glisser', de: [160, 118], vers: [160, 218], zone: [95, 40, 130, 170], avant: {}, apres: { range: 1 }, suit: 'range' },
   'aide-allumer': { type: 'glisser', de: [88, 246], vers: [88, 136], zone: [20, 170, 136, 160], avant: { range: 1, etat: 1, cligne: 1 }, apres: { etat: 1, cligne: 1, aide: 1 }, suit: 'range' },
+  'aide-tel': { type: 'glisser', de: [88, 246], vers: [88, 136], zone: [20, 170, 136, 160], avant: { range: 1 }, apres: {}, suit: 'range' },
   'aide-sonnet': { type: 'glisser', de: [122, 300], vers: [122, 262], zone: [67, 200, 110, 160], avant: { couv: 1, etat: 1, cligne: 1, aide: 1 }, apres: { etat: 1, trouve: 1, aide: 1, led: 1 }, suit: 'couv' },
   'xt-micro': { type: 'toucher', de: [193, 100], zone: [170, 76, 48, 50], avant: { etat: 1 }, apres: { etat: 1, micro: 1 } },
   // Écrans enchaînés : dessinés dans source/vues/gestes-ecrans.js.
@@ -48,6 +49,7 @@ export const GESTES = {
   'ios-choisir': page(150, 226), 'ios-connecter': page(150, 226), 'ios-jumeler': page(210, 276, 104, 52),
   'ak-ouvrir': page(160, 275, 58, 68), 'ak-menu': page(74, 78, 48, 48), 'ak-options': page(130, 150),
   'ak-audiostream': page(150, 214), 'ak-configurer': page(150, 128), 'ak-cote': page(150, 184), 'ak-deux': page(150, 234),
+  'ak-aides': page(150, 262), 'ak-suivant': page(160, 320, 180, 50), 'ak-relier': page(160, 320, 180, 50),
   'ak-nom': page(160, 234, 180, 52), 'ak-jumeler': page(210, 276, 104, 52),
   ecouter: { type: 'toucher', de: [160, 288], zone: [118, 246, 84, 84], avant: { mus: 1 }, apres: { mus: 1, joue: 1 } },
 };

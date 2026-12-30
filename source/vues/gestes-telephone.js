@@ -37,7 +37,9 @@
       // Le processeur, qui reçoit le son.
       +'<g data-g="son"><circle data-g="onde0" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle data-g="onde1" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle cx="270" cy="306" r="33" fill="#E9DFDB" stroke="#E2001A" stroke-width="3"/>'
       +(rondo?'<g transform="translate(270 307) scale(.38)">'+this.dessinRondo3()+'</g>'
-        :'<g transform="'+(nom==='Sonnet 3'?'translate(282 249) scale(.27)':'translate(280.500 253) scale(.24)')+'">'+(nom==='Sonnet 3'?this.dessinSonnet3():this.dessinSonnet2({manchon:'audiostream'})).replace(/ data-g="\w+"/g,'')+'</g>')+'</g>';
+        :'<g transform="'+(nom!=='AudioStream'?'translate(282 249) scale(.27)':'translate(280.500 253) scale(.24)')+'">'+(nom!=='AudioStream'?this.dessinSonnet3():this.dessinSonnet2({manchon:'audiostream'})).replace(/ data-g="\w+"/g,'')+'</g>')
+      // Une aide auditive de l'autre côté : le son arrive aussi à elle.
+      +(nom==='Aide auditive'?'<circle data-g="onde2" cx="50" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle data-g="onde3" cx="50" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle cx="50" cy="306" r="33" fill="#E9DFDB" stroke="#E2001A" stroke-width="3"/><g transform="translate(55 308) scale(.46)">'+this.dessinAide()+'</g>':'')+'</g>';
   }
 
   dessinProcesseur(sonnet2,audiostream){
@@ -68,7 +70,7 @@
       op('roue',v('ok')||nom==='connecter'?0:v('rech')); tr('tourne','rotate('+Math.round(t/4%360)+')');
       op('trouve',v('ok')>.5?0:v('trouve')); op('autre',v('trouve')); op('ok',v('ok')>.5?1:0); op('dial',nom==='valider'?1-2*v('ok'):v('dial')); tr('boite','translate(0 '+(24*(1-v('dial'))).toFixed(1)+')');
       op('lire',1-v('joue')); op('pause',v('joue')); if(R.temps) R.temps.setAttribute('width',(4+v('joue')*(20+t/90%130)).toFixed(1));
-      op('son',v('joue')); [0,1].forEach(i=>{ const u=(t/1500+i/2)%1; R['onde'+i]&&R['onde'+i].setAttribute('r',(33+24*u).toFixed(1)); op('onde'+i,1-u); });
+      op('son',v('joue')); [0,1,2,3].forEach(i=>{ const u=(t/1500+i/2)%1; R['onde'+i]&&R['onde'+i].setAttribute('r',(33+24*u).toFixed(1)); op('onde'+i,1-u); });
       if(R.tuileBt) R.tuileBt.setAttribute('fill',nom==='maintenir'&&(prog>0||doigt.appui>.5)?'#2D7FF9':'#4A4346');
       if(R.trouveFond) R.trouveFond.setAttribute('fill',(nom==='choisir'||nom==='connecter')&&prog>0?'#E6EEFB':'#fff');
     }
