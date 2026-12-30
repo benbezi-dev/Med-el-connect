@@ -70,6 +70,46 @@
       "titre": "Charger le RONDO 3",
       "url": "https://medel.com/support/product-support/audio-processors/rondo3/handling-and-basics/rondo3_handling_charging",
       "releve": "2026-12-30"
+    },
+    "sonnet3-appairage": {
+      "titre": "Appairer le SONNET 3",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet3/connectivity/sonnet3_connectivity_pairing",
+      "releve": "2026-12-30"
+    },
+    "sonnet3-marche-arret": {
+      "titre": "Allumer et éteindre le SONNET 3",
+      "url": "https://www.medel.com/support/product-support/audio-processors/sonnet3/handling-and-basics/sonnet3_handling_switchingonoff",
+      "releve": "2026-12-30"
+    },
+    "sonnet3-appels": {
+      "titre": "Téléphoner avec le SONNET 3",
+      "url": "https://www.medel.com/support/product-support/audio-processors/sonnet3/connectivity/sonnet3_connectivity_makingphonecalls",
+      "releve": "2026-12-30"
+    },
+    "sonnet3-musique": {
+      "titre": "Écouter de la musique avec le SONNET 3",
+      "url": "https://www.medel.com/support/product-support/audio-processors/sonnet3/connectivity/sonnet3_connectivity_musicandmore",
+      "releve": "2026-12-30"
+    },
+    "google-bluetooth": {
+      "titre": "Aide Android : associer un appareil Bluetooth",
+      "url": "https://support.google.com/android/answer/9417604?hl=fr",
+      "releve": "2026-12-30"
+    },
+    "google-auditif": {
+      "titre": "Aide Android : connecter des appareils auditifs",
+      "url": "https://support.google.com/accessibility/android/answer/9426888?hl=fr",
+      "releve": "2026-12-30"
+    },
+    "samsung-bluetooth": {
+      "titre": "Samsung : activer le Bluetooth",
+      "url": "https://www.samsung.com/fr/support/mobile-devices/comment-activer-bluetooth-sur-mon-smartphone-galaxy/",
+      "releve": "2026-12-30"
+    },
+    "samsung-auditif": {
+      "titre": "Samsung : utiliser des appareils auditifs",
+      "url": "https://www.samsung.com/fr/support/mobile-devices/how-to-use-hearing-aids-with-samsung-galaxy-devices/",
+      "releve": "2026-12-30"
     }
   }
 }

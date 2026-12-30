@@ -53,7 +53,7 @@
     return { ...base, isDone:false,
       fillStyle:{ height:'100%', background:'linear-gradient(90deg,var(--accent),var(--accent-dark))', borderRadius:'99px', width:pct+'%', transition:'width .5s cubic-bezier(.2,.8,.2,1)' },
       stepLabel:'Étape '+(s.stepIndex+1)+' sur '+total, pct, dots,
-      step:{ sceneEl: st.geste && this.GESTES[st.geste] ? this.gesteEl(st.geste) : this.scene(st.scene), num:s.stepIndex+1, total, h:st.h,
+      step:{ sceneEl: st.tel ? this.gesteTelEl(st.tel,st.action,st.parMarque) : st.geste && this.GESTES[st.geste] ? this.gesteEl(st.geste) : this.scene(st.scene), num:s.stepIndex+1, total, h:st.h,
         pEl:this.H(st.p), hasP2:!!st.p2, p2El: st.p2?this.H(st.p2):null,
         hasEcrans:!!(st.ecrans&&st.ecrans.length), ecransEl: st.ecrans&&st.ecrans.length ? this.ecransEl(st.ecrans) : null,
         branches:(st.branches||[]).map(b=>({label:b.label, htmlEl:this.H(b.html)})),

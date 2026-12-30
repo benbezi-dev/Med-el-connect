@@ -1,0 +1,83 @@
+{
+  "description": "Gestes animés de l'aide à la connectivité. Chaque étape cite ses sources (sources.json). statut : confirme, ou deduit avec une note.",
+  "notes": [
+    "Le balayage puis l'appui long sur l'icône Bluetooth est le seul chemin décrit à la fois par Google et par Samsung : il évite les menus propres à chaque marque.",
+    "Non trouvé : le nom exact affiché par le téléphone pour un SONNET 3, et la durée pendant laquelle il reste visible, la couleur du voyant à l'allumage (dessiné en blanc).",
+    "variantes : textes propres à une marque, choisis par l'utilisateur."
+  ],
+  "valeurs": {
+    "sonnet3-android": [
+      {
+        "geste": "eteindre", "action": "Glisser le couvercle vers le bas",
+        "h": "Éteindre le processeur",
+        "p": "Vérifiez que le verrou est ouvert, puis tirez le <b>couvercle des piles vers le bas</b> jusqu’à voir toutes les inscriptions. Attendez <b>2 secondes</b>.",
+        "p2": "Vous avez deux SONNET 3 ? Éteignez les deux.",
+        "sources": ["sonnet3-marche-arret", "sonnet3-appairage"], "statut": "confirme"
+      },
+      {
+        "geste": "approcher", "action": "Rapprocher du téléphone",
+        "h": "Le poser contre le téléphone",
+        "p": "Posez le processeur tout près du téléphone, à <b>moins de 3 cm</b>.",
+        "sources": ["sonnet3-appairage"], "statut": "confirme"
+      },
+      {
+        "geste": "allumer", "action": "Glisser le couvercle vers le haut",
+        "h": "Rallumer le processeur",
+        "p": "Faites glisser le couvercle <b>jusqu’en haut</b>. Le voyant clignote : le processeur est allumé.",
+        "p2": "Laissez-le à côté du téléphone jusqu’à la fin.",
+        "sources": ["sonnet3-marche-arret", "sonnet3-appairage"], "statut": "confirme"
+      },
+      {
+        "geste": "balayer", "action": "Balayer vers le bas",
+        "h": "Ouvrir les réglages rapides",
+        "p": "Posez le doigt <b>tout en haut</b> de l’écran du téléphone et faites-le glisser <b>vers le bas</b>.",
+        "sources": ["google-bluetooth", "samsung-bluetooth"], "statut": "confirme"
+      },
+      {
+        "geste": "maintenir", "action": "Garder le doigt sur Bluetooth",
+        "h": "Appuyer longtemps sur Bluetooth",
+        "p": "Posez le doigt sur l’icône <b>Bluetooth</b> et <b>gardez-le appuyé 2 à 3 secondes</b>. La page Bluetooth s’ouvre.",
+        "p2": "Vous ne voyez pas l’icône ? Balayez encore une fois vers le bas.",
+        "sources": ["google-bluetooth", "samsung-bluetooth"], "statut": "deduit",
+        "note": "Geste et durée confirmés ; le second balayage si l'icône manque est déduit."
+      },
+      {
+        "geste": "activer", "action": "Toucher l’interrupteur",
+        "h": "Allumer le Bluetooth",
+        "p": "Touchez l’<b>interrupteur</b> pour qu’il soit allumé. S’il l’est déjà, ne touchez à rien.",
+        "sources": ["samsung-bluetooth", "sonnet3-appairage"], "statut": "deduit",
+        "note": "Bluetooth à activer : confirmé. Samsung décrit un glissement de l'interrupteur ; le toucher est déduit."
+      },
+      {
+        "geste": "rechercher", "action": "Toucher Associer un nouvel appareil",
+        "h": "Chercher le processeur",
+        "p": "Touchez <b>Associer un nouvel appareil</b>. Le téléphone cherche autour de lui.",
+        "variantes": {
+          "samsung": { "action": "Toucher Analyser", "p": "Regardez sous <b>Appareils disponibles</b>. Si votre processeur n’y est pas, touchez <b>Analyser</b>, en haut à droite." }
+        },
+        "sources": ["google-bluetooth", "samsung-bluetooth"], "statut": "confirme"
+      },
+      {
+        "geste": "choisir", "action": "Toucher SONNET 3",
+        "h": "Choisir votre SONNET 3",
+        "p": "Votre processeur apparaît dans la liste. Touchez <b>son nom</b>.",
+        "sources": ["sonnet3-appairage"], "statut": "confirme",
+        "q": { "t": "Vous voyez votre SONNET 3 dans la liste ?", "ok": "Parfait, touchez-le.", "ko": "Éteignez-le, attendez 2 secondes, rapprochez-le à moins de 3 cm et rallumez-le. Puis relancez la recherche." }
+      },
+      {
+        "geste": "valider", "action": "Toucher Associer",
+        "h": "Accepter l’association",
+        "p": "Si le téléphone pose une question, touchez <b>Associer</b> (ou <b>OK</b>, selon le téléphone).",
+        "p2": "Deux SONNET 3 ? Attendez que le premier soit connecté, puis choisissez le second.",
+        "sources": ["samsung-auditif", "samsung-bluetooth", "google-auditif"], "statut": "confirme",
+        "q": { "t": "Le téléphone affiche votre SONNET 3 connecté ?", "ok": "Bravo, c’est connecté ! C’est à faire une seule fois par processeur.", "ko": "Rapprochez le SONNET 3 du téléphone et reprenez à l’étape 1." }
+      },
+      {
+        "geste": "ecouter", "action": "Lancer une musique",
+        "h": "Écouter",
+        "p": "Lancez une <b>musique</b> ou passez un <b>appel</b> : le son arrive dans le SONNET 3. Le volume se règle <b>sur le téléphone</b>.",
+        "sources": ["sonnet3-musique", "sonnet3-appels"], "statut": "confirme"
+      }
+    ]
+  }
+}

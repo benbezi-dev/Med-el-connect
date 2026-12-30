@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { GESTES } from '../source/logique/gestes.js';
 
 const R = fileURLToPath(new URL('..', import.meta.url)), lire = (f) => readFileSync(R + f, 'utf8');
 const json = (n) => JSON.parse(lire('source/donnees/' + n + '.json')), v = (n) => json(n).valeurs;
@@ -29,6 +30,9 @@ for (const k of [...g.panne, ...g.casse, ...Object.keys(g.accessoires)]) if (!ar
 const sources = v('sources'), cites = [['contact', json('contact').sources], ...Object.entries(v('appareils')).map(([k, a]) => [k, a.sources])];
 const diag = v('sources-diagnostic');
 for (const [k, s] of Object.entries(diag)) { cites.push([k, s.sources]); if (!arbre[k]) faute('source pour un écran absent : ' + k); if (s.statut !== 'confirme' && !s.note) faute(k + ' : déduction sans explication'); }
+// Gestes animés : dessin connu, source citée, déduction expliquée
+for (const [k, l] of Object.entries(v('gestes-telephone'))) l.forEach((e, i) => { const n = k + ' étape ' + (i + 1);
+  cites.push([n, e.sources]); if (!GESTES[e.geste]) faute(n + ' : geste inconnu ' + e.geste); if (e.statut !== 'confirme' && !e.note) faute(n + ' : déduction sans explication'); });
 for (const [k, l] of cites) if (!l?.length || l.some((s) => !sources[s])) faute('source inconnue ou manquante : ' + k);
 // Images et modèles
 const images = new Set(readdirSync(R + 'source/images').map((f) => f.replace(/\.\w+$/, '')));

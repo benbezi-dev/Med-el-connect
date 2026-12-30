@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { etatGarantie } from '../source/logique/garantie.js';
 import { etatStandard } from '../source/logique/horaires.js';
 import { resumeDiagnostic } from '../source/logique/diagnostic.js';
+import { GESTES, DUREE, poseGeste, avanceeGlisse, dansCible } from '../source/logique/gestes.js';
 import { photographier, relire } from '../source/logique/progression.js';
 
 test('garantie : au mois près', () => {
@@ -55,4 +56,22 @@ test('progression : écartée si inutilisable', () => {
   assert.equal(lit(avec({}), T + 31 * J), null);
   for (const t of [null, '', '{', 'null', '[]', '3', avec({ format: 0 }), avec({ stack: ['home', 'appareil', 'aide', 'disparu'] }),
     avec({ stack: ['home', 'appareil', 'aide', 'toString'] }), avec({ appareil: 'inconnu' }), avec({ stepIndex: -1 }), avec({ quiz: null })]) assert.equal(lit(t), null, String(t));
+});
+
+test('gestes : la démonstration part de l’état de départ et finit à l’arrivée', () => {
+  for (const [nom, g] of Object.entries(GESTES)) {
+    const a = poseGeste(g, 0), z = poseGeste(g, DUREE);
+    assert.deepEqual([a.prog, a.res, z.prog, z.res], [0, 0, 1, 1], nom);
+    assert.deepEqual([a.doigt.vu, z.doigt.vu], [0, 0], nom);
+    let avant = 0;
+    for (let t = 0; t <= DUREE; t += 50) { const p = poseGeste(g, t).prog; assert.ok(p >= avant, nom); avant = p; }
+  }
+});
+test('gestes : un essai au doigt est jugé avec tolérance', () => {
+  const b = GESTES.balayer, [x, y] = b.de, dy = b.vers[1] - y;
+  assert.equal(avanceeGlisse(b, 0, dy), 1);
+  assert.equal(avanceeGlisse(b, 0, -40), 0);
+  assert.ok(avanceeGlisse(b, 60, dy / 2) > .49);
+  assert.ok(dansCible(b, x + 20, y + 10));
+  assert.ok(!dansCible(GESTES.maintenir, 10, 370));
 });

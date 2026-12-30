@@ -7,18 +7,25 @@
     const sav='Toujours rien ? Essayez un autre téléphone. Sinon retournez-nous l’AudioStream : s’il a moins de deux ans, il sera remplacé à neuf.';
 
     // Sonnet 3, Bluetooth intégré — vidéos P-QCeVF8DRE (iOS), xgRZCRpKlKY (Android).
-    const s3Steps=(apple)=>[
-      {scene:'off',h:'Éteindre et approcher',p:'Éteignez vos Sonnet 3 et posez-les <b>à moins de 3 cm</b> du téléphone. Puis rallumez-les.',
-        tip:{ic:'bluetooth',t:'Une seule fois',s:'Chaque processeur ne s’appaire qu’une fois avec le téléphone.'}},
-      apple
-        ? {scene:'phone-bt',h:'Chercher dans Accessibilité',p:'Activez le <b>Bluetooth</b>, puis '+K('Réglages','Settings')+' → '+K('Accessibilité','Accessibility')+' → '+K('Appareils auditifs','Hearing Devices')+'. Lancez la recherche.'}
-        : {scene:'phone-bt',h:'Chercher en Bluetooth',p:'Activez le <b>Bluetooth</b> du téléphone et lancez la recherche d’appareils Bluetooth.'},
-      {scene:'pair',h:'Jumeler',p:'Vos Sonnet 3 apparaissent : touchez-les pour lancer le jumelage.',video:V(apple?'P-QCeVF8DRE':'xgRZCRpKlKY','Voir la vidéo officielle MED-EL'),
-        q:{t:'Le téléphone affiche vos Sonnet 3 connectés ?',ok:'Bravo, c’est jumelé !',ko:'Rapprochez les Sonnet 3 du téléphone et réessayez.'},
-        branches: apple?[]:[br('Une aide auditive de l’autre côté ?','Android 12 ou plus et aide auditive compatible ASHA : une fois le Sonnet 3 connecté, allumez l’aide auditive et jumelez-la dans le Bluetooth. Si elle gère le <b>Bluetooth LE Audio</b>, désactivez ce réglage. <a href="https://www.youtube.com/watch?v=Lmw3I0Q1Mto" target="_blank" rel="noopener">Vidéo</a>'),
+    // Android : une action par écran, gestes animés. Textes et sources : source/donnees/gestes-telephone.json.
+    const s3Android=(st)=>{
+      const L=DONNEES['gestes-telephone']['sonnet3-android'].map(e=>({...e,...((e.variantes||{})[st.marque]||{}),geste:'',tel:e.geste,parMarque:!!e.variantes}));
+      const en=(nom,plus)=>Object.assign(L.find(e=>e.tel===nom),plus);
+      en('balayer',{tip:{ic:'phone',t:'Ce guide est sur le même téléphone ?',s:'Regardez d’abord les étapes 4 à 9, puis faites-les d’affilée. Votre place ici est gardée.'}});
+      en('valider',{video:V('xgRZCRpKlKY','Voir la vidéo officielle MED-EL')});
+      en('ecouter',{video:V('5IsQNF7-U2s','Voir la vidéo : téléphoner'),
+        branches:[br('Une aide auditive de l’autre côté ?','Android 12 ou plus et aide auditive compatible ASHA : une fois le Sonnet 3 connecté, allumez l’aide auditive et jumelez-la dans le Bluetooth. Si elle gère le <b>Bluetooth LE Audio</b>, désactivez ce réglage. <a href="https://www.youtube.com/watch?v=Lmw3I0Q1Mto" target="_blank" rel="noopener">Vidéo</a>'),
           br('Aide auditive Starkey ?','Dans AudioKey : '+K('Options de connectivité')+' → <b>Aides auditives</b> → <b>Starkey + SONNET 3</b>, puis '+K('Suivant')+'.')],
-        pro: apple?'':'Bimodal : liste de téléphones testés sur <b>go.medel.com/sonnet3-bimodal-compatibility</b>.',
-        ecrans: apple?[]:[{e:'options',tap:[50,94.2],legende:'Aide Starkey : Starkey + SONNET 3'},{e:'bimodalS3',tap:[73,95],legende:'Lisez puis touchez Suivant'}]},
+        ecrans:[{e:'options',tap:[50,94.2],legende:'Aide Starkey : Starkey + SONNET 3'},{e:'bimodalS3',tap:[73,95],legende:'Lisez puis touchez Suivant'}],
+        pro:'Bimodal : liste de téléphones testés sur <b>go.medel.com/sonnet3-bimodal-compatibility</b>.'});
+      return L;
+    };
+    const s3Apple=()=>[
+      {scene:'off',h:'Éteindre et approcher',p:'Éteignez vos Sonnet 3 et attendez <b>2 secondes</b>. Posez-les <b>à moins de 3 cm</b> du téléphone, puis rallumez-les.',
+        tip:{ic:'bluetooth',t:'Une seule fois',s:'Chaque processeur ne s’appaire qu’une fois avec le téléphone.'}},
+      {scene:'phone-bt',h:'Chercher dans Accessibilité',p:'Activez le <b>Bluetooth</b>, puis '+K('Réglages','Settings')+' → '+K('Accessibilité','Accessibility')+' → '+K('Appareils auditifs','Hearing Devices')+'. Lancez la recherche.'},
+      {scene:'pair',h:'Jumeler',p:'Vos Sonnet 3 apparaissent : touchez-les pour lancer le jumelage.',video:V('P-QCeVF8DRE','Voir la vidéo officielle MED-EL'),
+        q:{t:'Le téléphone affiche vos Sonnet 3 connectés ?',ok:'Bravo, c’est jumelé !',ko:'Rapprochez les Sonnet 3 du téléphone et réessayez.'}},
       {scene:'appel',h:'Téléphoner et écouter',p:'Appelez ou décrochez comme d’habitude : le son arrive dans le Sonnet 3. Le volume se règle <b>sur le téléphone</b>.',video:V('5IsQNF7-U2s','Voir la vidéo : téléphoner'),
         q:{t:'Petit jeu : pour monter le son d’un appel, je règle…',oui:'Le téléphone',non:'Le processeur',ok:'Exact ! Le volume du streaming se règle sur le téléphone.',ko:'Raté : d’après MED-EL, c’est le volume du téléphone qui compte.'}}
     ];
@@ -290,8 +297,8 @@
       ]}},
     sonnet3:{type:'steps',crumb:'Sonnet 3',trail:'Sonnet 3',title:'Sonnet 3',platform:true,
       notice:(st)=>avecNotePro(st,''),
-      stepsAndroid:(st)=>s3Steps(false),
-      stepsApple:(st)=>s3Steps(true),
+      stepsAndroid:(st)=>s3Android(st),
+      stepsApple:()=>s3Apple(),
       done:{h:'Sonnet 3 connecté',p:'Votre processeur reçoit le son de votre téléphone.'}},
     mixte:{type:'steps',crumb:'Sonnet 3 + AudioStream',trail:'Mixte',title:'Sonnet 3 d’un côté, AudioStream de l’autre',
       notice:(st)=>avecNotePro(st,'Pour qui porte un <b>Sonnet 3</b> d’un côté et un <b>Sonnet, Sonnet 2 ou Rondo 3</b> avec AudioStream de l’autre : le son arrive des deux côtés.'),
