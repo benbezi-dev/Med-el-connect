@@ -35,22 +35,16 @@
     return '<rect x="38" y="12" width="244" height="420" rx="40" fill="#1A1718"/><g clip-path="url(#gtEcran)">'+accueil+reglages+panneau+musique
       +'<g data-g="barre">'+T(66,42,'10:52',13,gras+' data-g="heure" fill="#fff"')+'</g></g><circle cx="160" cy="36" r="5" fill="#1A1718"/>'
       // Le processeur, qui reçoit le son.
-      +'<g data-g="son"><circle data-g="onde0" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle data-g="onde1" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle cx="270" cy="306" r="33" fill="#fff" stroke="#E2001A" stroke-width="3"/>'
-      +(rondo?'<circle cx="270" cy="306" r="20" fill="#3A3335"/><circle cx="270" cy="306" r="12" fill="none" stroke="#8C8386" stroke-width="2"/>'
-        :'<g transform="translate(274 271) scale(.225)"><path d="M-14 128C-50 118-62 90-60 62" fill="none" stroke="#8C8386" stroke-width="8" stroke-linecap="round"/><circle cx="-60" cy="50" r="28" fill="#3A3335"/><path d="M-8 98C-14 58 34 44 46 84" fill="none" stroke="#A79FA1" stroke-width="14" stroke-linecap="round"/><path d="M-30 128q0-36 30-36t30 36v60h-60z" fill="#3A3335"/><rect x="-33" y="174" width="66" height="112" rx="19" fill="#E2001A"/></g>')+'</g>';
+      +'<g data-g="son"><circle data-g="onde0" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle data-g="onde1" cx="270" cy="306" fill="none" stroke="#E2001A" stroke-width="4"/><circle cx="270" cy="306" r="33" fill="#E9DFDB" stroke="#E2001A" stroke-width="3"/>'
+      +(rondo?'<g transform="translate(270 307) scale(.38)">'+this.dessinRondo3()+'</g>'
+        :'<g transform="translate(282 249) scale(.27)">'+(nom==='Sonnet 3'?this.dessinSonnet3():this.dessinSonnet2({manchon:'audiostream'})).replace(/ data-g="\w+"/g,'')+'</g>')+'</g>';
   }
 
-  dessinProcesseur(audiostream){
+  dessinProcesseur(sonnet2,audiostream){
     const T=(x,y,t,s,p)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" text-anchor="middle" '+(p||'')+'>'+t+'</text>';
     return '<g data-g="tel"><rect x="188" y="30" width="180" height="300" rx="30" fill="#1A1718"/><rect x="197" y="39" width="162" height="282" rx="22" fill="url(#gtFond)"/>'+T(262,104,'10:52',34,'fill="#fff" font-weight="600"')
       +'<g data-g="mesure"><path d="M156 346H187M156 339v14M187 339v14" stroke="#E2001A" stroke-width="3" stroke-linecap="round"/>'+T(112,351,'3 cm max',16,'fill="#B00015" font-weight="800"')+'</g></g>'
-      +'<g data-g="proc"><path d="M-14 128C-50 118-62 90-60 62" fill="none" stroke="#8C8386" stroke-width="5" stroke-linecap="round" data-g="cable"/><g data-g="antenne"><circle cx="-60" cy="50" r="25" fill="#3A3335"/><circle cx="-60" cy="50" r="10" fill="#5A5356"/></g>'
-      +'<path d="M-8 98C-14 58 34 44 46 84" fill="none" stroke="#CFC8C9" stroke-width="13" stroke-linecap="round"/>'
-      +'<path d="M-30 128q0-36 30-36t30 36v78h-60z" fill="#3A3335"/><path d="M-20 124q2-22 18-23" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".25"/>'
-      +'<circle cx="0" cy="124" r="6.500" fill="#5A5356"/><g data-g="led"><circle cx="0" cy="124" r="14" fill="#fff" opacity=".4"/><circle cx="0" cy="124" r="6.500" fill="#fff"/></g>'
-      +'<rect x="-25" y="200" width="50" height="104" rx="12" fill="#CFC8C9"/><circle cx="0" cy="236" r="16" fill="#EEE9E7" stroke="#A79FA1" stroke-width="2"/><circle cx="0" cy="274" r="16" fill="#EEE9E7" stroke="#A79FA1" stroke-width="2"/>'
-      +'<path d="M-19 182H19M-19 191H8" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".9"/>'
-      +'<g data-g="couv">'+(audiostream?'<rect x="-33" y="174" width="66" height="140" rx="19" fill="#fff" stroke="#A79FA1" stroke-width="2.500"/><path transform="translate(0 232) scale(1.500)" d="'+this.BT+'" fill="none" stroke="#1F5FC4" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>':'<rect x="-33" y="174" width="66" height="140" rx="19" fill="#E2001A"/><path d="M-22 190q0-7 8-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M-10 246H10M-10 254H10M-10 262H10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>')+'</g></g>'
+      +'<g data-g="proc">'+(sonnet2?this.dessinSonnet2({manchon:audiostream?'audiostream':'plein'}):'<g transform="translate(0 22) scale(.93)">'+this.dessinSonnet3()+'</g>')+'</g>'
       +'<g data-g="attente"><circle cx="262" cy="120" r="34" fill="#fff"/><circle data-g="tour" cx="262" cy="120" r="34" fill="none" stroke="#1E9E5A" stroke-width="7" stroke-linecap="round" stroke-dasharray="214" transform="rotate(-90 262 120)"/><text data-g="sec" x="262" y="128" font-size="22" font-weight="800" text-anchor="middle" fill="#1A1718">2 s</text></g>';
   }
 
@@ -92,7 +86,7 @@
     const svg=(d)=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
     hote.innerHTML=(choix?'<div role="group" aria-label="Marque du téléphone" style="display:flex;gap:6px;margin-bottom:10px">'+[['samsung','Samsung'],['autre','Autre marque']].map(([k,n])=>'<button type="button" data-m="'+k+'" aria-pressed="'+(marque===k)+'" style="'+bt+'flex:1;border:2px solid '+(marque===k?'var(--ink)':'var(--line)')+';background:'+(marque===k?'var(--ink)':'var(--card-bg)')+';color:'+(marque===k?'#fff':'var(--ink)')+'">'+n+'</button>').join('')+'</div>':'')
       +'<div style="position:relative;border-radius:16px;overflow:hidden;background:#E9DFDB;border:1px solid var(--line)"><svg data-s viewBox="0 0 320 360" width="100%" role="img" style="display:block;font-family:Manrope,system-ui,sans-serif;user-select:none;-webkit-user-select:none"><defs><linearGradient id="gtFond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9354A"/><stop offset="1" stop-color="#6D2A4A"/></linearGradient><clipPath id="gtEcran"><rect x="48" y="22" width="224" height="410" rx="31"/></clipPath></defs>'
-      +(proc?this.dessinProcesseur(geste==='audiostream'):this.dessinEcrans(geste,appareil||'Sonnet 3')||this.dessinTelephone(appareil||'Sonnet 3',rondo,geste==='connecter'))
+      +(proc?this.dessinProcesseur(['oter','audiostream'].includes(geste),geste==='audiostream'):this.dessinEcrans(geste,appareil||'Sonnet 3')||this.dessinTelephone(appareil||'Sonnet 3',rondo,geste==='connecter'))
       +'<g data-g="trace"><g transform="translate('+a[0]+' '+a[1]+') rotate('+ang+')"><path d="M0 0H'+(long-4)+'" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".9"/><path d="M0 0H'+(long-8)+'M'+(long-16)+'-8 '+(long-6)+' 0 '+(long-16)+' 8" fill="none" stroke="#1A1718" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
       +'<rect data-g="cible" x="'+G.zone[0]+'" y="'+G.zone[1]+'" width="'+G.zone[2]+'" height="'+G.zone[3]+'" rx="20" fill="#FFD84A" fill-opacity=".22" stroke="#FFC400" stroke-width="4" opacity="0"/>'
       +'<g data-g="touche"><circle r="27" fill="#FFC400" opacity=".5"/><circle r="27" fill="none" stroke="#fff" stroke-width="3"/></g>'
@@ -153,8 +147,8 @@
 
   // Première question du guide AudioStream : la réponse choisit le parcours.
   monterNombre(hote,nombre,surNombre){
-    const mini=(x)=>'<g transform="translate('+x+' 0) scale(.42)"><path d="M-14 128C-50 118-62 90-60 62" fill="none" stroke="#8C8386" stroke-width="7" stroke-linecap="round"/><circle cx="-60" cy="50" r="25" fill="#3A3335"/><path d="M-8 98C-14 58 34 44 46 84" fill="none" stroke="#A79FA1" stroke-width="13" stroke-linecap="round"/><path d="M-30 128q0-36 30-36t30 36v60h-60z" fill="#3A3335"/><rect x="-33" y="174" width="66" height="130" rx="19" fill="#fff" stroke="#A79FA1" stroke-width="4"/><path transform="translate(0 236) scale(1.600)" d="'+this.BT+'" fill="none" stroke="#1F5FC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>';
-    hote.innerHTML='<div role="group" aria-label="Nombre de processeurs" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">'+[[1,'Un seul'],[2,'Deux']].map(([n,t])=>'<button type="button" data-n="'+n+'" aria-pressed="'+(nombre===n)+'" style="font-family:inherit;font-size:19px;font-weight:800;color:var(--ink);padding:14px 6px 16px;border-radius:18px;cursor:pointer;background:'+(nombre===n?'#E6EEFB':'#E9DFDB')+';border:3px solid '+(nombre===n?'#1F5FC4':'transparent')+'"><svg viewBox="0 0 150 135" width="100%" aria-hidden="true" style="display:block;margin-bottom:8px">'+(n===1?mini(80):mini(44)+mini(116))+'</svg>'+t+'</button>').join('')+'</div>';
+    const mini=(x)=>'<g transform="translate('+x+' -33) scale(.48)">'+this.dessinSonnet2({manchon:'audiostream'}).replace(/ data-g="\w+"/g,'')+'</g>';
+    hote.innerHTML='<div role="group" aria-label="Nombre de processeurs" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">'+[[1,'Un seul'],[2,'Deux']].map(([n,t])=>'<button type="button" data-n="'+n+'" aria-pressed="'+(nombre===n)+'" style="font-family:inherit;font-size:19px;font-weight:800;color:var(--ink);padding:14px 6px 16px;border-radius:18px;cursor:pointer;background:'+(nombre===n?'#E6EEFB':'#E9DFDB')+';border:3px solid '+(nombre===n?'#1F5FC4':'transparent')+'"><svg viewBox="0 0 150 135" width="100%" aria-hidden="true" style="display:block;margin-bottom:8px">'+(n===1?mini(92):mini(54)+mini(130))+'</svg>'+t+'</button>').join('')+'</div>';
     hote.querySelectorAll('[data-n]').forEach(b=>{ b.onclick=()=>surNombre(+b.dataset.n); });
   }
   // Change de parcours : les étapes cochées de l'ancien ne valent plus rien.

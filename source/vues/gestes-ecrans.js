@@ -56,7 +56,7 @@
   // RONDO 3 vu de face, posé devant le téléphone. Prise en bas, fermée par un cache.
   dessinRondo(){
     return '<g data-g="tel"><rect x="188" y="30" width="180" height="300" rx="30" fill="#1A1718"/><rect x="197" y="39" width="162" height="282" rx="22" fill="url(#gtFond)"/><text x="262" y="104" font-size="34" text-anchor="middle" fill="#fff" font-weight="600">10:52</text></g>'
-      +'<g data-g="rondo"><rect x="-15" y="54" width="30" height="20" rx="4" fill="#8C8386"/><rect x="-9" y="66" width="18" height="6" rx="3" fill="#1A1718"/><circle r="66" fill="#3A3335"/><circle r="50" fill="none" stroke="#5A5356" stroke-width="3"/><path d="M-44-26A52 52 0 0 1-12-50" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".3"/>'
+      +'<g data-g="rondo"><rect x="-15" y="54" width="30" height="20" rx="4" fill="#8C8386"/><rect x="-9" y="66" width="18" height="6" rx="3" fill="#1A1718"/>'+this.dessinRondo3()
       +'<g data-g="cap"><rect x="-19" y="65" width="38" height="17" rx="8" fill="#E2001A"/></g>'
       +'<g data-g="adapt"><rect x="-8" y="64" width="16" height="26" rx="3" fill="#CFC8C9"/><rect x="-29" y="84" width="58" height="82" rx="19" fill="#fff" stroke="#A79FA1" stroke-width="2.500"/><path transform="translate(0 122) scale(1.500)" d="'+this.BT+'" fill="none" stroke="#1F5FC4" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
       +'<g data-g="fait"><circle cx="150" cy="86" r="21" fill="#1E9E5A" stroke="#fff" stroke-width="4"/><path d="m141 87 6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>';
