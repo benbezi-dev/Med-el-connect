@@ -42,7 +42,8 @@
 
   dessinProcesseur(sonnet2,audiostream){
     const T=(x,y,t,s,p)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" text-anchor="middle" '+(p||'')+'>'+t+'</text>';
-    return '<g data-g="tel"><rect x="188" y="30" width="180" height="300" rx="30" fill="#1A1718"/><rect x="197" y="39" width="162" height="282" rx="22" fill="url(#gtFond)"/>'+T(262,104,'10:52',34,'fill="#fff" font-weight="600"')
+    // Le câble et l'antenne passent derrière le téléphone.
+    return '<g data-g="fil">'+(sonnet2?this.antenneSonnet(22,140,125,288,58):'<g transform="translate(0 22) scale(.93)">'+this.antenneSonnet(29,158,134,286,62)+'</g>')+'</g><g data-g="tel"><rect x="188" y="30" width="180" height="300" rx="30" fill="#1A1718"/><rect x="197" y="39" width="162" height="282" rx="22" fill="url(#gtFond)"/>'+T(262,104,'10:52',34,'fill="#fff" font-weight="600"')
       +'<g data-g="mesure"><path d="M156 346H187M156 339v14M187 339v14" stroke="#E2001A" stroke-width="3" stroke-linecap="round"/>'+T(112,351,'3 cm max',16,'fill="#B00015" font-weight="800"')+'</g></g>'
       +'<g data-g="proc">'+(sonnet2?this.dessinSonnet2({manchon:audiostream?'audiostream':'plein'}):'<g transform="translate(0 22) scale(.93)">'+this.dessinSonnet3()+'</g>')+'</g>'
       +'<g data-g="attente"><circle cx="262" cy="120" r="34" fill="#fff"/><circle data-g="tour" cx="262" cy="120" r="34" fill="none" stroke="#1E9E5A" stroke-width="7" stroke-linecap="round" stroke-dasharray="214" transform="rotate(-90 262 120)"/><text data-g="sec" x="262" y="128" font-size="22" font-weight="800" text-anchor="middle" fill="#1A1718">2 s</text></g>';
@@ -53,7 +54,7 @@
     const v=k=>e[k]||0, op=(k,x)=>{ if(R[k]) R[k].setAttribute('opacity',Math.max(0,Math.min(1,x)).toFixed(3)); }, tr=(k,x)=>{ if(R[k]) R[k].setAttribute('transform',x); };
     if(R.pageB||R.rondo||R.contenu) this.poserEcrans(R,nom,v,op,tr);
     else if(R.proc){
-      tr('proc','translate('+(nom==='eteindre'||nom==='oter'?160:122-36*v('loin'))+' -22)'); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')');
+      ['fil','proc'].forEach(k=>tr(k,'translate('+(nom==='eteindre'||nom==='oter'?140:122-36*v('loin'))+' -22)')); tr('couv','translate(0 '+(38*v('couv')).toFixed(1)+')');
       op('tel',v('tel')); op('mesure',nom==='approcher'?res:nom==='allumer'?1:0); if(nom==='oter') op('couv',1-v('parti')); op('led',v('led')*(res>.05&&nom!=='eteindre'?.55+.45*Math.cos(t/170):1));
       op('attente',nom==='eteindre'?res:0);
       if(nom==='eteindre'){ const a=essai?res:Math.max(0,Math.min(1,(t-4600)/2000)); R.tour.setAttribute('stroke-dashoffset',(214*(1-a)).toFixed(1)); R.sec.textContent=a>=1?'OK':a>=.5?'1 s':'2 s'; }

@@ -13,7 +13,7 @@ const page = (x, y, l = 208, h = 50) => ({ type: 'toucher', de: [x, y], zone: [l
 
 /** @type {Record<string, Geste>} */
 export const GESTES = {
-  eteindre: { type: 'glisser', de: [160, 262], vers: [160, 300], zone: [105, 190, 110, 150], avant: { led: 1 }, apres: { couv: 1 }, suit: 'couv' },
+  eteindre: { type: 'glisser', de: [140, 262], vers: [140, 300], zone: [85, 190, 110, 150], avant: { led: 1 }, apres: { couv: 1 }, suit: 'couv' },
   approcher: { type: 'glisser', de: [86, 250], vers: [122, 250], zone: [10, 40, 150, 310], avant: { couv: 1, loin: 1, tel: 1 }, apres: { couv: 1, tel: 1 }, suit: 'loin' },
   allumer: { type: 'glisser', de: [122, 300], vers: [122, 262], zone: [67, 200, 110, 160], avant: { couv: 1, tel: 1 }, apres: { tel: 1, led: 1 }, suit: 'couv' },
   balayer: { type: 'glisser', de: [160, 36], vers: [160, 240], zone: [40, 10, 240, 120], avant: {}, apres: { pan: 1 }, suit: 'pan' },
@@ -24,7 +24,7 @@ export const GESTES = {
   connecter: { type: 'toucher', de: [150, 220], zone: [56, 192, 208, 56], avant: LISTE, apres: { ...LISTE, ok: 1 } },
   valider: { type: 'toucher', de: [216, 292], zone: [160, 266, 108, 52], avant: { ...LISTE, dial: 1 }, apres: { ...LISTE, ok: 1 } },
   // Matériel : ancien couvercle, AudioStream, prise et adaptateur du RONDO 3.
-  oter: { type: 'glisser', de: [160, 240], vers: [160, 325], zone: [105, 140, 110, 210], avant: {}, apres: { couv: 3, parti: 1 }, suit: 'couv' },
+  oter: { type: 'glisser', de: [140, 240], vers: [140, 325], zone: [85, 140, 110, 210], avant: {}, apres: { couv: 3, parti: 1 }, suit: 'couv' },
   audiostream: { type: 'glisser', de: [122, 325], vers: [122, 225], zone: [60, 235, 124, 125], avant: { couv: 2.6, tel: 1 }, apres: { tel: 1, led: 1 }, suit: 'couv' },
   cache: { type: 'glisser', de: [172, 226], vers: [146, 262], zone: [100, 175, 120, 100], avant: {}, apres: { cap: 1 }, suit: 'cap' },
   adaptateur: { type: 'glisser', de: [100, 325], vers: [100, 262], zone: [45, 245, 110, 115], avant: { cap: 1, bas: 1, tel: 1 }, apres: { cap: 1, tel: 1, branche: 1 }, suit: 'bas' },
