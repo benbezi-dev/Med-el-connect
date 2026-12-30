@@ -195,6 +195,91 @@
       "titre": "Jumeler AudioStream (Android)",
       "url": "https://www.medel.com/fr/support/product-support/accessories/audiostream/audiostream_pairing_android",
       "releve": "2026-12-30"
+    },
+    "sonnet3-appairage": {
+      "titre": "Appairer le SONNET 3",
+      "url": "https://www.medel.com/fr/support/product-support/audio-processors/sonnet3/connectivity/sonnet3_connectivity_pairing",
+      "releve": "2026-12-30"
+    },
+    "sonnet3-marche-arret": {
+      "titre": "Allumer et éteindre le SONNET 3",
+      "url": "https://www.medel.com/support/product-support/audio-processors/sonnet3/handling-and-basics/sonnet3_handling_switchingonoff",
+      "releve": "2026-12-30"
+    },
+    "sonnet3-appels": {
+      "titre": "Téléphoner avec le SONNET 3",
+      "url": "https://www.medel.com/support/product-support/audio-processors/sonnet3/connectivity/sonnet3_connectivity_makingphonecalls",
+      "releve": "2026-12-30"
+    },
+    "sonnet3-musique": {
+      "titre": "Écouter de la musique avec le SONNET 3",
+      "url": "https://www.medel.com/support/product-support/audio-processors/sonnet3/connectivity/sonnet3_connectivity_musicandmore",
+      "releve": "2026-12-30"
+    },
+    "google-bluetooth": {
+      "titre": "Aide Android : associer un appareil Bluetooth",
+      "url": "https://support.google.com/android/answer/9417604?hl=fr",
+      "releve": "2026-12-30"
+    },
+    "google-auditif": {
+      "titre": "Aide Android : connecter des appareils auditifs",
+      "url": "https://support.google.com/accessibility/android/answer/9426888?hl=fr",
+      "releve": "2026-12-30"
+    },
+    "samsung-bluetooth": {
+      "titre": "Samsung : activer le Bluetooth",
+      "url": "https://www.samsung.com/fr/support/mobile-devices/comment-activer-bluetooth-sur-mon-smartphone-galaxy/",
+      "releve": "2026-12-30"
+    },
+    "samsung-auditif": {
+      "titre": "Samsung : utiliser des appareils auditifs",
+      "url": "https://www.samsung.com/fr/support/mobile-devices/how-to-use-hearing-aids-with-samsung-galaxy-devices/",
+      "releve": "2026-12-30"
+    },
+    "audiostream-ios": {
+      "titre": "Jumeler l’AudioStream (iPhone)",
+      "url": "https://www.medel.com/fr/support/product-support/accessories/audiostream/audiostream_pairing_ios",
+      "releve": "2026-12-30"
+    },
+    "audiostream-android": {
+      "titre": "Jumeler l’AudioStream (Android)",
+      "url": "https://www.medel.com/fr/support/product-support/accessories/audiostream/audiostream_pairing_android",
+      "releve": "2026-12-30"
+    },
+    "audiostream-assemblage": {
+      "titre": "Assembler l’AudioStream",
+      "url": "https://www.medel.com/fr/support/product-support/accessories/audiostream/audiostream_assembling",
+      "releve": "2026-12-30"
+    },
+    "adaptateur-assemblage": {
+      "titre": "Assembler l’adaptateur AudioStream",
+      "url": "https://www.medel.com/fr/support/product-support/accessories/audiostream-adapter/audiostreamadapter_assembling",
+      "releve": "2026-12-30"
+    },
+    "adaptateur-ios": {
+      "titre": "Jumeler l’adaptateur AudioStream (iPhone)",
+      "url": "https://www.medel.com/fr/support/product-support/accessories/audiostream-adapter/audiostreamadapter_pairing_ios",
+      "releve": "2026-12-30"
+    },
+    "adaptateur-android": {
+      "titre": "Jumeler l’adaptateur AudioStream (Android)",
+      "url": "https://www.medel.com/fr/support/product-support/accessories/audiostream-adapter/audiostreamadapter_pairing_android",
+      "releve": "2026-12-30"
+    },
+    "adaptateur-faq": {
+      "titre": "Questions fréquentes, adaptateur AudioStream",
+      "url": "https://www.medel.com/fr/support/product-support/accessories/audiostream-adapter/frequently-asked-questions",
+      "releve": "2026-12-30"
+    },
+    "apple-auditif": {
+      "titre": "Assistance Apple : appareils auditifs Made for iPhone",
+      "url": "https://support.apple.com/fr-afri/108780",
+      "releve": "2026-12-30"
+    },
+    "terrain-sav": {
+      "titre": "Pratique du SAV MED-EL France",
+      "url": "",
+      "releve": "2026-12-30"
     }
   }
 }

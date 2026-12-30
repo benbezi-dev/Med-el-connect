@@ -7,83 +7,43 @@
     const sav='Toujours rien ? Essayez un autre téléphone. Sinon retournez-nous l’AudioStream : s’il a moins de deux ans, il sera remplacé à neuf.';
 
     // Sonnet 3, Bluetooth intégré — vidéos P-QCeVF8DRE (iOS), xgRZCRpKlKY (Android).
-    const s3Steps=(apple)=>[
-      {scene:'off',h:'Éteindre et approcher',p:'Éteignez vos Sonnet 3 et posez-les <b>à moins de 3 cm</b> du téléphone. Puis rallumez-les.',
-        tip:{ic:'bluetooth',t:'Une seule fois',s:'Chaque processeur ne s’appaire qu’une fois avec le téléphone.'}},
-      apple
-        ? {scene:'phone-bt',h:'Chercher dans Accessibilité',p:'Activez le <b>Bluetooth</b>, puis '+K('Réglages','Settings')+' → '+K('Accessibilité','Accessibility')+' → '+K('Appareils auditifs','Hearing Devices')+'. Lancez la recherche.'}
-        : {scene:'phone-bt',h:'Chercher en Bluetooth',p:'Activez le <b>Bluetooth</b> du téléphone et lancez la recherche d’appareils Bluetooth.'},
-      {scene:'pair',h:'Jumeler',p:'Vos Sonnet 3 apparaissent : touchez-les pour lancer le jumelage.',video:V(apple?'P-QCeVF8DRE':'xgRZCRpKlKY','Voir la vidéo officielle MED-EL'),
-        q:{t:'Le téléphone affiche vos Sonnet 3 connectés ?',ok:'Bravo, c’est jumelé !',ko:'Rapprochez les Sonnet 3 du téléphone et réessayez.'},
-        branches: apple?[]:[br('Une aide auditive de l’autre côté ?','Android 12 ou plus et aide auditive compatible ASHA : une fois le Sonnet 3 connecté, allumez l’aide auditive et jumelez-la dans le Bluetooth. Si elle gère le <b>Bluetooth LE Audio</b>, désactivez ce réglage. <a href="https://www.youtube.com/watch?v=Lmw3I0Q1Mto" target="_blank" rel="noopener">Vidéo</a>'),
+    // Une action par écran, gestes animés. Textes et sources : source/donnees/gestes-telephone.json.
+    const gestes=(cle,st,plus)=>Logique.etapesGestes(DONNEES['gestes-telephone'],cle).map(e=>({...e,...((e.variantes||{})[st.marque]||{}),geste:'',tel:e.geste,parMarque:!!e.variantes,
+      rondo:cle.startsWith('adaptateur'), appareil:cle.startsWith('sonnet3')?'Sonnet 3':'AudioStream', ...(plus[e.geste]||{})}));
+    // Le guide et les gestes sont souvent sur le même téléphone.
+    const memeTel=(a,b)=>({ic:'phone',t:'Ce guide est sur le même téléphone ?',s:'Regardez d’abord les étapes '+a+' à '+b+', puis faites-les d’affilée. Votre place ici est gardée.'});
+    const jumeau=(id,quoi)=>br('Une aide auditive de l’autre côté ?','Android 12 ou plus et aide auditive compatible ASHA : '+quoi+' <a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Vidéo</a>');
+    const s3Android=(st)=>gestes('sonnet3-android',st,{
+      balayer:{tip:memeTel(4,9)}, valider:{video:V('xgRZCRpKlKY','Voir la vidéo officielle MED-EL')},
+      ecouter:{video:V('5IsQNF7-U2s','Voir la vidéo : téléphoner'),
+        branches:[jumeau('Lmw3I0Q1Mto','une fois le Sonnet 3 connecté, allumez l’aide auditive et jumelez-la dans le Bluetooth. Si elle gère le <b>Bluetooth LE Audio</b>, désactivez ce réglage.'),
           br('Aide auditive Starkey ?','Dans AudioKey : '+K('Options de connectivité')+' → <b>Aides auditives</b> → <b>Starkey + SONNET 3</b>, puis '+K('Suivant')+'.')],
-        pro: apple?'':'Bimodal : liste de téléphones testés sur <b>go.medel.com/sonnet3-bimodal-compatibility</b>.',
-        ecrans: apple?[]:[{e:'options',tap:[50,94.2],legende:'Aide Starkey : Starkey + SONNET 3'},{e:'bimodalS3',tap:[73,95],legende:'Lisez puis touchez Suivant'}]},
-      {scene:'appel',h:'Téléphoner et écouter',p:'Appelez ou décrochez comme d’habitude : le son arrive dans le Sonnet 3. Le volume se règle <b>sur le téléphone</b>.',video:V('5IsQNF7-U2s','Voir la vidéo : téléphoner'),
-        q:{t:'Petit jeu : pour monter le son d’un appel, je règle…',oui:'Le téléphone',non:'Le processeur',ok:'Exact ! Le volume du streaming se règle sur le téléphone.',ko:'Raté : d’après MED-EL, c’est le volume du téléphone qui compte.'}}
-    ];
+        ecrans:[{e:'options',tap:[50,94.2],legende:'Aide Starkey : Starkey + SONNET 3'},{e:'bimodalS3',tap:[73,95],legende:'Lisez puis touchez Suivant'}],
+        pro:'Bimodal : liste de téléphones testés sur <b>go.medel.com/sonnet3-bimodal-compatibility</b>.'}});
+    const s3Apple=(st)=>gestes('sonnet3-iphone',st,{
+      'ios-reglages':{tip:memeTel(4,10)}, 'ios-jumeler':{video:V('P-QCeVF8DRE','Voir la vidéo officielle MED-EL')}, ecouter:{video:V('5IsQNF7-U2s','Voir la vidéo : téléphoner')}});
 
-    // AudioStream : cover pour Sonnet 1·2 (R=false), adaptateur pour Rondo 3 (R=true).
+    // AudioStream : couvercle pour Sonnet 1·2 (R=false), adaptateur pour Rondo 3 (R=true).
     // Vidéos des playlists PLT_--N4wea5D9Qec2QPA1tTrrzPimyDPa et PLT_--N4wea5C6aA7f583X6ArbCSeh4zP5.
-    const asSteps=(R,apple)=>{
-      const app=R?'AudioKey':'AudioKey 2';
+    const asSteps=(R,apple,st)=>{
+      const deux=!R&&!apple&&st.nombre===2;
       const id=R?{as:'1wIGRH1BGeo',ios:'RWd83-m6U3w',and:'mxcYVlAiYcY',appel:'qrxoqnQ0Wpg',musique:'8DUIVnY9oB4',bimodal:'vhNSPxRwcaY',liste:'go.medel.com/audiostream-adapter'}
                 :{as:'uRrmI4liHTk',ios:'7lnUBsJcTL4',and:'_9jmG3JN0-g',appel:'Rl8SA7rUr14',musique:'bMQFiFZ6lRk',bimodal:'Rp-dMLu5Bmg',liste:'go.medel.com/audiostream'};
-      const nomBT=R?'AudioStream Adapter':'AudioStream';
-      const L=[
-        R ? {scene:'as-adapter',h:'Fixer l’adaptateur AudioStream',p:'Sortez l’adaptateur de son étui et retirez son <b>capuchon en caoutchouc</b> en appuyant sur les petits leviers.',
-              p2:'Retirez le Rondo 3 de la tête, ouvrez le <b>cache en caoutchouc</b> de sa prise et branchez-y l’adaptateur.',video:V(id.as,'Voir la vidéo : fixer l’adaptateur'),
-              q:{t:'L’adaptateur est bien enfoncé dans la prise ?',oui:'Oui, il tient',ok:'Parfait ! Maintenant, le téléphone.',ko:'Rouvrez bien le cache en caoutchouc et enfoncez l’adaptateur jusqu’au bout.'},
-              pro:'L’adaptateur AudioStream <b>ne convient pas aux enfants de moins de 3 ans</b> (vidéo MED-EL).'}
-          : {scene:'as-cover',geste:'cover-cadre',h:'Installer le cover AudioStream',p:'Déverrouillez puis faites glisser le <b>couvercle du compartiment à piles</b> pour l’enlever. Déverrouillez le <b>cover AudioStream</b> et faites-le glisser <b>jusqu’au bout</b> : le processeur s’allume.',
-              branches:[br('Pour un enfant','tournez le verrou du couvercle dans le sens des aiguilles d’une montre pour le bloquer.')],video:V(id.as,'Voir la vidéo : installer AudioStream'),
-              q:{t:'Voyez-vous le symbole de compatibilité AudioStream sur le cadre de piles (ou l’adaptateur de batterie) ?',non:'Non / je ne sais pas',ok:'Super, votre cadre est compatible.',ko:'Sans ce symbole, le cadre ne convient pas à AudioStream. Demandez l’aide d’un technicien.'},
-              pro:'Vérifier le symbole de compatibilité du cadre de piles ou de l’adaptateur de batterie. La <b>micro-batterie rechargeable</b> ne se verrouille pas : déconseillée avant 3 ans.'},
-        {scene:'phone-bt',h:'Préparer le téléphone',p:'Installez la <b>dernière version</b> de l’application <b>'+app+'</b> et activez le <b>Bluetooth</b>.',
-          p2:'Puis éteignez AudioStream : '+(R?'débranchez l’adaptateur du Rondo 3.':'faites glisser le cover AudioStream hors du processeur.'),
-          tip:{ic:'phone',t:'Boutons en anglais ?',s:'Les noms de boutons viennent des vidéos MED-EL en anglais : l’original est entre parenthèses.'},
-          pro:'MED-EL tient une liste de téléphones testés : <b>'+id.liste+'</b>.'},
-        {scene:'phone-app',h:'Lancer la configuration',p:'Dans '+app+', touchez le <b>menu</b> en haut à gauche, puis '+K('Options de connectivité')+' → '+K('AudioStream')+' → '+K('Configurer')+'.',
-          ecrans:[{e:'options',tap:[50,48.7],legende:'Options de connectivité → AudioStream'},{e:'audiostream',tap:[50,38.6],legende:'Touchez Configurer'}],
-          branches:[br('Un seul AudioStream','choisissez le côté où vous le portez.'),br('Un de chaque côté','choisissez '+K('Gauche et droite','Left and Right')+'.')],
-          p2:'Touchez '+K('Suivant')+'.',video:V(apple?id.ios:id.and,'Voir la vidéo : appairage '+(apple?'iPhone':'Android'))},
-        {scene:R?'as-adapter':'as-cover',geste:R?'':'cover-cadre',h:R?'Brancher l’adaptateur':'Remettre le cover',
-          p:R?'Vérifiez que le Rondo 3 est <b>allumé</b>, branchez l’adaptateur, posez le Rondo 3 <b>à côté du téléphone</b> et touchez '+K('Suivant')+'.'
-             :'Faites glisser le cover AudioStream <b>jusqu’au bout</b> sur le processeur, posez-le <b>à côté du téléphone</b> et touchez '+K('Suivant')+'.',
-          q:{t:app+' a trouvé votre AudioStream ?',non:'Non, échec',ok:'Bravo ! Deux AudioStream ? Refaites les étapes 3 et 4 avec le second processeur, en laissant le premier allumé.',
-             ko:'Rapprochez le processeur du téléphone, '+(R?'débranchez puis rebranchez l’adaptateur':'retirez puis remettez le cover')+', puis touchez '+K('Réessayer')+'.'}},
-        {scene:'nom',h:'Choisir un nom',p:'Tapez un nom de <b>7 lettres maximum</b>, en lettres de l’alphabet latin, puis touchez '+K('Enregistrer','Save')+'.',
-          q:{t:'Petit jeu : quel nom l’appli accepte-t-elle ?',oui:'MAMIE',non:'GRANDMAMAN',ok:'Exact ! MAMIE a 5 lettres.',ko:'Raté : GRANDMAMAN a 10 lettres, c’est trop. 7 lettres maximum !'}},
-        {scene:'phone-bt',h:'Accepter le jumelage',
-          p:(apple?'L’écran ':'Si l’écran ')+K('Demande de jumelage Bluetooth','Bluetooth pairing request')+(apple?' s’affiche':' apparaît')+' : touchez '+K('Jumeler','Pair')+'. Faites de même pour le second AudioStream, puis touchez '+K('OK','OK')+'.'},
-        apple
-          ? {scene:'pair',h:'Vérifier dans les Réglages',p:'Quittez '+app+'. Ouvrez '+K('Réglages','Settings')+' → '+K('Accessibilité','Accessibility')+' → '+K('Appareils auditifs','Hearing Devices')+' et touchez la ligne sous '+K('Appareils auditifs MFi','MFi Hearing Devices')+'.',
-              q:{t:'Après quelques secondes, c’est écrit « connecté » ?',ok:'Gagné ! AudioStream se reconnectera tout seul.',ko:'Reprenez à l’étape 2. '+sav}}
-          : {scene:'pair',h:'Connecter dans le Bluetooth',p:'Quittez '+app+'. Ouvrez les réglages <b>Bluetooth</b> du téléphone (le chemin dépend de la marque) et connectez-vous à <b>'+nomBT+'</b>.',
-              q:{t:'Le téléphone affiche '+nomBT+' connecté ?',ok:'Gagné ! AudioStream se reconnectera tout seul.',ko:'Reprenez à l’étape 2. '+sav},
-              pro:'La vidéo MED-EL ne donne pas de menu Android : il dépend du fabricant du téléphone.'},
-        {scene:'appel',h:'À vous de jouer !',p:'<b>Appel</b> : appelez ou décrochez comme d’habitude, puis parlez dans le micro du téléphone. <a href="https://www.youtube.com/watch?v='+id.appel+'" target="_blank" rel="noopener">Vidéo</a>',
-          p2:'<b>Musique, vidéos</b> : lancez votre appli préférée. Le volume se règle <b>sur le téléphone</b>.',video:V(id.musique,'Voir la vidéo : écouter de la musique'),
-          branches: apple?[]:[br('Une aide auditive de l’autre côté ?','Android 12 ou plus et aide auditive compatible ASHA : éteignez les deux, Bluetooth activé, rallumez AudioStream (il se connecte seul), puis allumez l’aide auditive et jumelez-la dans le Bluetooth. <a href="https://www.youtube.com/watch?v='+id.bimodal+'" target="_blank" rel="noopener">Vidéo</a>'),
-            br('Aide auditive Starkey ?','Dans AudioKey : '+K('Options de connectivité')+' → <b>Aides auditives</b> → <b>Starkey + AudioStream</b>. Lisez les informations puis touchez '+K('Suivant')+'.')],
+      const pose={video:V(id.as,'Voir la vidéo : '+(R?'fixer l’adaptateur':'installer AudioStream')),
+        branches:R?[]:[br('Pour un enfant','tournez le verrou du couvercle dans le sens des aiguilles d’une montre pour le bloquer.')],
+        pro:R?'L’adaptateur AudioStream <b>ne convient pas aux enfants de moins de 3 ans</b>.':'La <b>micro-batterie rechargeable</b> ne se verrouille pas : déconseillée avant 3 ans.'};
+      return gestes((R?'adaptateur-':'audiostream-')+(apple?'iphone':'android')+(deux?'-2':''),st,{ audiostream:pose, adaptateur:pose,
+        balayer:deux?{}:{tip:R?memeTel(3,8):memeTel(4,9)}, 'ak-ouvrir':{tip:deux?memeTel(3,15):memeTel(2,15),pro:'MED-EL tient une liste de téléphones testés : <b>'+id.liste+'</b>.'},
+        connecter:{video:V(id.and,'Voir la vidéo : appairage Android')},
+        choisir:{pro:(R?'':'Pratique du SAV : Bluetooth direct avec un seul processeur, AudioKey avec deux. ')+'MED-EL configure d’abord l’AudioStream dans AudioKey ('+K('Options de connectivité')+' → AudioStream → '+K('Configurer')+'). Si l’AudioStream n’apparaît pas dans le Bluetooth, faites cette configuration.',video:V(id.and,'Voir la vidéo : appairage Android')},
+        'ak-jumeler':{video:V(id.ios,'Voir la vidéo : appairage iPhone')},
+        'ios-connecter':{pro:'Toujours rien après deux essais : '+sav},
+        ecouter:{video:V(id.musique,'Voir la vidéo : écouter de la musique'),
+          branches:[br('Pour téléphoner','appelez ou décrochez comme d’habitude, puis parlez dans le micro du téléphone. <a href="https://www.youtube.com/watch?v='+id.appel+'" target="_blank" rel="noopener">Vidéo</a>'),
+            ...(apple?[]:[jumeau(id.bimodal,'éteignez les deux, Bluetooth activé, rallumez AudioStream (il se connecte seul), puis allumez l’aide auditive et jumelez-la dans le Bluetooth.'),
+              br('Aide auditive Starkey ?','Dans AudioKey : '+K('Options de connectivité')+' → <b>Aides auditives</b> → <b>Starkey + AudioStream</b>. Lisez les informations puis touchez '+K('Suivant')+'.')])],
           ecrans: apple?[]:[{e:'options',tap:[50,83.3],legende:'Aides auditives → Starkey + AudioStream'},{e:'bimodalAS',tap:[73,95],legende:'Lisez puis touchez Suivant'}],
-          q:{t:'Lancez une chanson : vous l’entendez dans le processeur ?',ok:'Bravo, vous streamez !',ko:'Montez le volume du téléphone, et vérifiez qu’AudioStream est en place et « connecté » dans le Bluetooth.'},
-          pro: apple?'Les vidéos AudioStream ne traitent le streaming bimodal que sous Android 12 ou plus.':'Bimodal : Android 12+ et aide auditive ASHA ; appareils testés sur <b>'+id.liste+'</b>.'}
-      ];
-      if(apple) return L;
-      // Android, d'après l'auteur (terrain) : tout se fait dans les Réglages Bluetooth,
-      // sans passer par AudioKey. On garde l'installation (L[0]) et l'utilisation (dernière).
-      const nomListe=R?'AudioStream (ou AudioStream Adapter)':'AudioStream';
-      return [L[0],
-        {scene:'phone-bt',h:'Ouvrir le Bluetooth',p:'Sur le téléphone, ouvrez '+K('Réglages')+' → '+K('Bluetooth')+' et activez-le.',
-          tip:{ic:'bluetooth',t:'Le processeur allumé, tout près',s:'Gardez '+(R?'le Rondo 3 avec son adaptateur':'le processeur avec son cover AudioStream')+' allumé, à côté du téléphone.'}},
-        {scene:'pair',h:'Choisir AudioStream',p:'Dans la liste des <b>appareils disponibles</b>, touchez <b>'+nomListe+'</b>.',
-          q:{t:'Vous voyez AudioStream dans la liste ?',ok:'Parfait, touchez-le.',ko:'Rapprochez le processeur du téléphone, '+(R?'débranchez puis rebranchez l’adaptateur':'retirez puis remettez le cover')+' et attendez quelques secondes. Toujours rien ? '+sav},
-          pro:'Les tutoriels MED-EL configurent d’abord l’AudioStream dans '+app+' ('+K('Options de connectivité')+' → AudioStream → '+K('Configurer')+'). Si l’AudioStream n’apparaît pas dans le Bluetooth, faites cette configuration.'},
-        {scene:'phone-bt',h:'Autoriser l’appairage',p:'Le téléphone demande l’autorisation : touchez <b>Autoriser</b> (ou <b>Associer</b>, selon la marque).'},
-        {scene:'success',h:'Connecté',p:'Sous AudioStream, le téléphone affiche <b>Connecté</b>.',
-          q:{t:'C’est écrit « Connecté » ?',ok:'Gagné ! AudioStream se reconnectera tout seul dès qu’il sera allumé et le Bluetooth actif.',ko:'Reprenez à l’étape 2. '+sav}},
-        L[L.length-1]];
+          pro: apple?'Les vidéos AudioStream ne traitent le streaming bimodal que sous Android 12 ou plus.':'Bimodal : Android 12+ et aide auditive ASHA ; appareils testés sur <b>'+id.liste+'</b>.'}});
     };
     return {
     home:{type:'menu',eyebrow:'Bonjour',title:'Qui a besoin d\u2019<em style="font-style:italic;color:var(--accent)">aide</em> ?',lede:'L\u2019assistant s\u2019adapte : marche \u00e0 suivre pour le porteur, rep\u00e8res techniques pour le professionnel.',
@@ -290,8 +250,8 @@
       ]}},
     sonnet3:{type:'steps',crumb:'Sonnet 3',trail:'Sonnet 3',title:'Sonnet 3',platform:true,
       notice:(st)=>avecNotePro(st,''),
-      stepsAndroid:(st)=>s3Steps(false),
-      stepsApple:(st)=>s3Steps(true),
+      stepsAndroid:(st)=>s3Android(st),
+      stepsApple:(st)=>s3Apple(st),
       done:{h:'Sonnet 3 connecté',p:'Votre processeur reçoit le son de votre téléphone.'}},
     mixte:{type:'steps',crumb:'Sonnet 3 + AudioStream',trail:'Mixte',title:'Sonnet 3 d’un côté, AudioStream de l’autre',
       notice:(st)=>avecNotePro(st,'Pour qui porte un <b>Sonnet 3</b> d’un côté et un <b>Sonnet, Sonnet 2 ou Rondo 3</b> avec AudioStream de l’autre : le son arrive des deux côtés.'),
@@ -323,11 +283,11 @@
       ]},
     sonnet12:{type:'steps',crumb:'Sonnet 1 et 2',objet3d:'audiostream',trail:'Sonnet 1·2',title:'Sonnet 1 & 2 · AudioStream',platform:true,
       notice:(st)=>avecNotePro(st,''),
-      stepsAndroid:()=>asSteps(false,false), stepsApple:()=>asSteps(false,true),
+      stepsAndroid:(st)=>asSteps(false,false,st), stepsApple:(st)=>asSteps(false,true,st),
       done:{h:'Sonnet connecté',p:'AudioStream se reconnectera tout seul dès qu’il sera allumé et le Bluetooth actif.'}},
     rondo3:{type:'steps',crumb:'Rondo 3',objet3d:'audiostream-adapter',trail:'Rondo 3',title:'Rondo 3 · AudioStream',platform:true,
       notice:(st)=>avecNotePro(st,''),
-      stepsAndroid:()=>asSteps(true,false), stepsApple:()=>asSteps(true,true),
+      stepsAndroid:(st)=>asSteps(true,false,st), stepsApple:(st)=>asSteps(true,true,st),
       done:{h:'Rondo 3 connecté',p:'L’adaptateur se reconnectera tout seul dès qu’il sera branché et le Bluetooth actif.'}},
     // ---------- CONNECTIVITE-FIN ----------
     // Arbre d'auto-diagnostic : source/donnees/arbre-diagnostic.json, converti à la construction.
